@@ -168,3 +168,13 @@ Route::group([
     Route::get('index' , 'index')->name('index');
 
 });
+
+
+
+Route::group([
+    "as"=>"User.",
+    "prefix"=>"User",
+    "controller"=>UserController::class
+],function(){
+    Route::get("signup", "signup")->name("signUpPage");
+});
