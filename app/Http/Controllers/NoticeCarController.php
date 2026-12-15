@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\notice_car;
+use App\Models\brand;
+use App\Models\modell;
+use App\Models\province_cities;
+use App\Models\car_color;
+use App\Models\body_status;
+use App\Models\media;
+use Illuminate\Support\Str;
+use Log;
+
+class NoticeCarController extends Controller
+{
+    public function create(){
+        $brnads = brand::all();
+        $car_colors = car_color::all();
+        $body_status = body_status::all();
+        $provinces  = province_cities::where('parent' , 0)->get();
+        $cities  = province_cities::where('parent' , 1)->get();
+        return view("admin.notice_car.form" , ['brnads' => $brnads , 'provinces' => $provinces , 'cities' => $cities , 'car_colors' => $car_colors , 'body_status' => $body_status]);
+        // return view("form");
+        // return view("notice_car.create");
+    }
+    public function store(Request $request){
+        // dd($request->img);
+        $notice = notice_car::create([
+            'brand' => $request->brand,
+            'model' => $request->model,
+            'year' => $request->year,
+            'use_car' => $request->use_car,
+            'color_car' => $request->car_color,
+            'body_status' => $request->body,
+            'price' => $request->prices,
+            'province' => $request->province,
+            'city' => $request->city,
+            'description' => $request->descrioption
+        ]);
+        if (isset($request->img)) {
+            foreach ($request->img as $value_img) {
+                // dd($value_img);
+                $img_name=Str::uuid().$value_img->getClientOriginalName();
+                $format_img=$value_img->getClientOriginalExtension();
+                $value_img->storeAs("notice_img","$img_name","public");
+                media::create([
+                    'path' => $img_name,
+                    'notice_id' => $notice->id,
+                    'type' => $format_img
+                ]);
+            }
+        }
+        if (isset($request->video)) {
+            foreach ($request->video as $value_video) {
+                $video_name=Str::uuid().$value_video->getClientOriginalName();
+                $format_video=$value_video->getClientOriginalExtension();
+                $value_video->storeAs("notice_img","$img_name","public");
+                media::create([
+                    'path' => $video_name,
+                    'notice_id' => $notice->id,
+                    'type' => $format_video
+                ]);
+            }
+        }
+    }
+    public function brnad_model(Request $request){
+        $brand = brand::find($request->id);
+        return response()->json($brand->model);
+    }
+    public function year_model(Request $request){
+        $model = modell::find($request->id);
+        return response()->json($model->year);
+    }
+    public function showCities(Request $request)
+    {
+        $request->validate([
+            'provinceId' => ['required', 'integer'],
+        ]);
+
+        $cities = province_cities::where('parent', $request->input('provinceId'))->get();
+
+        return response()->json($cities);
+    }
+    public function index(){
+        return view("admin.notice_car.index");
+    }
+}

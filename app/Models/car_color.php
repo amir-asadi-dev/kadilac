@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class year_pro_id extends Model
+class car_color extends Model
 {
     //
 }

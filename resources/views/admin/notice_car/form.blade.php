@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>موتورو | ثبت درخواست خرید خودرو</title>
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-Variable-font-face.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script> -->
+    <script src="{{asset('assets/js/tailwind.js')}}"></script>
+    <script src="{{asset('assets/js/jquery.js')}}"></script>
+  <!-- تنها CSS سفارشی پروژه: رنگ برند و فونت -->
+   
+<style>
+    /* ثابت نگه داشتن ارتفاع محتوای تمام مراحل */
+    #wizard > div:not(#actions) {
+        height: min(445px, 55vh);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #e4063c #f1f1f1;
+        padding: 12px;
+    }
+
+    /* ظاهر اسکرول در مرورگرهای کروم و اج */
+    #wizard > div:not(#actions)::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #wizard > div:not(#actions)::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 20px;
+    }
+
+    #wizard > div:not(#actions)::-webkit-scrollbar-thumb {
+        background: #e4063c;
+        border-radius: 20px;
+    }
+
+    #wizard > div:not(#actions)::-webkit-scrollbar-thumb:hover {
+        background: #b90030;
+    }
+
+    /* ثابت ماندن جای دکمه‌های قبل و بعد */
+    #wizard #actions {
+        position: relative;
+        flex-shrink: 0;
+        min-height: 75px;
+        background: white;
+    }
+    
+
+
+/* اسکرول افقی مراحل */
+#panel {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    direction: rtl;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #e4063c #f1f1f1;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* جلوگیری از جمع شدن مراحل */
+#panel > div {
+    flex-shrink: 0;
+}
+
+/* اندازه ثابت خطوط بین مراحل */
+#panel > div[id^="line-"] {
+    flex: 0 0 32px;
+}
+
+/* جلوگیری از شکستن متن مراحل */
+#panel > div[id^="step-"] {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* اسکرول‌بار */
+#panel::-webkit-scrollbar {
+    height: 5px;
+}
+
+#panel::-webkit-scrollbar-thumb {
+    background: #e4063c;
+    border-radius: 20px;
+}
+
+#panel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+</style>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-brand: #e4063c;
+      --color-ink: #0d101c;
+      --font-sans: "Vazirmatn", Tahoma, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#f4f5f9] font-sans text-ink antialiased selection:bg-brand/20">
+
+  <!-- هدر -->
+  <header class="relative z-20">
+    <svg class="absolute inset-x-0 top-0 h-[118px] w-full max-lg:hidden" viewBox="0 0 1024 118" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#0b0d1a" d="M0 0H1024V118H0Z"/>
+      <path fill="#e4063c" d="M996 70h28L1000 118h-56Z"/>
+      <path fill="#f7f8fc" d="M0 0H1024V72L905 104Q850 118 790 118L0 113Z"/>
+    </svg>
+
+    <div class="relative mx-auto max-w-5xl px-4 lg:h-[118px] lg:px-9">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3 lg:pt-5 lg:pb-0">
+        <a href="#" class="text-2xl font-black italic tracking-tight transition-transform duration-300 hover:scale-105" dir="ltr" aria-label="Motoro"><span class="text-brand">M</span>OTORO</a>
+
+        <label class="order-last flex h-10 w-full items-center gap-3 rounded-full bg-white px-5 shadow-sm ring-1 ring-slate-200 focus-within:ring-brand md:order-none md:w-[510px] ">
+          <svg class="size-5 shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" placeholder="جستجو در بین خودروها، قطعات لوازم جانبی..." class="w-full bg-transparent text-xs outline-none placeholder:text-slate-400">
+        </label>
+
+        <div class="flex items-center gap-4 md:gap-8" dir="ltr">
+          <img src="{{asset('/assets/img/avatar.jpg')}}" alt="حساب کاربری" class="size-9 rounded-full object-cover ring-2 ring-white shadow-md transition-transform duration-300 hover:scale-110">
+          <button aria-label="علاقه‌مندی‌ها" class="cursor-pointer transition-colors duration-300 hover:text-brand">
+            <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.5C3 5.5 5.2 4 7.5 4c2 0 3.500 1.200 4.500 2.700C13 5.200 14.500 4 16.500 4 18.800 4 21 5.500 21 8.500 21 14.500 12 20 12 20Z"/></svg>
+          </button>
+          <button aria-label="سبد خرید" class="relative cursor-pointer transition-colors duration-300 hover:text-brand">
+            <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M2 3h3l2.500 12h11l2.500-8H6"/><circle cx="9" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/></svg>
+            <span class="absolute -top-2 -right-2 grid size-4 place-items-center rounded-full bg-brand text-[10px] text-white">۰</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="nav" class="flex flex-wrap justify-center gap-x-8 gap-y-2 pb-3 text-[13px] font-bold lg:mt-4"></nav>
+    </div>
+  </header>
+
+  <!-- هیرو -->
+  <section class="relative -z-0 h-64 overflow-hidden bg-[#0b0d1a] md:h-[330px] lg:-mt-px lg:h-[284px]" aria-label="معرفی">
+    <div class="relative mx-auto h-full max-w-5xl">
+      <img src="{{asset('/assets/img/hero.jpg')}}" alt="سدان مشکی" class="absolute top-0 right-0 h-full w-full object-cover object-right mask-l-from-75% md:w-auto lg:h-full">
+      <div class="absolute inset-0 bg-linear-to-t from-[#0b0d1a]/70 to-transparent md:hidden"></div>
+      <div class="absolute bottom-6 left-5 text-white md:top-[90px] md:bottom-auto md:left-16">
+        <h1 class="text-2xl font-black md:text-4xl">ثبت درخواست خرید خودرو</h1>
+        <span class="mt-3 block h-[3px] w-16 bg-brand"></span>
+        <p class="mt-4 text-base text-slate-300 md:text-xl">سریع، آسان و مطمئن</p>
+      </div>
+    </div>
+  </section>
+    
+  <!-- فرم چندمرحله‌ای -->
+  <main class="relative bg-linear-to-b from-[#0b0d1a] via-[#f7f8fc] via-[130px] to-[#f7f8fc] pb-16">
+    <div class="relative mx-auto max-w-[1400px] px-3 md:px-7">
+      <div class="rounded-3xl bg-white px-4 py-6 shadow-xl shadow-slate-300/50 ring-1 ring-slate-200/70 md:px-7 md:py-7">
+        <ol id="stepper" class="flex items-start justify-between gap-1 overflow-x-auto px-1 pb-2 md:px-12"></ol>
+
+        <div id="panel" class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 flex items-center justify-center gap-2 md:gap-3">
+          <div id = "step-1" class="flex flex-col items-center justify-center font-bold text-[14px] text-red-500">
+            <div class="w-10 h-10 rounded-full bg-red-500 shadow-lg shadow-red-500/25 ring-4 ring-red-100"></div>
+            <span>انتخاب خودرو</span>
+          </div>
+            <div id = "line-1"class="w-8 h-1.5 bg-gray-300 rounded-full md:w-10"></div>
+            <div id = "step-2" class="flex flex-col items-center justify-center font-bold text-[14px] ">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-200 bg-white shadow-sm transition-all duration-300"></div>
+              <span>انتخاب مدل خودرد</span>
+            </div>
+            <div id = "line-2"class="w-8 h-1.5 bg-gray-300 rounded-full md:w-10"></div>
+            <div id = "step-3" class="flex flex-col items-center justify-center font-bold">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-200 bg-white shadow-sm transition-all duration-300"></div>
+              <span>سال ساخت</span>
+            </div>
+            <div id = "line-3"class="w-8 h-1.5 bg-gray-300 rounded-full md:w-10"></div>
+            <div id = "step-4" class="flex flex-col items-center justify-center font-bold">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-200 bg-white shadow-sm transition-all duration-300"></div>
+              <span>کارکرد</span>
+            </div>
+            <div id = "line-4"class="w-8 h-1.5 bg-gray-300 rounded-full md:w-10"></div>
+            <div id = "step-5" class="flex flex-col items-center justify-center font-bold">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-200 bg-white shadow-sm transition-all duration-300"></div>
+              <span>وضعیت بدنه</span>
+            </div>
+            <div id = "line-5"class="w-8 h-1.5 bg-gray-300 rounded-full md:w-10"></div>
+            <div id = "step-6" class="flex flex-col items-center justify-center font-bold">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-200 bg-white shadow-sm transition-all duration-300"></div>
+              <span>قیمت</span>
+            </div>
+            <div id = "line-6"class="w-8 h-1.5 bg-gray-300 rounded-full md:w-10"></div>
+            <div id = "step-7" class="flex flex-col items-center justify-center font-bold">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-200 bg-white shadow-sm transition-all duration-300"></div>
+              <span>شهر</span>
+            </div>
+            <div id = "line-7"class="w-8 h-1.5 bg-gray-300 rounded-full md:w-10"></div>
+            <div id = "step-8" class="flex flex-col items-center justify-center font-bold">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-200 bg-white shadow-sm transition-all duration-300"></div>
+              <span>توضیحات</span>
+            </div>
+           
+            <div id = "line-8"class="w-8 h-1.5 bg-gray-300 rounded-full md:w-10"></div>
+            <div id = "step-9" class="flex flex-col items-center justify-center font-bold">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-200 bg-white shadow-sm transition-all duration-300"></div>
+              <span>تصاویر و ویدیو</span>
+            </div>
+        </div>
+        <form id="wizard" action = "{{route('store')}}" method = "post" class="mt-6"  enctype='multipart/form-data'>
+        @csrf
+        <div id = "form_5" class="hidden flex flex-col gap-5 rounded-2xl border border-slate-100 bg-white p-4 md:p-6">
+          <div class="flex flex-col gap-2">
+            <label for="" class="text-sm font-bold text-slate-700">رنگ بدنه</label>
+            <select name="car_color" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer" >
+              @foreach($car_colors as $color)
+              <option value="{{$color->color}}">{{$color->color}}</option>
+              @endforeach
+            </select>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="" class="text-sm font-bold text-slate-700">رنگ داخل</label>
+            <select name="inside_color" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+              @foreach($car_colors as $color)
+              <option value="{{$color->color}}">{{$color->color}}</option>
+              @endforeach
+            </select>
+
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="" class="text-sm font-bold text-slate-700">وضعیت بدنه</label>
+            <select name="body" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+              @foreach($body_status as $body)
+                <option value="{{$body->title}}">{{$body->title}}</option>
+              @endforeach
+            </select>
+          </div>
+        </div>
+
+          <div id = "form_7" class="grid grid-cols-1 md:grid-cols-2 gap-5 hidden rounded-2xl border border-slate-100 bg-white p-4 md:p-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">استان <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <select name = "province" id="province"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 appearance-none outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                                @foreach ($provinces as $province)
+                                    <option value="{{ $province->id }}">
+                                        {{ $province->title }}</option>
+                                @endforeach
+                            </select>
+                            <div class="absolute left-3 top-3.5 pointer-events-none text-gray-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">شهر <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <select name="city" id="city"
+                                class="w-full bg-gray-100 border-none rounded-lg p-3 appearance-none focus:ring-2 focus:ring-(--bg-dark-green) focus:ring-(--bg-dark-green) outline-none cursor-pointer">
+                                <option disabled>یک شهر انتخاب کنید</option>
+                                @foreach ($cities as $city)
+                                    <option value="{{ $city->id }}">
+                                        {{ $city->title }}</option>
+                                @endforeach
+                            </select>
+                            <div class="absolute left-3 top-3.5 pointer-events-none text-gray-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+          <div id = "form_1" class="w-full flex flex-col gap-3 ">
+            @foreach($brnads as $brand)
+              <label class="flex w-full cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+                <span>{{$brand->title}}</span>
+                <input type="radio" name = "brand" class = "check accent-[#e4063c] size-4 cursor-pointer" value = "{{$brand->id}}">
+              </label> 
+              @endforeach
+           
+          </div>
+          <div id="actions" class=" mt-7 flex items-center justify-between gap-3 border-t border-slate-100 pt-5 px-1 md:px-3">
+            <div id="back" class="relative cursor-pointer select-none items-center gap-4 rounded-full border border-slate-300 bg-white px-7 py-3 text-xs font-bold text-slate-700 shadow-sm transition-all duration-300 hover:border-slate-500 hover:bg-slate-50 hover:shadow-md hidden">
+              <span id="backText">قبل</span><span aria-hidden="true">←</span>
+            </div>
+            <button type = "button" id="nextText" onclick = "stepp1()" type="submit" class="relative flex min-w-40 select-none cursor-pointer items-center justify-center gap-6 rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-xl active:translate-y-0">
+              <span ></span>بعد<span aria-hidden="true">←</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script>
+    
+    const province = document.getElementById('province');
+    const city = document.getElementById('city');
+    const form7 = document.getElementById('form_7');
+    let form5 = document.getElementById('form_5')
+    let panel = document.getElementById('panel')
+    let step1 = document.getElementById('step-1')
+    let step2 = document.getElementById('step-2')
+    let step3 = document.getElementById('step-3')
+    let step4 = document.getElementById('step-4')
+    let step5 = document.getElementById('step-5')
+    let step6 = document.getElementById('step-6')
+    let step7 = document.getElementById('step-7')
+    let step8 = document.getElementById('step-8')
+    let step9 = document.getElementById('step-9')
+    let line1 = document.getElementById('line-1')
+    let line2 = document.getElementById('line-2')
+    let line3 = document.getElementById('line-3')
+    let line4 = document.getElementById('line-4')
+    let line5 = document.getElementById('line-5')
+    let line6 = document.getElementById('line-6')
+    let line7 = document.getElementById('line-7')
+    let line8 = document.getElementById('line-8')
+    let backText = document.getElementById('backText')
+    let nextText = document.getElementById('nextText')
+    let back= document.getElementById('back')
+
+    // جلوگیری از کلیک پشت سر هم روی دکمه‌های قبل و بعد
+    let stepButtonsLocked = false;
+
+    // انیمیشن لودینگ؛ مستقل از کلاس‌های Tailwind
+    if (!document.getElementById('step-button-loader-style')) {
+      const loaderStyle = document.createElement('style');
+      loaderStyle.id = 'step-button-loader-style';
+      loaderStyle.textContent = `
+        @keyframes stepButtonSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      `;
+      document.head.appendChild(loaderStyle);
+    }
+
+    function lockStepButtons() {
+      if (stepButtonsLocked) return false;
+
+      stepButtonsLocked = true;
+
+      [back, nextText].forEach((button) => {
+        if (!button) return;
+
+        button.style.pointerEvents = 'none';
+        button.style.opacity = '0.55';
+        button.style.cursor = 'wait';
+        button.setAttribute('aria-disabled', 'true');
+
+        if (getComputedStyle(button).position === 'static') {
+          button.style.position = 'relative';
+        }
+
+        const loader = document.createElement('span');
+        loader.className = 'step-button-loader';
+        loader.setAttribute('aria-hidden', 'true');
+        loader.style.cssText = `
+          position: absolute;
+          width: 21px;
+          height: 21px;
+          left: 50%;
+          top: 50%;
+          margin-left: -10.5px;
+          margin-top: -10.5px;
+          border: 3px solid currentColor;
+          border-top-color: transparent;
+          border-radius: 50%;
+          animation: stepButtonSpin 0.7s linear infinite;
+          z-index: 20;
+          pointer-events: none;
+        `;
+        button.appendChild(loader);
+      });
+
+      setTimeout(() => {
+        [back, nextText].forEach((button) => {
+          if (!button) return;
+
+          button.style.pointerEvents = '';
+          button.style.opacity = '';
+          button.style.cursor = '';
+          button.removeAttribute('aria-disabled');
+
+          const loader = button.querySelector('.step-button-loader');
+          if (loader) loader.remove();
+        });
+
+        stepButtonsLocked = false;
+      }, 1500);
+
+      return true;
+    }
+
+    [back, nextText].forEach((button) => {
+      if (!button) return;
+
+      button.addEventListener('click', (event) => {
+        if (stepButtonsLocked) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+
+        lockStepButtons();
+      }, true);
+    });
+
+    let input_check = document.querySelectorAll('.check')
+    let wizard= document.getElementById('wizard')
+    let form1= document.getElementById('form_1')
+    let data_value = null
+    let id = null
+    let id1 = null
+    let divform2
+    let divform3
+
+    let api = "{{ url('/api') }}/"
+    // let url = "{{ url('/') }}/"
+    // let storage = "{{ asset('storage/') }}/"
+
+    province.addEventListener('change', () => {
+        $.ajax({
+            url: api + 'cities',
+            type: 'POST',
+            dataType: 'json',
+
+            data: {
+                provinceId: province.value
+            },
+
+            success(response) {
+                city.innerHTML = '<option value="">یک شهر انتخاب کنید</option>';
+
+                (Array.isArray(response) ? response : []).forEach((cityModel) => {
+                    const option = document.createElement('option');
+                    option.value = cityModel.id;
+                    option.textContent = cityModel.title;
+                    city.append(option);
+                });
+            },
+
+            error() {
+                console.error('دریافت فهرست شهرها انجام نشد.');
+            }
+        });
+    });
+
+
+    function stepp1(value = null){
+        input_check.forEach(element => {
+          // console.log(element.value)
+              if (element.checked) {
+                  id = element.value
+              }
+            });
+            if (id != null) {
+              let icon_next = nextText.innerHTML
+              let icon_back = backText.innerHTML
+              nextText.disabled = true
+              nextText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+              backText.disabled = true
+              backText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+              divform2 = document.createElement('div')
+              divform2.setAttribute('id' , 'form_2')
+              divform2.classList = `w-full flex flex-col items-center   rounded-[10px] p-2 gap-3`
+              // console.log(divform2)
+            $.ajaxSetup({
+                 headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                }
+              })
+              $.ajax({
+                url:"{{route('brnad_model')}}",
+                type: "post",
+                dataType: "json",
+                data: {
+                  'id' : id
+                },
+                success:function(data){
+                   nextText.disabled = false
+                   nextText.innerHTML = icon_next
+                   backText.disabled = false
+                   backText.innerHTML = icon_back
+                  // console.log(data)
+                  if (value == null) {
+                    form1.classList.add('hidden')
+                    data.forEach(el => {
+                      // console.log(el.title)
+                      divform2.innerHTML += `
+                      <label class = "w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+                      <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+                      <input type = "radio" name = "model" class = "check1 accent-[#e4063c] size-4 cursor-pointer" value = "${el.id}">
+                      <span>${el.title}</span>
+                      </div>
+                      <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
+                      </label>
+                      `
+                    });
+                    wizard.prepend(divform2)
+                  }
+                  }
+              })
+            }else{
+              // alert("برند خود را انتخاب کنید")
+              // return
+            }
+        back.classList.toggle('hidden')
+        back.classList.toggle('flex')
+        line1.classList.toggle('bg-gray-300')
+        line1.classList.toggle('bg-[#0b0d1a]')
+        step2.children[0].classList.toggle('bg-white')
+        step2.children[0].classList.toggle('bg-red-500')
+        step2.classList.toggle('text-red-500')
+        back.setAttribute('onclick' , "stepp1('yes')")
+        nextText.removeAttribute('onclick')
+        if (value == null) { 
+          nextText.setAttribute('onclick' , 'stepp2()')
+        }else{
+          let form2= document.getElementById('form_2')
+          nextText.setAttribute('onclick' , 'stepp1()')
+          form1.classList.remove('hidden')
+          form2.classList.add('hidden')
+        }
+    }
+
+    
+    
+    function stepp2(value = null){
+      let form2= document.getElementById('form_2')
+      let input_check1 = document.querySelectorAll('.check1')
+      console.log(input_check1)
+
+         input_check1.forEach(element1 => {
+          console.log(element1.value)
+              if (element1.checked) {
+                  id1 = element1.value
+              }
+            });
+            if (id1 != null) {
+              divform3 = document.createElement('div')
+              divform3.setAttribute('id' , 'form_3')
+              divform3.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
+              let icon_next = nextText.innerHTML
+              let icon_back = backText.innerHTML
+              nextText.disabled = true
+              nextText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+              backText.disabled = true
+              backText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+            $.ajaxSetup({
+                 headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                }
+              })
+              $.ajax({
+                url:"{{route('year_model')}}",
+                type: "post",
+                dataType: "json",
+                data: {
+                  'id' : id1
+                },
+                success:function(data){
+                   nextText.disabled = false
+                   nextText.innerHTML = icon_next
+                   backText.disabled = false
+                   backText.innerHTML = icon_back
+                  if (value == null) {
+                    form2.classList.add('hidden')
+                    data.forEach(el => {
+                      divform3.innerHTML += `
+                      <label class = "w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+                      <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+                      <input type = "radio" name = "year" class = "check2 accent-[#e4063c] size-4 cursor-pointer" value = "${el.year}">
+                      <span>${el.year}</span>
+                      </div>
+                      <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
+                      </label>
+                      `
+                    });
+                    wizard.prepend(divform3)
+                  }
+                  }
+              })
+            }else{
+              // alert("برند خود را انتخاب کنید")
+              // return
+            }
+
+
+
+        line2.classList.toggle('bg-gray-300')
+        line2.classList.toggle('bg-[#0b0d1a]')
+        step3.children[0].classList.toggle('bg-white')
+        step3.children[0].classList.toggle('bg-red-500')
+        step3.classList.toggle('text-red-500')
+        if (value == null) { 
+          back.setAttribute('onclick' , 'stepp2(back)')
+          nextText.setAttribute('onclick' , 'stepp3()')
+        }else{
+          let form3 = document.getElementById('form_3')
+          back.setAttribute('onclick' , 'stepp1(back)')
+          nextText.setAttribute('onclick' , 'stepp2()')
+          form2.classList.remove('hidden')
+          form3.classList.add('hidden')
+        }
+      }
+      function stepp3(value = null){
+        let form3 = document.getElementById('form_3')
+        line3.classList.toggle('bg-gray-300')
+        line3.classList.toggle('bg-[#0b0d1a]')
+        step4.children[0].classList.toggle('bg-white')
+        step4.children[0].classList.toggle('bg-red-500')
+        step4.classList.toggle('text-red-500')
+        
+        if (value == null) { 
+           let icon_next = nextText.innerHTML
+           let icon_back = backText.innerHTML
+           nextText.disabled = true
+           nextText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+           backText.disabled = true
+           backText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+          form3.classList.add('hidden')
+          divform4 = document.createElement('div')
+          divform4.setAttribute('id' , 'form_4')
+          divform4.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
+          divform4.innerHTML = `
+          <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+            <input onclick = "usage('call_usage')" type = "radio" class = "check4" name = "use_car" value = "صفر">
+            <span>صفر</span>
+          </label>
+          <div id = "usagee" class = "w-full flex flex-col items-center gap-3">
+          <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+          <input onclick = "usage()" type = "radio" class = "check4" name = "use_car">
+          <span>کارکرد</span>
+          </label>
+          </div>
+          `
+          nextText.disabled = false
+          nextText.innerHTML = icon_next
+          backText.disabled = false
+          backText.innerHTML = icon_back
+          wizard.prepend(divform4)
+          back.setAttribute('onclick' , 'stepp3(back)')
+          nextText.setAttribute('onclick' , 'stepp4()')
+        }else{
+          let form4 = document.getElementById('form_4')
+          form3.classList.remove('hidden')
+          form4.classList.add('hidden')
+          back.setAttribute('onclick' , 'stepp2(back)')
+          nextText.setAttribute('onclick' , 'stepp3()')
+        }
+        
+    }
+      function stepp4(value = null){
+        let form4 = document.getElementById('form_4')
+        line4.classList.toggle('bg-gray-300')
+        line4.classList.toggle('bg-[#0b0d1a]')
+        step5.children[0].classList.toggle('bg-white')
+        step5.children[0].classList.toggle('bg-red-500')
+        step5.classList.toggle('text-red-500')
+        
+        if (value == null) { 
+          form4.classList.add('hidden')
+          form5.classList.remove('hidden')
+          let icon_next = nextText.innerHTML
+          let icon_back = backText.innerHTML
+          nextText.disabled = true
+          nextText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+          backText.disabled = true
+          backText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+          // divform5 = document.createElement('div')
+          // divform5.setAttribute('id' , 'form_5')
+          // divform5.classList = `w-full flex flex-col items-center justify-between  rounded-[10px] p-2 gap-3`
+          // divform5.innerHTML = `
+          // <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+          //   <input onclick = "usage('call_usage')" type = "radio" class = "check4" name = "check4">
+          //   <span>صفر</span>
+          // </label>
+          // <div id = "usagee" class = "w-full flex flex-col items-center gap-3">
+          // <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+          // <input onclick = "usage()" type = "radio" class = "check4" name = "check4">
+          // <span>کارکرد</span>
+          // </label>
+          // </div>
+          // `
+          // wizard.prepend(divform5)
+          nextText.disabled = false
+          nextText.innerHTML = icon_next
+          backText.disabled = false
+          backText.innerHTML = icon_back
+          back.setAttribute('onclick' , 'stepp4(back)')
+          nextText.setAttribute('onclick' , 'stepp5()')
+        }else{
+          let form5 = document.getElementById('form_5')
+          form4.classList.remove('hidden')
+          form5.classList.add('hidden')
+          back.setAttribute('onclick' , 'stepp3(back)')
+          nextText.setAttribute('onclick' , 'stepp4()')
+        }
+        
+    }
+
+    function stepp5(value = null){
+      let form5 = document.getElementById('form_5')
+      line5.classList.toggle('bg-gray-300')
+      line5.classList.toggle('bg-[#0b0d1a]')
+      step6.children[0].classList.toggle('bg-white')
+      step6.children[0].classList.toggle('bg-red-500')
+      step6.classList.toggle('text-red-500')
+  
+      if (value == null) { 
+        let icon_next = nextText.innerHTML
+        let icon_back = backText.innerHTML
+        nextText.disabled = true
+        nextText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+        backText.disabled = true
+        backText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
+        form5.classList.add('hidden')
+        divform6 = document.createElement('div')
+        divform6.setAttribute('id' , 'form_6')
+        divform6.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
+        divform6.innerHTML = `
+        <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+          <input onclick = "price('car_price')" type = "radio" class = "check5" name = "prices" value = "توافقی">
+          <span>توافقی</span>
+        </label>
+        <div id = "prices" class = "w-full flex flex-col items-center gap-3">
+        <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+        <input onclick = "price()" type = "radio" class = "check5" name = "prices">
+        <span>قیمت</span>
+        </label>
+        </div>
+        `
+        nextText.disabled = false
+        nextText.innerHTML = icon_next
+        backText.disabled = false
+        backText.innerHTML = icon_back
+        wizard.prepend(divform6)
+        back.setAttribute('onclick' , 'stepp5(back)')
+        nextText.setAttribute('onclick' , 'stepp6()')
+      }else{
+        let form6 = document.getElementById('form_6')
+        form5.classList.remove('hidden')
+        form6.classList.add('hidden')
+        back.setAttribute('onclick' , 'stepp4(back)')
+        nextText.setAttribute('onclick' , 'stepp5()')
+      }
+      
+  }
+
+    function stepp6(value = null){
+      let form6 = document.getElementById('form_6')
+      line6.classList.toggle('bg-gray-300')
+      line6.classList.toggle('bg-[#0b0d1a]')
+      step7.children[0].classList.toggle('bg-white')
+      step7.children[0].classList.toggle('bg-red-500')
+      step7.classList.toggle('text-red-500')
+  
+      if (value == null) { 
+        form6.classList.add('hidden')
+        form7.classList.remove('hidden')
+        // divform6 = document.createElement('div')
+        // divform6.setAttribute('id' , 'form_6')
+        // divform6.classList = `w-full flex flex-col items-center justify-between  rounded-[10px] p-2 gap-3`
+        // divform6.innerHTML = `
+        // <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+        //  <span>توضیحات تکمیلی را بنویسید</span>
+        //   <span>(اختیاری)</span>
+        // </div>
+        // <textarea name="" cols = "7" rows = "5" class="w-full min-h-40 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700 outline-none transition duration-300 placeholder:text-slate-400 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10">توضیحات...</textarea>
+        // `
+        // wizard.prepend(divform6)
+        back.setAttribute('onclick' , 'stepp6(back)')
+        nextText.setAttribute('onclick' , 'stepp7()')
+      }else{
+        let form7 = document.getElementById('form_7')
+        form6.classList.remove('hidden')
+        form7.classList.add('hidden')
+        back.setAttribute('onclick' , 'stepp5(back)')
+        nextText.setAttribute('onclick' , 'stepp6()')
+      }
+      
+  }
+
+    function stepp7(value = null){
+      if (nextText.type == "submit") {
+        nextText.type = "button"
+      }
+      let form7 = document.getElementById('form_7')
+      line7.classList.toggle('bg-gray-300')
+      line7.classList.toggle('bg-[#0b0d1a]')
+      step8.children[0].classList.toggle('bg-white')
+      step8.children[0].classList.toggle('bg-red-500')
+      step8.classList.toggle('text-red-500')
+  
+      if (value == null) { 
+        form7.classList.add('hidden')
+        divform8 = document.createElement('div')
+        divform8.setAttribute('id' , 'form_8')
+        divform8.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
+        divform8.innerHTML = `
+
+        <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+          <span>توضیحات تکمیلی را بنویسید</span>
+           <span>(اختیاری)</span>
+         </div>
+         <textarea name="description" cols = "7" rows = "5" class="w-full min-h-40 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10" placeholder = "توضیحات..."></textarea>
+        
+        `
+     
+        wizard.prepend(divform8)
+        back.setAttribute('onclick' , 'stepp7(back)')
+        nextText.setAttribute('onclick' , 'stepp8()')
+      }else{
+        let form7 = document.getElementById('form_7')
+        let form8 = document.getElementById('form_8')
+        form7.classList.remove('hidden')
+        form8.classList.add('hidden')
+        back.setAttribute('onclick' , 'stepp6(back)')
+        nextText.setAttribute('onclick' , 'stepp7()')
+      }
+      
+  }
+
+    function stepp8(value = null){
+      console.log("7")
+      let form8 = document.getElementById('form_8')
+      line8.classList.toggle('bg-gray-300')
+      line8.classList.toggle('bg-[#0b0d1a]')
+      step9.children[0].classList.toggle('bg-white')
+      step9.children[0].classList.toggle('bg-red-500')
+      step9.classList.toggle('text-red-500')
+  
+      if (value == null) { 
+        form8.classList.add('hidden')
+        divform9 = document.createElement('div')
+        divform9.setAttribute('id' , 'form_9')
+        divform9.classList = `w-full flex flex-col items-center justify-between  rounded-[10px] p-2 gap-3`
+        divform9.innerHTML = `
+
+        <div class = "flex flex-wrap items-center gap-2 text-sm font-bold text-slate-700">
+        <span>تصاویر یا ویدیو را بارگذاری کنید</span>
+        <span>(اختیاری)</span>
+        </div>
+        <div class = "flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <input accept="image/*" class = "w-full sm:w-48 min-h-40 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40 file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" type = "file" name = "img[]" multiple placeholder = "افزودن عکس">
+        <input accept="video/*" class = "w-full sm:w-48 min-h-40 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40 file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" type = "file" name = "video[]" multiple placeholder = "افزون ویدیو">
+        </div>
+        `
+        wizard.prepend(divform9)
+        back.setAttribute('onclick' , 'stepp8(back)')
+        nextText.setAttribute('onclick' , 'stepp9()')
+      }else{
+        // nextText.type = "button"
+        let form9 = document.getElementById('form_9')
+        form8.classList.remove('hidden')
+        form9.classList.add('hidden')
+        back.setAttribute('onclick' , 'stepp7(back)')
+        nextText.setAttribute('onclick' , 'stepp8()')
+      }
+      
+  }
+
+  function stepp9(){
+     nextText.type = "submit"
+   }
+    
+    function usage(value = null){ 
+      console.log("rere")
+      let usagee = document.getElementById('usagee')
+      if (usagee.children.length < 2 && value == null) {
+        usagee.innerHTML += `
+        <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+        <span>کارکرد خود را وارد کنید</span>
+        <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
+        </div>`
+      }else if(usagee.children.length == 2 && value != null){
+        usagee.children[1].remove()
+        }
+    }
+
+    
+    function price(value = null){ 
+      console.log("rere")
+      let prices = document.getElementById('prices')
+      if (prices.children.length < 2 && value == null) {
+        prices.innerHTML += `
+        <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+        <span>کارکرد خود را وارد کنید</span>
+        <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "prices" id = "_carusage" placeholder = "قیمت...">
+        </div>`
+      }else if(prices.children.length == 2 && value != null){
+        prices.children[1].remove()
+        }
+    }
+
+
+    // ==========================================
+// اعتبارسنجی مراحل فرم موتورو
+// ==========================================
+
+// افزودن گزینه پیش‌فرض به فهرست‌ها
+function addSelectPlaceholder(select, title) {
+    if (!select) return;
+
+    const option = document.createElement('option');
+    option.value = '';
+    option.textContent = title;
+    option.disabled = true;
+    option.selected = true;
+
+    select.insertBefore(option, select.firstChild);
+    select.value = '';
+}
+
+// وضعیت بدنه و رنگ‌ها
+document.querySelectorAll('#form_5 select').forEach((select, index) => {
+    const titles = [
+        'رنگ بدنه را انتخاب کنید',
+        'رنگ داخل را انتخاب کنید',
+        'وضعیت بدنه را انتخاب کنید'
+    ];
+
+    addSelectPlaceholder(select, titles[index]);
+});
+
+// استان و شهر
+addSelectPlaceholder(province, 'استان را انتخاب کنید');
+addSelectPlaceholder(city, 'شهر را انتخاب کنید');
+
+
+// تابع بررسی انتخاب رادیو
+function validateRadio(selector, message) {
+    const selected = document.querySelector(selector + ':checked');
+
+    if (!selected) {
+        alert(message);
+        return false;
+    }
+
+    return true;
+}
+
+
+// نگهداری توابع اصلی
+const originalStepp1 = stepp1;
+const originalStepp2 = stepp2;
+const originalStepp3 = stepp3;
+const originalStepp4 = stepp4;
+const originalStepp5 = stepp5;
+const originalStepp6 = stepp6;
+const originalStepp7 = stepp7;
+const originalStepp8 = stepp8;
+
+
+// مرحله اول: انتخاب برند
+stepp1 = function(value = null) {
+    if (value == null) {
+        if (!validateRadio('.check', 'لطفاً برند خودرو را انتخاب کنید')) {
+            return;
+        }
+    }
+
+    originalStepp1(value);
+};
+
+
+// مرحله دوم: انتخاب مدل
+stepp2 = function(value = null) {
+    if (value == null) {
+        if (!validateRadio('.check1', 'لطفاً مدل خودرو را انتخاب کنید')) {
+            return;
+        }
+    }
+
+    originalStepp2(value);
+};
+
+
+// مرحله سوم: انتخاب سال ساخت
+stepp3 = function(value = null) {
+    if (value == null) {
+        if (!validateRadio('.check2', 'لطفاً سال ساخت خودرو را انتخاب کنید')) {
+            return;
+        }
+    }
+
+    originalStepp3(value);
+};
+
+
+// مرحله چهارم: صفر یا کارکرد
+stepp4 = function(value = null) {
+    if (value == null) {
+        const selected = document.querySelector('.check4:checked');
+
+        if (!selected) {
+            alert('لطفاً وضعیت کارکرد خودرو را انتخاب کنید');
+            return;
+        }
+
+        // اگر خودرو کارکرده باشد، مقدار کارکرد هم اجباری است
+        if (selected.value !== 'صفر') {
+            const usageInput = document.querySelector('#usagee input[name="use_car"]');
+
+            if (!usageInput || !usageInput.value.trim()) {
+                alert('لطفاً میزان کارکرد خودرو را وارد کنید');
+                if (usageInput) usageInput.focus();
+                return;
+            }
+        }
+    }
+
+    originalStepp4(value);
+};
+
+
+// مرحله پنجم: رنگ‌ها و وضعیت بدنه
+stepp5 = function(value = null) {
+    if (value == null) {
+        const selects = document.querySelectorAll('#form_5 select');
+
+        for (const select of selects) {
+            if (!select.value) {
+                alert('لطفاً تمام گزینه‌های وضعیت بدنه را انتخاب کنید');
+                select.focus();
+                return;
+            }
+        }
+    }
+
+    originalStepp5(value);
+};
+
+
+// مرحله ششم: قیمت
+stepp6 = function(value = null) {
+    if (value == null) {
+        const selected = document.querySelector('.check5:checked');
+
+        if (!selected) {
+            alert('لطفاً وضعیت قیمت خودرو را انتخاب کنید');
+            return;
+        }
+
+        // اگر قیمت توافقی نیست، مبلغ باید وارد شود
+        if (selected.value !== 'توافقی') {
+            const priceInput = document.querySelector('#prices input[name="prices"]');
+
+            if (!priceInput || !priceInput.value.trim()) {
+                alert('لطفاً قیمت خودرو را وارد کنید');
+                if (priceInput) priceInput.focus();
+                return;
+            }
+        }
+    }
+
+    originalStepp6(value);
+};
+
+
+// مرحله هفتم: استان و شهر
+stepp7 = function(value = null) {
+    if (value == null) {
+        if (!province.value) {
+            alert('لطفاً استان را انتخاب کنید');
+            province.focus();
+            return;
+        }
+
+        if (!city.value) {
+            alert('لطفاً شهر را انتخاب کنید');
+            city.focus();
+            return;
+        }
+    }
+
+    originalStepp7(value);
+};
+
+
+// مرحله هشتم: توضیحات و آپلود عکس و ویدیو
+stepp8 = function(value = null) {
+    originalStepp8(value);
+
+    // فقط هنگام رفتن به مرحله آپلود
+    if (value == null) {
+        const form9 = document.getElementById('form_9');
+
+        if (!form9) return;
+
+        form9.innerHTML = `
+            <div class="w-full flex flex-col gap-5">
+
+                <div class="flex flex-col gap-2">
+                    <span class="text-sm font-bold text-slate-700">
+                        بارگذاری تصاویر خودرو
+                    </span>
+
+                    <label for="imageUpload"
+                        class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
+
+                        <svg class="size-9 text-brand" fill="none" stroke="currentColor"
+                            stroke-width="1.7" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="m21 15-5-5L5 21"/>
+                        </svg>
+
+                        <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
+                            انتخاب عکس
+                        </span>
+
+                        <span id="imageFileName" class="text-xs text-slate-500">
+                            هنوز عکسی انتخاب نشده است
+                        </span>
+                    </label>
+
+                    <input
+                        id="imageUpload"
+                        accept="image/*"
+                        class="hidden"
+                        type="file"
+                        name="img[]"
+                        multiple
+                    >
+                </div>
+
+
+                <div class="flex flex-col gap-2">
+                    <span class="text-sm font-bold text-slate-700">
+                        بارگذاری ویدیوی خودرو
+                    </span>
+
+                    <label for="videoUpload"
+                        class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
+
+                        <svg class="size-9 text-brand" fill="none" stroke="currentColor"
+                            stroke-width="1.7" viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="3"/>
+                            <path d="m10 9 5 3-5 3z"/>
+                        </svg>
+
+                        <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
+                            انتخاب ویدیو
+                        </span>
+
+                        <span id="videoFileName" class="text-xs text-slate-500">
+                            هنوز ویدیویی انتخاب نشده است
+                        </span>
+                    </label>
+
+                    <input
+                        id="videoUpload"
+                        accept="video/*"
+                        class="hidden"
+                        type="file"
+                        name="video[]"
+                        multiple
+                    >
+                </div>
+
+                <p class="text-xs text-slate-400">
+                    بارگذاری عکس و ویدیو اختیاری است.
+                </p>
+
+            </div>
+        `;
+
+        // نمایش تعداد فایل‌های انتخاب‌شده
+        const imageUpload = document.getElementById('imageUpload');
+        const videoUpload = document.getElementById('videoUpload');
+
+        const imageFileName = document.getElementById('imageFileName');
+        const videoFileName = document.getElementById('videoFileName');
+
+        imageUpload.addEventListener('change', function() {
+            const count = this.files.length;
+
+            imageFileName.textContent = count
+                ? `${count} عکس انتخاب شد`
+                : 'هنوز عکسی انتخاب نشده است';
+        });
+
+        videoUpload.addEventListener('change', function() {
+            const count = this.files.length;
+
+            videoFileName.textContent = count
+                ? `${count} ویدیو انتخاب شد`
+                : 'هنوز ویدیویی انتخاب نشده است';
+        });
+    }
+};
+
+
+
+// اسکرول خودکار مرحله فعال
+const stepPanel = document.getElementById('panel');
+
+function scrollActiveStep() {
+
+    const activeStep = stepPanel.querySelector(
+        '[id^="step-"].text-red-500'
+    );
+
+    if (!activeStep) return;
+
+    activeStep.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center'
+    });
+}
+
+
+// تشخیص تغییر مرحله فعال
+const stepObserver = new MutationObserver(() => {
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            scrollActiveStep();
+        });
+    });
+
+});
+
+stepObserver.observe(stepPanel, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class']
+});
+  </script>
+</body>
+</html>
