@@ -4,16 +4,23 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\year_of_manufacture;
-
+use App\Models\modell;
+use App\Models\year_model_id;
 
 class YearOfManufactureController extends Controller
 {
     public function create(){
-        return view('admin.year_of_manufacture.create');
+        $modells = modell::all();
+        return view('admin.yaer_of_manufacture.create' , ['modells' => $modells]);
     }
     public function store(Request $request){
-        year_of_manufacture::create([
-            'yaer' => $request->year
+        // dd($request->model_id);
+       $year = year_of_manufacture::create([
+            'year' => $request->year
+        ]);
+        year_model_id::create([
+            'year_id' => $year->id,
+            'model_id' => $request->model_id
         ]);
     }
     public function delete(year_of_manufacture $year_of_manufacture){

@@ -14,6 +14,7 @@ use App\Http\controllers\CountryOfManufactureController;
 use App\Http\controllers\EngineDisplacementController;
 use App\Http\controllers\YearOfManufactureController;
 use App\Http\controllers\CompanyController;
+use App\Http\controllers\NoticeCarController;
 
 
 use App\Http\Middleware\Check_roles;
@@ -24,6 +25,12 @@ Route::get('/', function () {
     return view('home');
 })->name("home");
 
+Route::get('/form/step' , [NoticeCarController::class , 'create']);
+Route::get('/notice/index' , [NoticeCarController::class , 'index']);
+Route::post('/form/store' , [NoticeCarController::class , 'store'])->name('store');
+Route::post('/brand/model' , [NoticeCarController::class , 'brnad_model'])->name('brnad_model');
+Route::post('/year/model' , [NoticeCarController::class , 'year_model'])->name('year_model');
+
 Route::get('/form/step', function () {
     return view("form");
 });
@@ -32,6 +39,28 @@ Route::get('/car_body_types', function () {
     Schema::table('car_body_types', function (Blueprint $table) {
         $table->string('is_active')->nullable()->after('title');
         $table->string('show_in_home')->nullable()->after('is_active');
+    });
+});
+
+Route::get('/notice_cars', function () {
+    Schema::table('notice_cars', function (Blueprint $table) {
+        $table->string('brand')->after('id');
+        $table->string('model')->after('brand');
+        $table->string('year')->after('model');
+        $table->string('use_car')->after('year');
+        $table->string('color_car')->after('use_car');
+        $table->string('body_status')->after('color_car');
+        $table->string('price')->after('body_status');
+        $table->string('province')->after('price');
+        $table->string('city')->after('province');
+        $table->string('description')->nullable()->after('city');
+    });
+});
+
+Route::get('/year_model_ids', function () {
+    Schema::table('year_model_ids', function (Blueprint $table) {
+        $table->string('year_id')->nullable()->after('id');
+        $table->string('model_id')->nullable()->after('year_id');
     });
 });
 
@@ -149,6 +178,8 @@ Route::group([
 Route::group([
     'prefix' => 'year_of_manufacture',
     'as' => 'year_of_manufacture.',
+    'controller' => YearOfManufactureController::class,
+] , function(){
     'controller' => EngineDisplacementController::class,
 ], function () {
 

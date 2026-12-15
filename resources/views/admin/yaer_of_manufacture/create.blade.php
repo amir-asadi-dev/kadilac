@@ -13,6 +13,12 @@
         @csrf
         <label for="">سال</label>
         <input class = "border w-40 rounded-[10px]" type="text" name="year" id="year" required>
+        <label for="">برندها</label>
+        <select name="model_id">
+            @foreach($modells as $modell)
+                <option value="{{$modell->id}}">{{$modell->title}}</option>
+            @endforeach    
+        </select>
         <button class = "w-30 h-10 border rounded-[10px]">ok</button>
     </form>
 </body>

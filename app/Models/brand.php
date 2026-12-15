@@ -13,4 +13,7 @@ class brand extends Model
         'is_active',
         'show_in_home'
     ];
+    public function model(){
+        return $this->hasMany(modell::class , 'brand_id');
+    }
 }
