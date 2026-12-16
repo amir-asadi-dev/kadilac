@@ -31,9 +31,9 @@ Route::post('/form/store' , [NoticeCarController::class , 'store'])->name('store
 Route::post('/brand/model' , [NoticeCarController::class , 'brnad_model'])->name('brnad_model');
 Route::post('/year/model' , [NoticeCarController::class , 'year_model'])->name('year_model');
 
-Route::get('/form/step', function () {
-    return view("form");
-});
+// Route::get('/form/step', function () {
+//     return view("form");
+// });
 
 Route::get('/car_body_types', function () {
     Schema::table('car_body_types', function (Blueprint $table) {
@@ -180,8 +180,6 @@ Route::group([
     'as' => 'year_of_manufacture.',
     'controller' => YearOfManufactureController::class,
 ] , function(){
-    'controller' => EngineDisplacementController::class,
-], function () {
 
     Route::get('/create', 'create')->name('create');
     Route::post('/store', 'store')->name('store');
