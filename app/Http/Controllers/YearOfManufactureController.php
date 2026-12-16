@@ -5,13 +5,15 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\year_of_manufacture;
 use App\Models\modell;
+use App\Models\brand;
 use App\Models\year_model_id;
 
 class YearOfManufactureController extends Controller
 {
     public function create(){
-        $modells = modell::all();
-        return view('admin.yaer_of_manufacture.create' , ['modells' => $modells]);
+        $brands = brand::all();
+        $models = modell::all();
+        return view('admin.yaer_of_manufacture.create' , ['models' => $models , 'brands' => $brands]);
     }
     public function store(Request $request){
         // dd($request->model_id);

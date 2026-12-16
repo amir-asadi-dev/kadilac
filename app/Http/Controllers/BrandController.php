@@ -24,8 +24,8 @@ class BrandController extends Controller
             'is_active' => $request->is_active,
             'show_in_home' => $request->show_in_home
         ]);
-        dd($request->all());
-    }
+        // dd($request->title);
+    }   
     public function delete(brand $brand){
         $brand->delete();
     }
