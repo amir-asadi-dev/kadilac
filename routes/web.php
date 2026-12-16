@@ -22,14 +22,14 @@ use App\Http\Middleware\CheckUser;
 
 
 Route::get('/', function () {
-    return view('home');
+    return view('home2');
 })->name("home");
 
-Route::get('/form/step' , [NoticeCarController::class , 'create']);
-Route::get('/notice/index' , [NoticeCarController::class , 'index']);
-Route::post('/form/store' , [NoticeCarController::class , 'store'])->name('store');
-Route::post('/brand/model' , [NoticeCarController::class , 'brnad_model'])->name('brnad_model');
-Route::post('/year/model' , [NoticeCarController::class , 'year_model'])->name('year_model');
+Route::get('/form/step', [NoticeCarController::class, 'create']);
+Route::get('/notice/index', [NoticeCarController::class, 'index']);
+Route::post('/form/store', [NoticeCarController::class, 'store'])->name('store');
+Route::post('/brand/model', [NoticeCarController::class, 'brnad_model'])->name('brnad_model');
+Route::post('/year/model', [NoticeCarController::class, 'year_model'])->name('year_model');
 
 Route::get('/form/step', function () {
     return view("form");
@@ -179,8 +179,6 @@ Route::group([
     'prefix' => 'year_of_manufacture',
     'as' => 'year_of_manufacture.',
     'controller' => YearOfManufactureController::class,
-] , function(){
-    'controller' => EngineDisplacementController::class,
 ], function () {
 
     Route::get('/create', 'create')->name('create');
@@ -244,3 +242,5 @@ Route::group([
     // Route::get("/edite/{id}", "edite")->name("edite")->middleware(CheckUser::class, Check_roles::class);
     Route::get("/edite/{id}", "edite")->name("edite")->middleware([CheckUser::class, Check_roles::class . ":ویرایش کاربر"]);
 });
+
+Route::view("/loginCon", "ErrorePage.logincon")->name("logincon");
