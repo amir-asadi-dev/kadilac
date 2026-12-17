@@ -14,6 +14,7 @@ use App\Http\controllers\CountryOfManufactureController;
 use App\Http\controllers\EngineDisplacementController;
 use App\Http\controllers\YearOfManufactureController;
 use App\Http\controllers\CompanyController;
+use App\Http\controllers\TipController;
 use App\Http\controllers\NoticeCarController;
 
 
@@ -110,6 +111,21 @@ Route::group([
     Route::post('/store', 'store')->name('store');
     Route::get('edit/{modell}', 'edit')->name('edit');
     Route::get('delete/{modell}', 'delete')->name('delete');
+    Route::post('update', 'update')->name('update');
+    Route::get('index', 'index')->name('index');
+
+});
+
+Route::group([
+    'prefix' => 'tip',
+    'as' => 'tip.',
+    'controller' => TipController::class,
+], function () {
+
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store');
+    Route::get('edit/{tip}', 'edit')->name('edit');
+    Route::get('delete/{tip}', 'delete')->name('delete');
     Route::post('update', 'update')->name('update');
     Route::get('index', 'index')->name('index');
 
