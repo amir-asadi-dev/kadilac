@@ -20,4 +20,6 @@ Route::group([
     Route::post("/sendLoginCode", "sendLoginCode");
     Route::post("/loginWithCode", "checkLoginCode");
     Route::post("/loginWithPass", "checkLoginPass");
+    Route::post("/checkCreateRole", "checkCreateRole");
+    Route::post("/checkIsUser", "checkIsUser");
 });

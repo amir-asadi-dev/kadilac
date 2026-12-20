@@ -204,7 +204,7 @@ class UserController extends Controller
                 'کاربر با موفقیت ایجاد شد'
             );
         }
-
+        return redirect()->back()->with("message", "کاربر با موفقیت اضافه شد");
     }
     public function list()
     {
@@ -266,9 +266,29 @@ class UserController extends Controller
                 "permissions_id" => $per
             ]);
         }
+        return redirect()->back()->with("message", "با موفقیت ثبت شد");
     }
     public function logincon()
     {
         return view("ErrorePage.logincon");
+    }
+
+    public function checkCreateRole(Request $request)
+    {
+        $roleName = $request->input("roleName");
+        $isRole = Role::where("title", $roleName)->first();
+        if (!$isRole) {
+            return response()->json(['status' => true]);
+        }
+    }
+    public function checkIsUser(Request $request)
+    {
+        $phoneNumber = $request->input("phoneNumber");
+        $isUser = User::where("phoneNumber", $phoneNumber)->first();
+        if ($isUser) {
+            return response()->json(false);
+        } else if (!$isUser) {
+            return response()->json(true);
+        }
     }
 }

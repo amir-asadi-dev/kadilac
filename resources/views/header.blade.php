@@ -118,7 +118,7 @@
                                 hover:border-slate-200 hover:bg-slate-50
                                 transition-all duration-200">
                                 @if (!Auth::user()->img)
-                                    <img src="{{ asset('assets/img/user.png') }}" class="size-9 rounded-xl object-cover"
+                                    <img src="{{ asset('assets/img/user.jpg') }}" class="size-9 rounded-xl object-cover"
                                         alt="پروفایل">
                                 @else
                                     <img src="{{ asset('storage/' . Auth::user()->img) }}"
