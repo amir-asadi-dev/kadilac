@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\tip;
 use App\Models\modell;
+use App\Models\brand;
 
 class TipController extends Controller
 {
      public function create(){
-        $modells = modell::all();
-        $tips = tip::all();
-        return view('admin.tip.create' , ['tips' => $tips , 'modells' => $modells]);
+        $models = modell::all();
+        $brands = brand::all();
+        return view('admin.tip.create' , ['brands' => $brands , 'models' => $models]);
     }
     public function store(Request $request){
         // dd($request->all());
@@ -21,7 +22,8 @@ class TipController extends Controller
         ]);
     }
     public function delete(tip $tip){
-        $tip->delete();
+    //    dd($tip->model->tip);
+       $tip->delete();
     }
     public function index(){
         $tips = tip::all();

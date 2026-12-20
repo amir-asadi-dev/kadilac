@@ -26,6 +26,7 @@ Route::get('/', function () {
     return view('home');
 })->name("home");
 
+Route::post('/model-tip', [NoticeCarController::class, 'model_tip']);
 Route::get('/form/step' , [NoticeCarController::class , 'create']);
 Route::get('/notice/index' , [NoticeCarController::class , 'index']);
 Route::post('/form/store' , [NoticeCarController::class , 'store'])->name('store');
@@ -40,6 +41,12 @@ Route::get('/car_body_types', function () {
     Schema::table('car_body_types', function (Blueprint $table) {
         $table->string('is_active')->nullable()->after('title');
         $table->string('show_in_home')->nullable()->after('is_active');
+    });
+});
+
+Route::get('/notice_cars/type', function () {
+    Schema::table('notice_cars', function (Blueprint $table) {
+        $table->string('type')->nullable()->after('model')->nullable();
     });
 });
 

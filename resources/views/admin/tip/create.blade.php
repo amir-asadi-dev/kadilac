@@ -9,7 +9,7 @@
     <script src="{{asset('assets/js/tailwind.js')}}"></script>
     <script src="{{asset('assets/js/jquery.js')}}"></script>
 
-    <title>ثبت مدل خودرو</title>
+    <title>ثبت سال تولید خودرو</title>
 </head>
 
 <body class="bg-[#f5f6fb] text-slate-800 min-h-screen">
@@ -22,50 +22,126 @@
             <div class="w-20 h-20 rounded-full border-2 border-dashed border-slate-300 bg-white flex items-center justify-center mx-auto mb-4">
 
                 <svg class="w-10 h-10 text-[#d20b40]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                        d="M5 17h14l-1.5-6a2 2 0 0 0-2-1.5h-7A2 2 0 0 0 6.5 11L5 17Zm0 0v2m14-2v2M7 17h10" />
+                    <rect x="3" y="5" width="18" height="16" rx="2" stroke-width="1.8"/>
+                    <path stroke-width="1.8" stroke-linecap="round" d="M16 3v4M8 3v4M3 11h18"/>
+                    <path stroke-width="1.8" stroke-linecap="round" d="M8 15h3"/>
                 </svg>
 
             </div>
 
             <h1 class="text-2xl font-black text-slate-900">
-                ثبت اطلاعات مدل خودرو
+                ثبت سال تولید خودرو
             </h1>
 
             <p class="text-sm text-slate-500 mt-3">
-                لطفاً اطلاعات مدل جدید خودرو را وارد کنید
+                لطفاً اطلاعات سال تولید خودرو را وارد کنید
             </p>
 
         </div>
 
 
-        <!-- فرم ثبت مدل -->
+        <!-- فرم اصلی -->
         <form action="{{route('tip.store')}}"
             class="bg-white rounded-[25px] border border-slate-100 shadow-sm p-5 md:p-8 flex flex-col gap-6"
             method="post" enctype="multipart/form-data">
 
             @csrf
 
-
-            <!-- عنوان فرم -->
+            <!-- عنوان -->
             <div class="border-b border-slate-100 pb-5">
 
                 <h2 class="text-xl font-black text-slate-900">
-                    اطلاعات مدل خودرو
+                    اطلاعات خودرو
                 </h2>
 
                 <p class="text-sm text-slate-400 mt-2">
-                    مشخصات مدل جدید را در فرم زیر وارد کنید.
+                    برند، مدل و سال تولید خودرو را مشخص کنید.
                 </p>
 
             </div>
 
 
-            <!-- نام مدل -->
+            <!-- انتخاب برند و مدل -->
+            <div id="form_7"
+                class="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-2xl border border-slate-100 bg-white">
+
+                <!-- برند -->
+                <div>
+
+                    <label class="block text-sm font-bold mb-3">
+                        برند خودرو <span class="text-[#d20b40]">*</span>
+                    </label>
+
+                    <div class="relative">
+
+                        <select name="brand_id" id="brand"
+                            class="w-full h-14 rounded-xl border border-slate-200 bg-[#f7f8fc] px-4 pl-10 text-sm outline-none transition focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100 appearance-none cursor-pointer">
+
+                            @foreach ($brands as $brand)
+                                <option value="{{ $brand->id }}">
+                                    {{ $brand->title }}
+                                </option>
+                            @endforeach
+
+                        </select>
+
+                        <div class="absolute left-4 top-5 pointer-events-none text-slate-500">
+
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    d="m19 9-7 7-7-7" />
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- مدل -->
+                <div>
+
+                    <label class="block text-sm font-bold mb-3">
+                        مدل خودرو <span class="text-[#d20b40]">*</span>
+                    </label>
+
+                    <div class="relative">
+
+                        <select name="model_id" id="models"
+                            class="w-full h-14 rounded-xl border border-slate-200 bg-[#f7f8fc] px-4 pl-10 text-sm outline-none transition focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100 appearance-none cursor-pointer">
+
+                            <option disabled selected>یک مدل انتخاب کنید</option>
+
+                            @foreach ($models as $model)
+                                <option value="{{ $model->id }}">
+                                    {{ $model->title }}
+                                </option>
+                            @endforeach
+
+                        </select>
+
+                        <div class="absolute left-4 top-5 pointer-events-none text-slate-500">
+
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    d="m19 9-7 7-7-7" />
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- سال تولید -->
             <div>
 
-                <label for="title" class="block text-sm font-bold mb-3">
-                    نام تیپ <span class="text-[#d20b40]">*</span>
+                <label for="tip" class="block text-sm font-bold mb-3">
+                    تیپ  <span class="text-[#d20b40]">*</span>
                 </label>
 
                 <div class="relative">
@@ -74,68 +150,24 @@
                         class="w-full h-14 rounded-xl border border-slate-200 bg-[#f7f8fc] px-12 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100"
                         type="text"
                         name="tip"
-                        id="title"
-                        placeholder="نام مدل خودرو را وارد کنید"
+                        id="tip"
+                        placeholder="تیپ خودرو را وارد کنید"
                         required>
 
                     <svg class="w-5 h-5 absolute right-4 top-4 text-slate-500"
                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
-                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                            d="M7 7h10M7 12h10M7 17h6" />
+                        <rect x="3" y="5" width="18" height="16" rx="2" stroke-width="1.8"/>
+                        <path stroke-width="1.8" stroke-linecap="round" d="M16 3v4M8 3v4M3 11h18"/>
 
                     </svg>
 
                 </div>
 
-            </div>
+                <p class="text-xs text-slate-400 mt-2">
+                    مثال: ۱۴۰۴
+                </p>
 
-
-            <!-- انتخاب برند -->
-            <div>
-
-                <label class="block text-sm font-bold mb-3">
-                    مدل خودرو <span class="text-[#d20b40]">*</span>
-                </label>
-
-                <div class="relative">
-
-                    <select name="model_id"
-                        class="w-full h-14 rounded-xl border border-slate-200 bg-[#f7f8fc] px-4 pl-10 text-sm outline-none transition focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100 appearance-none cursor-pointer">
-
-                        <option value="0">انتخاب برند خودرو</option>
-
-                        @foreach($modells as $model)
-
-                            <option value="{{$model->id}}">
-                                {{$model->title}}
-                            </option>
-
-                        @endforeach
-
-                    </select>
-
-                    <svg class="w-4 h-4 absolute left-4 top-5 text-slate-500 pointer-events-none"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            d="m19 9-7 7-7-7" />
-
-                    </svg>
-
-                </div>
-
-            </div>
-
-
-            <!-- وضعیت ها -->
-            <div class="space-y-5">
-
-
-            
-
-                <!-- نمایش در صفحه اول -->
-               
             </div>
 
 
@@ -150,66 +182,54 @@
 
                 </svg>
 
-                ثبت مدل خودرو
+                ثبت سال تولید خودرو
 
             </button>
-
 
         </form>
 
     </main>
 
 
-    <!-- JavaScript -->
+    <!-- AJAX -->
     <script>
 
-        // دریافت تمام سوییچ ها
-        const switches = document.querySelectorAll('[data-switch]');
+        const models = document.getElementById('models');
+        const province = document.getElementById('brand');
 
+        let api = "{{ url('/api') }}/";
 
-        // بررسی کلیک روی سوییچ ها
-        switches.forEach((switchBtn) => {
+        brand.addEventListener('change', () => {
 
-            switchBtn.addEventListener('click', () => {
+            $.ajax({
 
-                // دریافت آیدی input مربوط به سوییچ
-                const inputId = switchBtn.dataset.switch;
+                url: api + 'brands',
+                type: 'POST',
+                dataType: 'json',
 
-                const input = document.getElementById(inputId);
+                data: {
+                    brand_id: brand.value
+                },
 
-                // تغییر مقدار 0 به 1 و برعکس
-                const isActive = input.value === '1';
+                success(response) {
 
-                input.value = isActive ? '0' : '1';
+                    models.innerHTML = '<option value="">یک مدل انتخاب کنید</option>';
 
+                    (Array.isArray(response) ? response : []).forEach((brnad_model) => {
 
-                // تغییر ظاهر سوییچ
-                const circle = switchBtn.querySelector('span');
+                        const option = document.createElement('option');
 
-                if (input.value === '1') {
+                        option.value = brnad_model.id;
+                        option.textContent = brnad_model.title;
 
-                    switchBtn.classList.remove('bg-slate-300');
+                        models.append(option);
 
-                    switchBtn.classList.add('bg-[#d20b40]');
+                    });
 
-                    circle.classList.remove('right-1');
+                },
 
-                    circle.classList.add('right-6');
-
-                    switchBtn.setAttribute('aria-pressed', 'true');
-
-                } else {
-
-                    switchBtn.classList.remove('bg-[#d20b40]');
-
-                    switchBtn.classList.add('bg-slate-300');
-
-                    circle.classList.remove('right-6');
-
-                    circle.classList.add('right-1');
-
-                    switchBtn.setAttribute('aria-pressed', 'false');
-
+                error() {
+                    console.error('دریافت فهرست مدل ها انجام نشد.');
                 }
 
             });
