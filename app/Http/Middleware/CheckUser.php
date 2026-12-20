@@ -17,7 +17,7 @@ class CheckUser
     public function handle(Request $request, Closure $next): Response
     {
         if (!Auth::check()) {
-            return redirect("/lagincon");
+            return to_route("logincon");
         }
         // return $next($request);
         return $next($request);

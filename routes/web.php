@@ -20,12 +20,18 @@ use App\Http\controllers\NoticeCarController;
 
 use App\Http\Middleware\Check_roles;
 use App\Http\Middleware\CheckUser;
+use App\Http\Middleware\checkPermission_title;
 
 
 Route::get('/', function () {
-    return view('home');
+    return view('home2');
 })->name("home");
 
+Route::get('/form/step', [NoticeCarController::class, 'create']);
+Route::get('/notice/index', [NoticeCarController::class, 'index']);
+Route::post('/form/store', [NoticeCarController::class, 'store'])->name('store');
+Route::post('/brand/model', [NoticeCarController::class, 'brnad_model'])->name('brnad_model');
+Route::post('/year/model', [NoticeCarController::class, 'year_model'])->name('year_model');
 Route::post('/model-tip', [NoticeCarController::class, 'model_tip']);
 Route::get('/form/step' , [NoticeCarController::class , 'create']);
 Route::get('/notice/index' , [NoticeCarController::class , 'index']);
@@ -202,6 +208,7 @@ Route::group([
     'prefix' => 'year_of_manufacture',
     'as' => 'year_of_manufacture.',
     'controller' => YearOfManufactureController::class,
+], function () {
 ] , function(){
 
     Route::get('/create', 'create')->name('create');
@@ -244,24 +251,21 @@ Route::group([
     "as" => "User.",
     "controller" => UserController::class
 ], function () {
-    Route::get("/logincon", "logincon");
     Route::post("/signup", "create")->name("signup");
     Route::post("/login", "login")->name("login");
     Route::post("/createRol", "createRol")->name("createRol");
     Route::post("/createUser", "createUser")->name("createUser");
     Route::post("/update", "update")->name("update");
+    Route::get("/logincon", "logincon");
     Route::get("loginPage", "loginPage")->name("loginPage");
     Route::get("signupPage", "signupPage")->name("signupPage");
     Route::get("/profile", "profile")->name("profile")->middleware(CheckUser::class);
-    // Route::get("/userCreate", "userCreate")->name("userCreate")->middleware(CheckUser::class, Check_roles::class);
-    Route::get("/userCreate", "userCreate")->name("userCreate")->middleware([CheckUser::class, Check_roles::class . ":افزودن کاربر"]);
-    // Route::get("/role", "role")->name("role")->middleware(CheckUser::class, Check_roles::class);
-    Route::get("/role", "role")->name("role")->middleware([CheckUser::class, Check_roles::class . ":افزودن نقش"]);
-    // Route::get("/list", "list")->name("list")->middleware(CheckUser::class, Check_roles::class);
-    Route::get("/list", "list")->name("list")->middleware([CheckUser::class, Check_roles::class . ":لیست کاربران"]);
+    Route::get("/userCreate", "userCreate")->name("userCreate")->middleware([CheckUser::class, Check_roles::class ,checkPermission_title::class. ":افزودن کاربر"]);
+    Route::get("/role", "role")->name("role")->middleware([CheckUser::class, Check_roles::class ,checkPermission_title::class. ":افزودن نقش"]);
+    Route::get("/list", "list")->name("list")->middleware([CheckUser::class, Check_roles::class ,checkPermission_title::class. ":لیست کاربران"]);
     Route::get("/logOut/{id}", "logOut")->name("logOut")->middleware(CheckUser::class);
-    // Route::get("/delete/{id}", "delete")->name("delete")->middleware(CheckUser::class, Check_roles::class);
-    Route::get("/delete/{id}", "delete")->name("delete")->middleware([CheckUser::class, Check_roles::class . ":حذف کاربر"]);
-    // Route::get("/edite/{id}", "edite")->name("edite")->middleware(CheckUser::class, Check_roles::class);
-    Route::get("/edite/{id}", "edite")->name("edite")->middleware([CheckUser::class, Check_roles::class . ":ویرایش کاربر"]);
+    Route::get("/delete/{id}", "delete")->name("delete")->middleware([CheckUser::class, Check_roles::class ,checkPermission_title::class. ":حذف کاربر"]);
+    Route::get("/edite/{id}", "edite")->name("edite")->middleware([CheckUser::class, Check_roles::class ,checkPermission_title::class. ":ویرایش کاربر"]);
 });
+
+Route::view("/loginCon", "ErrorePage.logincon")->name("logincon");

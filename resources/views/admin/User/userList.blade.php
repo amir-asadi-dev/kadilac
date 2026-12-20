@@ -1,5 +1,5 @@
 @extends("dashbord")
-@section("content")
+@section("content2")
 
     <div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 py-10 px-4">
         <div class="max-w-7xl mx-auto space-y-6">

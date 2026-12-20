@@ -15,14 +15,11 @@ class Check_roles
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next, $permission): Response
+    public function handle(Request $request, Closure $next): Response
     {
-        // $permission = $request->route()->getName();
-
-        if (Gate::allows('checkPermission', $permission)) {
+        if (Gate::allows('checkPermission')) {
             return $next($request);
         }
-
-        abort(403);
+        return redirect("404");
     }
 }

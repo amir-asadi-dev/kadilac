@@ -27,28 +27,32 @@ class UserController extends Controller
     public function sendsignupCode(Request $request)
     {
         $phone = $request->input("phone");
-        // return response()->json($phone);
-        // die();
         $user = User::where("phoneNumber", $phone)->first();
-        // return response()->json($user);
         if ($user) {
             return response()->json(false);
         } else {
             $code = rand(1000, 10000);
             phone_code::upsert(["phoneNumber" => $phone, "code" => $code], ["phoneNumber"], ["code"]);
+            $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Accept: application/json',
+                'Api-Key: M1MIQPQ9s85i6dxdzTeRGx9t87AtRQJlXNiu01e7awuQz94TkI',
+                'Content-Type: application/json'
+            ]);
+            $payload = [
+                'code' => '7fvdx77gveizxqn',
+                'attributes' => [
+                    'activation_code' => $code,
+                ],
+                'recipient' => $phone,
+                'line_number' => '50002178584000',
+                'number_format' => 'english'
+            ];
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+            $response = curl_exec($ch);
             return response()->json(["time" => 60, "status" => true, "phone" => $phone]);
-            // $apiKey = 'YTBhZjhlNDAtZGI1Zi00ZWQ1LTkwNmYtZWU2MWFhYTkzY2M0NTcxZGQ3ZjY2Yzk1MmNjZmFiM2M2ZjVmNjBhMDg2MTQ=';
-            // $client = new \IPPanel\Client($apiKey);
-            // $patternValue = [
-            //     "activation_code" => $code
-            // ];
-            // $client->sendPattern(
-            //     '7fvdx77gveizxqn',
-            //     '+983000505',
-            //     $request->phoneNumber,
-            //     $patternValue
-            // );
-            // return response()->json(["time" => 60, "status" => true]);
         }
     }
     public function deletCode(Request $request)
@@ -75,7 +79,6 @@ class UserController extends Controller
     }
     public function create(Request $request)
     {
-        // $user = User::where("phoneNumber", $request->phoneNumber)->first();
         User::create([
             "password" => Hash::make($request->password),
             "phoneNumber" => $request->phoneNumber
@@ -83,7 +86,6 @@ class UserController extends Controller
         $us = User::where("phoneNumber", $request->phoneNumber)->first();
         Auth::login($us);
         $this->deleteCodeWithfunctionCreate($request->phoneNumber);
-        // dd(Auth::user());
         return to_route('home');
     }
     public function deleteCodeWithfunctionCreate($phone)
@@ -104,18 +106,26 @@ class UserController extends Controller
         } else {
             $code = rand(1000, 10000);
             phone_code::upsert(["phoneNumber" => $request->phone, "code" => $code], ["phoneNumber"], ["code"]);
+            $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Accept: application/json',
+                'Api-Key: M1MIQPQ9s85i6dxdzTeRGx9t87AtRQJlXNiu01e7awuQz94TkI',
+                'Content-Type: application/json'
+            ]);
+            $payload = [
+                'code' => '7fvdx77gveizxqn',
+                'attributes' => [
+                    'activation_code' => $code,
+                ],
+                'recipient' => $request->phone,
+                'line_number' => '50002178584000',
+                'number_format' => 'english'
+            ];
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+            $response = curl_exec($ch);
             return response()->json(["time" => 60, "type" => "sms", "status" => true, "phone" => $request->phone]);
-            // $apiKey = 'YTBhZjhlNDAtZGI1Zi00ZWQ1LTkwNmYtZWU2MWFhYTkzY2M0NTcxZGQ3ZjY2Yzk1MmNjZmFiM2M2ZjVmNjBhMDg2MTQ=';
-            // $client = new \IPPanel\Client($apiKey);
-            // $patternValue = [
-            //     "activation_code" => $code
-            // ];
-            // $client->sendPattern(
-            //     '7fvdx77gveizxqn',
-            //     '+983000505',
-            //     $request->phoneNumber,
-            //     $patternValue
-            // );
         }
     }
     public function checkLoginCode(Request $request)
@@ -194,7 +204,7 @@ class UserController extends Controller
                 'کاربر با موفقیت ایجاد شد'
             );
         }
-
+        return redirect()->back()->with("message", "کاربر با موفقیت اضافه شد");
     }
     public function list()
     {
@@ -256,9 +266,29 @@ class UserController extends Controller
                 "permissions_id" => $per
             ]);
         }
+        return redirect()->back()->with("message", "با موفقیت ثبت شد");
     }
     public function logincon()
     {
         return view("ErrorePage.logincon");
+    }
+
+    public function checkCreateRole(Request $request)
+    {
+        $roleName = $request->input("roleName");
+        $isRole = Role::where("title", $roleName)->first();
+        if (!$isRole) {
+            return response()->json(['status' => true]);
+        }
+    }
+    public function checkIsUser(Request $request)
+    {
+        $phoneNumber = $request->input("phoneNumber");
+        $isUser = User::where("phoneNumber", $phoneNumber)->first();
+        if ($isUser) {
+            return response()->json(false);
+        } else if (!$isUser) {
+            return response()->json(true);
+        }
     }
 }
