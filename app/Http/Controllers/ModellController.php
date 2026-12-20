@@ -21,6 +21,7 @@ class modellController extends Controller
         ]);
     }
     public function delete(modell $modell){
+        dd($modell->tip);
         $modell->delete();
     }
     public function index(){

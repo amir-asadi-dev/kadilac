@@ -818,6 +818,7 @@ main > div > div::before {
                   'id' : id1
                 },
                 success:function(data){
+           
                    nextText.disabled = false
                    nextText.innerHTML = icon_next
                    backText.disabled = false
@@ -839,13 +840,7 @@ main > div > div::before {
                   }
                   }
               })
-            }else{
-              // alert("برند خود را انتخاب کنید")
-              // return
             }
-
-
-
         line2.classList.toggle('bg-gray-300')
         line2.classList.toggle('bg-[#0b0d1a]')
         step3.children[0].classList.toggle('bg-white')
@@ -862,6 +857,7 @@ main > div > div::before {
           form3.classList.add('hidden')
         }
       }
+ 
       function stepp3(value = null){
         let form3 = document.getElementById('form_3')
         line3.classList.toggle('bg-gray-300')
@@ -1413,6 +1409,163 @@ stepp8 = function(value = null) {
 };
 
 
+
+
+// ==========================================
+// مرحله اختیاری «انتخاب تیپ» (فقط برای مدل‌هایی که تیپ دارند)
+// ==========================================
+let selectedType = null;
+let typeLoading = false;
+const TYPES_URL = "{{ url('/model-tip') }}";
+const YEAR_URL = "{{ route('year_model') }}";
+
+// تیپ انتخاب‌شده همراه درخواست سال ساخت هم ارسال می‌شود (اگر بک‌اند نخواهد، نادیده می‌گیرد)
+$.ajaxPrefilter(function (options) {
+    if (selectedType && options.url === YEAR_URL) {
+        options.data = (options.data ? options.data + '&' : '') + 'type_id=' + encodeURIComponent(selectedType);
+    }
+});
+
+// افزودن مرحله تیپ به نوار مراحل (بین «مدل» و «سال ساخت»)
+function addTypeStep() {
+    if (document.getElementById('step-type')) return;
+
+    const lineEl = document.createElement('div');
+    lineEl.id = 'line-t';
+    lineEl.className = 'w-8 h-1.5 bg-gray-300 rounded-full md:w-10';
+
+    const stepEl = document.createElement('div');
+    stepEl.id = 'step-type';
+    stepEl.className = 'flex flex-col items-center justify-center font-bold text-[14px]';
+    stepEl.innerHTML = '<div class="w-10 h-10 rounded-full bg-red-500 shadow-lg shadow-red-500/25 ring-4 ring-red-100"></div><span>انتخاب تیپ</span>';
+
+    panel.insertBefore(lineEl, line2);
+    panel.insertBefore(stepEl, line2);
+
+    // فعال‌سازی بعد از درج؛ تا اسکرول خودکار نوار مراحل هم اجرا شود
+    lineEl.classList.remove('bg-gray-300');
+    lineEl.classList.add('bg-[#0b0d1a]');
+    stepEl.classList.add('text-red-500');
+}
+
+function removeTypeStep() {
+    ['line-t', 'step-type'].forEach(function (elId) {
+        const el = document.getElementById(elId);
+        if (el) el.remove();
+    });
+}
+
+function buildTypeForm(types) {
+    const old = document.getElementById('form_type');
+    if (old) old.remove();
+
+    const formType = document.createElement('div');
+    formType.id = 'form_type';
+    formType.classList = 'w-full flex flex-col items-center rounded-[10px] p-2 gap-3';
+
+    types.forEach(function (t) {
+        const label = document.createElement('label');
+        label.className = 'w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50';
+        label.innerHTML = `
+            <div class="flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+                <input type="radio" name="type" class="check-type accent-[#e4063c] size-4 cursor-pointer">
+                <span></span>
+            </div>
+            <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
+        `;
+        label.querySelector('input').value = t.id;
+        label.querySelector('span').textContent = t.tip;
+        formType.appendChild(label);
+    });
+
+    return formType;
+}
+
+function showTypeStep(types) {
+    const formType = buildTypeForm(types);
+    const form2El = document.getElementById('form_2');
+    if (form2El) form2El.classList.add('hidden');
+    wizard.prepend(formType);
+    addTypeStep();
+    back.setAttribute('onclick', 'typeBack()');
+    nextText.setAttribute('onclick', 'typeNext()');
+}
+
+// «قبل» در مرحله تیپ: برگشت به مدل‌ها و حذف مرحله تیپ
+function typeBack() {
+    const formType = document.getElementById('form_type');
+    if (formType) formType.remove();
+    removeTypeStep();
+    selectedType = null;
+
+    const form2El = document.getElementById('form_2');
+    if (form2El) form2El.classList.remove('hidden');
+    back.setAttribute('onclick', "stepp1('yes')");
+    nextText.setAttribute('onclick', 'stepp2()');
+}
+
+// «بعد» در مرحله تیپ: ادامه مسیر فرم (سال ساخت)
+function typeNext() {
+    const selected = document.querySelector('#form_type input[name="type"]:checked');
+    if (!selected) {
+        alert('لطفاً تیپ خودرو را انتخاب کنید');
+        return;
+    }
+    selectedType = selected.value;
+    document.getElementById('form_type').classList.add('hidden');
+    originalStepp2(null);
+}
+
+const stepp2Validated = stepp2;
+stepp2 = function (value = null) {
+    // برگشت از مرحله سال ساخت
+    if (value != null) {
+        originalStepp2(value);
+        const formType = document.getElementById('form_type');
+        if (formType && document.getElementById('step-type')) {
+            const form2El = document.getElementById('form_2');
+            if (form2El) form2El.classList.add('hidden');
+            formType.classList.remove('hidden');
+            back.setAttribute('onclick', 'typeBack()');
+            nextText.setAttribute('onclick', 'typeNext()');
+        }
+        return;
+    }
+
+    // رفتن از مدل به مرحله بعد
+    if (!validateRadio('.check1', 'لطفاً مدل خودرو را انتخاب کنید')) return;
+    if (typeLoading) return;
+
+    const modelId = document.querySelector('.check1:checked').value;
+    typeLoading = true;
+
+    function continueWithoutType() {
+        typeLoading = false;
+        selectedType = null;
+        stepp2Validated(null);
+    }
+
+    $.ajax({
+        url: TYPES_URL,
+        type: 'post',
+        dataType: 'json',
+        headers: { 'X-CSRF-TOKEN': "{{ csrf_token() }}" },
+        data: { id: modelId },
+        success: function (response) {
+            const types = Array.isArray(response)
+                ? response
+                : (response && Array.isArray(response.data) ? response.data : []);
+
+            if (types.length) {
+                typeLoading = false;
+                showTypeStep(types);
+            } else {
+                continueWithoutType();
+            }
+        },
+        error: continueWithoutType
+    });
+};
 
 
 // جستجوی برند

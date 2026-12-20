@@ -18,4 +18,7 @@ class modell extends Model
       public function year(){
         return $this->belongsToMany(year_of_manufacture::class ,  'year_model_ids' , 'model_id' , 'year_id');
     }
+    public function tip(){
+        return $this->hasMany(tip::class , 'model_id');
+    }
 }
