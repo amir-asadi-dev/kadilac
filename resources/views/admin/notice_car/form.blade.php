@@ -105,6 +105,213 @@
       --font-sans: "Vazirmatn", Tahoma, sans-serif;
     }
   </style>
+
+<style id="visual-style-only">
+/* بازطراحی ظاهری فرم؛ بدون تغییر ساختار، بک‌اند یا JavaScript */
+:root {
+  --form-purple: #e4063c;
+  --form-purple-soft: #ffe9ee;
+  --form-lime: #e4063c;
+  --form-text: #0d101c;
+  --form-muted: #9295a3;
+  --form-border: #e7e7eb;
+}
+html, body {
+  min-height: 100%;
+  background: #fff !important;
+  color: var(--form-text) !important;
+  font-family: Tahoma, Arial, sans-serif !important;
+}
+body { background: #fff !important; }
+header, section[aria-label="معرفی"] { display: none !important; }
+main {
+  min-height: 100vh !important;
+  padding: 18px 0 0 !important;
+  background: #fff !important;
+}
+main > div {
+  max-width: 580px !important;
+  padding: 0 16px !important;
+}
+main > div > div {
+  padding: 0 0 88px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  ring: none !important;
+}
+main > div > div::before {
+  content: "ثبت آگهی خودرو";
+  display: block;
+  margin: 0 0 34px;
+  color: #111;
+  text-align: center;
+  font-size: 29px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+#stepper { display: none !important; }
+#panel {
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 24px !important;
+  padding: 7px 2px 13px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  scrollbar-width: none !important;
+}
+#panel::-webkit-scrollbar { display: none !important; }
+#panel > div[id^="step-"] {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 34px !important;
+  padding: 0 13px !important;
+  border-radius: 9px !important;
+  background: #f1f2f7 !important;
+  color: #9999a5 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  transition: .2s ease !important;
+}
+#panel > div[id^="step-"] > div { display: none !important; }
+#panel > div[id^="step-"] span {
+  display: block !important;
+  color: inherit !important;
+  font-size: inherit !important;
+}
+#panel > div[id^="step-"].text-red-500 {
+  background: var(--form-purple) !important;
+  color: #fff !important;
+}
+#panel > div[id^="line-"] {
+  flex: 0 0 12px !important;
+  width: 12px !important;
+  height: 2px !important;
+  margin: auto 0 !important;
+  border-radius: 99px !important;
+  background: #e6e8ef !important;
+}
+#panel > div[id^="line-"].bg-\[\#0b0d1a\] { background: var(--form-purple) !important; }
+#wizard {
+  display: flex !important;
+  flex-direction: column !important;
+  margin-top: 0 !important;
+  gap: 0 !important;
+}
+#wizard > div:not(#actions) {
+  height: min(510px, 62vh) !important;
+  min-height: 260px !important;
+  padding: 0 1px 12px !important;
+  overflow-y: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #f0c2cc transparent !important;
+}
+#wizard > div:not(#actions)::-webkit-scrollbar { width: 4px !important; }
+#wizard > div:not(#actions)::-webkit-scrollbar-thumb {
+  background: #f0c2cc !important;
+  border-radius: 20px !important;
+}
+#wizard label {
+  color: #25232b !important;
+  font-size: 14px !important;
+}
+#form_1 label, #form_2 label, #form_3 label, #form_4 label,
+#form_6 label {
+  min-height: 48px !important;
+  padding: 12px 15px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #ededf0 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+#form_1 label:hover, #form_2 label:hover, #form_3 label:hover,
+#form_4 label:hover, #form_6 label:hover {
+  background: #fff7f9 !important;
+}
+#form_1 label:has(input:checked), #form_2 label:has(input:checked),
+#form_3 label:has(input:checked), #form_4 label:has(input:checked),
+#form_6 label:has(input:checked) {
+  border-color: #ffd6de !important;
+  background: var(--form-purple-soft) !important;
+  color: var(--form-purple) !important;
+}
+#wizard input[type="radio"] {
+  accent-color: var(--form-purple) !important;
+}
+#wizard select, #wizard textarea, #wizard input[type="text"] {
+  border: 1px solid var(--form-border) !important;
+  border-radius: 10px !important;
+  background: #f5f4f8 !important;
+  color: #292733 !important;
+  box-shadow: none !important;
+}
+#wizard select:focus, #wizard textarea:focus, #wizard input[type="text"]:focus {
+  border-color: var(--form-purple) !important;
+  background: #fff !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px #e4063c17 !important;
+}
+#wizard textarea { min-height: 130px !important; }
+#wizard #actions {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 10 !important;
+  min-height: 78px !important;
+  margin: 8px -16px 0 !important;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-top: 1px solid #f0f0f2 !important;
+  background: rgba(255,255,255,.97) !important;
+  box-shadow: 0 -8px 24px rgba(20,20,30,.035) !important;
+}
+#wizard #nextText {
+  min-width: 190px !important;
+  min-height: 48px !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: var(--form-lime) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+#wizard #nextText:hover { filter: brightness(.96) !important; transform: translateY(-1px) !important; }
+#wizard #back {
+  min-height: 46px !important;
+  padding: 12px 20px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #f4f3f7 !important;
+  color: #24212b !important;
+  box-shadow: none !important;
+}
+@media (max-width: 640px) {
+  main { padding-top: 14px !important; }
+  main > div { padding: 0 12px !important; }
+  main > div > div::before { margin-bottom: 25px; font-size: 25px; }
+  #panel { margin-bottom: 17px !important; }
+  #panel > div[id^="step-"] { min-height: 32px !important; padding: 0 11px !important; font-size: 11px !important; }
+  #wizard > div:not(#actions) { height: min(500px, 60vh) !important; }
+  #wizard #actions { margin-right: -12px !important; margin-left: -12px !important; }
+  #wizard #nextText { min-width: 155px !important; }
+}
+</style>
+
 </head>
 <body class="bg-[#f4f5f9] font-sans text-ink antialiased selection:bg-brand/20">
 
@@ -281,13 +488,54 @@
 
 
           <div id = "form_1" class="w-full flex flex-col gap-3 ">
-            @foreach($brnads as $brand)
-              <label class="flex w-full cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+            @php
+              // برندهای معروف (ترتیب نمایش همین ترتیب است)
+              $popularNames = ['بی‌ام‌و','فولکس','تویوتا','هیوندای','پژو','دنا','بنز','تارا','کی‌ام‌سی','هیوندا','بی‌ام‌و','پژو'];
+              $clean = fn($t) => str_replace(['ي','ك',' ',"\u{200C}",'-'], ['ی','ک','','',''], trim($t));
+              $keys = array_map($clean, $popularNames);
+              $all = collect($brnads);
+              $popular = $all->filter(fn($b) => in_array($clean($b->title), $keys))
+                             ->sortBy(fn($b) => array_search($clean($b->title), $keys));
+              $others = $all->reject(fn($b) => in_array($clean($b->title), $keys))->sortBy('title');
+            @endphp
+
+            <h3 class="text-base font-bold">برند خودرو را انتخاب کنید</h3>
+            <input type="search" id="brandSearch" placeholder="جستجوی برند ..." autocomplete="off"
+                   class="w-full shrink-0 rounded-xl bg-slate-100 px-4 py-3 text-sm font-medium outline-none focus:ring-2 focus:ring-brand/30">
+
+            <div class="brand-grid">
+              @foreach($popular as $brand)
+              <label class="brand-item">
+                <input type="radio" name="brand" class="check sr-only" value="{{$brand->id}}">
+                @if($brand->img_path)<img  src="{{ asset('storage/brand/'.$brand->img_path) }}" alt="">@endif
                 <span>{{$brand->title}}</span>
-                <input type="radio" name = "brand" class = "check accent-[#e4063c] size-4 cursor-pointer" value = "{{$brand->id}}">
-              </label> 
+              </label>
               @endforeach
-           
+            </div>
+
+            <h4 class="text-sm font-bold">همه برندها <small class="font-normal text-slate-400">(براساس الفبا)</small></h4>
+            <div class="brand-list">
+              @foreach($others as $brand)
+              <label class="brand-item">
+                <input type="radio" name="brand" class="check sr-only" value="{{$brand->id}}">
+                @if($brand->logo)<img src="{{ asset('storage/'.$brand->logo) }}" alt="">@endif
+                <span>{{$brand->title}}</span>
+                <b aria-hidden="true">‹</b>
+              </label>
+              @endforeach
+            </div>
+            <p id="brandEmpty" class="hidden text-center text-sm text-slate-400">برندی پیدا نشد</p>
+
+            <style>
+              #form_1 .brand-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; flex-shrink:0; }
+              #form_1 .brand-list { display:flex; flex-direction:column; flex-shrink:0; }
+              #form_1 .brand-item { display:flex; align-items:center; gap:10px; cursor:pointer; }
+              #form_1 .brand-item img { width:80px; height:80px; object-fit:contain; }
+              #form_1 .brand-grid .brand-item { flex-direction:column; justify-content:center; gap:4px; min-height:74px !important; padding:8px 4px !important; border:1px solid #e2e4ec !important; border-radius:10px !important; text-align:center; font-size:12px !important; }
+              #form_1 .brand-list b { margin-inline-start:auto; }
+              #form_1 .brand-grid .brand-item:has(input:checked) { border-color:#e4063c !important; }
+              #form_1 .brand-item[hidden] { display:none !important; }
+            </style>
           </div>
           <div id="actions" class=" mt-7 flex items-center justify-between gap-3 border-t border-slate-100 pt-5 px-1 md:px-3">
             <div id="back" class="relative cursor-pointer select-none items-center gap-4 rounded-full border border-slate-300 bg-white px-7 py-3 text-xs font-bold text-slate-700 shadow-sm transition-all duration-300 hover:border-slate-500 hover:bg-slate-50 hover:shadow-md hidden">
@@ -570,6 +818,7 @@
                   'id' : id1
                 },
                 success:function(data){
+           
                    nextText.disabled = false
                    nextText.innerHTML = icon_next
                    backText.disabled = false
@@ -591,13 +840,7 @@
                   }
                   }
               })
-            }else{
-              // alert("برند خود را انتخاب کنید")
-              // return
             }
-
-
-
         line2.classList.toggle('bg-gray-300')
         line2.classList.toggle('bg-[#0b0d1a]')
         step3.children[0].classList.toggle('bg-white')
@@ -614,6 +857,7 @@
           form3.classList.add('hidden')
         }
       }
+ 
       function stepp3(value = null){
         let form3 = document.getElementById('form_3')
         line3.classList.toggle('bg-gray-300')
@@ -678,22 +922,6 @@
           nextText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
           backText.disabled = true
           backText.innerHTML = `<div class="w-5 h-5 border-2 border-white border-t-blue-500 rounded-full animate-spin"></div>`
-          // divform5 = document.createElement('div')
-          // divform5.setAttribute('id' , 'form_5')
-          // divform5.classList = `w-full flex flex-col items-center justify-between  rounded-[10px] p-2 gap-3`
-          // divform5.innerHTML = `
-          // <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-          //   <input onclick = "usage('call_usage')" type = "radio" class = "check4" name = "check4">
-          //   <span>صفر</span>
-          // </label>
-          // <div id = "usagee" class = "w-full flex flex-col items-center gap-3">
-          // <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-          // <input onclick = "usage()" type = "radio" class = "check4" name = "check4">
-          // <span>کارکرد</span>
-          // </label>
-          // </div>
-          // `
-          // wizard.prepend(divform5)
           nextText.disabled = false
           nextText.innerHTML = icon_next
           backText.disabled = false
@@ -765,21 +993,9 @@
       step7.children[0].classList.toggle('bg-white')
       step7.children[0].classList.toggle('bg-red-500')
       step7.classList.toggle('text-red-500')
-  
       if (value == null) { 
         form6.classList.add('hidden')
         form7.classList.remove('hidden')
-        // divform6 = document.createElement('div')
-        // divform6.setAttribute('id' , 'form_6')
-        // divform6.classList = `w-full flex flex-col items-center justify-between  rounded-[10px] p-2 gap-3`
-        // divform6.innerHTML = `
-        // <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
-        //  <span>توضیحات تکمیلی را بنویسید</span>
-        //   <span>(اختیاری)</span>
-        // </div>
-        // <textarea name="" cols = "7" rows = "5" class="w-full min-h-40 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700 outline-none transition duration-300 placeholder:text-slate-400 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10">توضیحات...</textarea>
-        // `
-        // wizard.prepend(divform6)
         back.setAttribute('onclick' , 'stepp6(back)')
         nextText.setAttribute('onclick' , 'stepp7()')
       }else{
@@ -791,7 +1007,6 @@
       }
       
   }
-
     function stepp7(value = null){
       if (nextText.type == "submit") {
         nextText.type = "button"
@@ -802,7 +1017,6 @@
       step8.children[0].classList.toggle('bg-white')
       step8.children[0].classList.toggle('bg-red-500')
       step8.classList.toggle('text-red-500')
-  
       if (value == null) { 
         form7.classList.add('hidden')
         divform8 = document.createElement('div')
@@ -817,7 +1031,6 @@
          <textarea name="description" cols = "7" rows = "5" class="w-full min-h-40 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10" placeholder = "توضیحات..."></textarea>
         
         `
-     
         wizard.prepend(divform8)
         back.setAttribute('onclick' , 'stepp7(back)')
         nextText.setAttribute('onclick' , 'stepp8()')
@@ -831,7 +1044,6 @@
       }
       
   }
-
     function stepp8(value = null){
       console.log("7")
       let form8 = document.getElementById('form_8')
@@ -840,7 +1052,6 @@
       step9.children[0].classList.toggle('bg-white')
       step9.children[0].classList.toggle('bg-red-500')
       step9.classList.toggle('text-red-500')
-  
       if (value == null) { 
         form8.classList.add('hidden')
         divform9 = document.createElement('div')
@@ -861,16 +1072,13 @@
         back.setAttribute('onclick' , 'stepp8(back)')
         nextText.setAttribute('onclick' , 'stepp9()')
       }else{
-        // nextText.type = "button"
         let form9 = document.getElementById('form_9')
         form8.classList.remove('hidden')
         form9.classList.add('hidden')
         back.setAttribute('onclick' , 'stepp7(back)')
         nextText.setAttribute('onclick' , 'stepp8()')
-      }
-      
+      }   
   }
-
   function stepp9(){
      nextText.type = "submit"
    }
@@ -888,8 +1096,6 @@
         usagee.children[1].remove()
         }
     }
-
-    
     function price(value = null){ 
       console.log("rere")
       let prices = document.getElementById('prices')
@@ -1204,41 +1410,219 @@ stepp8 = function(value = null) {
 
 
 
-// اسکرول خودکار مرحله فعال
-const stepPanel = document.getElementById('panel');
 
-function scrollActiveStep() {
+// ==========================================
+// مرحله اختیاری «انتخاب تیپ» (فقط برای مدل‌هایی که تیپ دارند)
+// ==========================================
+let selectedType = null;
+let typeLoading = false;
+const TYPES_URL = "{{ url('/model-tip') }}";
+const YEAR_URL = "{{ route('year_model') }}";
 
-    const activeStep = stepPanel.querySelector(
-        '[id^="step-"].text-red-500'
-    );
+// تیپ انتخاب‌شده همراه درخواست سال ساخت هم ارسال می‌شود (اگر بک‌اند نخواهد، نادیده می‌گیرد)
+$.ajaxPrefilter(function (options) {
+    if (selectedType && options.url === YEAR_URL) {
+        options.data = (options.data ? options.data + '&' : '') + 'type_id=' + encodeURIComponent(selectedType);
+    }
+});
 
-    if (!activeStep) return;
+// افزودن مرحله تیپ به نوار مراحل (بین «مدل» و «سال ساخت»)
+function addTypeStep() {
+    if (document.getElementById('step-type')) return;
 
-    activeStep.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'center'
+    const lineEl = document.createElement('div');
+    lineEl.id = 'line-t';
+    lineEl.className = 'w-8 h-1.5 bg-gray-300 rounded-full md:w-10';
+
+    const stepEl = document.createElement('div');
+    stepEl.id = 'step-type';
+    stepEl.className = 'flex flex-col items-center justify-center font-bold text-[14px]';
+    stepEl.innerHTML = '<div class="w-10 h-10 rounded-full bg-red-500 shadow-lg shadow-red-500/25 ring-4 ring-red-100"></div><span>انتخاب تیپ</span>';
+
+    panel.insertBefore(lineEl, line2);
+    panel.insertBefore(stepEl, line2);
+
+    // فعال‌سازی بعد از درج؛ تا اسکرول خودکار نوار مراحل هم اجرا شود
+    lineEl.classList.remove('bg-gray-300');
+    lineEl.classList.add('bg-[#0b0d1a]');
+    stepEl.classList.add('text-red-500');
+}
+
+function removeTypeStep() {
+    ['line-t', 'step-type'].forEach(function (elId) {
+        const el = document.getElementById(elId);
+        if (el) el.remove();
     });
 }
 
+function buildTypeForm(types) {
+    const old = document.getElementById('form_type');
+    if (old) old.remove();
 
-// تشخیص تغییر مرحله فعال
-const stepObserver = new MutationObserver(() => {
+    const formType = document.createElement('div');
+    formType.id = 'form_type';
+    formType.classList = 'w-full flex flex-col items-center rounded-[10px] p-2 gap-3';
 
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            scrollActiveStep();
-        });
+    types.forEach(function (t) {
+        const label = document.createElement('label');
+        label.className = 'w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50';
+        label.innerHTML = `
+            <div class="flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+                <input type="radio" name="type" class="check-type accent-[#e4063c] size-4 cursor-pointer">
+                <span></span>
+            </div>
+            <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
+        `;
+        label.querySelector('input').value = t.id;
+        label.querySelector('span').textContent = t.tip;
+        formType.appendChild(label);
     });
 
-});
+    return formType;
+}
 
-stepObserver.observe(stepPanel, {
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['class']
-});
-  </script>
+function showTypeStep(types) {
+    const formType = buildTypeForm(types);
+    const form2El = document.getElementById('form_2');
+    if (form2El) form2El.classList.add('hidden');
+    wizard.prepend(formType);
+    addTypeStep();
+    back.setAttribute('onclick', 'typeBack()');
+    nextText.setAttribute('onclick', 'typeNext()');
+}
+
+// «قبل» در مرحله تیپ: برگشت به مدل‌ها و حذف مرحله تیپ
+function typeBack() {
+    const formType = document.getElementById('form_type');
+    if (formType) formType.remove();
+    removeTypeStep();
+    selectedType = null;
+
+    const form2El = document.getElementById('form_2');
+    if (form2El) form2El.classList.remove('hidden');
+    back.setAttribute('onclick', "stepp1('yes')");
+    nextText.setAttribute('onclick', 'stepp2()');
+}
+
+// «بعد» در مرحله تیپ: ادامه مسیر فرم (سال ساخت)
+function typeNext() {
+    const selected = document.querySelector('#form_type input[name="type"]:checked');
+    if (!selected) {
+        alert('لطفاً تیپ خودرو را انتخاب کنید');
+        return;
+    }
+    selectedType = selected.value;
+    document.getElementById('form_type').classList.add('hidden');
+    originalStepp2(null);
+}
+
+const stepp2Validated = stepp2;
+stepp2 = function (value = null) {
+    // برگشت از مرحله سال ساخت
+    if (value != null) {
+        originalStepp2(value);
+        const formType = document.getElementById('form_type');
+        if (formType && document.getElementById('step-type')) {
+            const form2El = document.getElementById('form_2');
+            if (form2El) form2El.classList.add('hidden');
+            formType.classList.remove('hidden');
+            back.setAttribute('onclick', 'typeBack()');
+            nextText.setAttribute('onclick', 'typeNext()');
+        }
+        return;
+    }
+
+    // رفتن از مدل به مرحله بعد
+    if (!validateRadio('.check1', 'لطفاً مدل خودرو را انتخاب کنید')) return;
+    if (typeLoading) return;
+
+    const modelId = document.querySelector('.check1:checked').value;
+    typeLoading = true;
+
+    function continueWithoutType() {
+        typeLoading = false;
+        selectedType = null;
+        stepp2Validated(null);
+    }
+
+    $.ajax({
+        url: TYPES_URL,
+        type: 'post',
+        dataType: 'json',
+        headers: { 'X-CSRF-TOKEN': "{{ csrf_token() }}" },
+        data: { id: modelId },
+        success: function (response) {
+            const types = Array.isArray(response)
+                ? response
+                : (response && Array.isArray(response.data) ? response.data : []);
+
+            if (types.length) {
+                typeLoading = false;
+                showTypeStep(types);
+            } else {
+                continueWithoutType();
+            }
+        },
+        error: continueWithoutType
+    });
+};
+
+
+// جستجوی برند
+(() => {
+    const input = document.getElementById('brandSearch');
+    if (!input) return;
+    const clean = t => t.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c-]/g, '');
+
+    // اینتر نباید فرم را ارسال کند
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+
+    input.addEventListener('input', () => {
+        const q = clean(input.value);
+        let found = 0;
+        document.querySelectorAll('#form_1 .brand-item').forEach(item => {
+            item.hidden = !clean(item.querySelector('span').textContent).includes(q);
+            if (!item.hidden) found++;
+        });
+        document.getElementById('brandEmpty').classList.toggle('hidden', found > 0);
+    });
+})();
+
+// اسکرول خودکار بعد از تغییر مرحله
+(() => {
+    const panel = document.getElementById('panel');
+    if (!panel) return;
+
+    let timer;
+
+    function scrollToActiveStep() {
+        // مراحل طی‌شده هم قرمز می‌مانند، پس مرحله فعلی «آخرین» مرحله قرمز است
+        const steps = panel.querySelectorAll('[id^="step-"].text-red-500');
+        const activeStep = steps[steps.length - 1];
+        if (!activeStep) return;
+
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // فاصله مرحله فعلی تا وسط نوار (در حالت راست‌به‌چپ هم درست کار می‌کند)
+        const p = panel.getBoundingClientRect();
+        const a = activeStep.getBoundingClientRect();
+        panel.scrollBy({
+            left: (a.left + a.width / 2) - (p.left + p.width / 2),
+            behavior: 'smooth'
+        });
+    }
+
+    // با هر تغییر مرحله (بعدی یا قبل) اجرا می‌شود
+    new MutationObserver(() => {
+        clearTimeout(timer);
+        timer = setTimeout(scrollToActiveStep, 80);
+    }).observe(panel, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class']
+    });
+})();
+
+</script>
 </body>
 </html>

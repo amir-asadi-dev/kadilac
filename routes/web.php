@@ -14,6 +14,7 @@ use App\Http\controllers\CountryOfManufactureController;
 use App\Http\controllers\EngineDisplacementController;
 use App\Http\controllers\YearOfManufactureController;
 use App\Http\controllers\CompanyController;
+use App\Http\controllers\TipController;
 use App\Http\controllers\NoticeCarController;
 
 
@@ -31,15 +32,27 @@ Route::get('/notice/index', [NoticeCarController::class, 'index']);
 Route::post('/form/store', [NoticeCarController::class, 'store'])->name('store');
 Route::post('/brand/model', [NoticeCarController::class, 'brnad_model'])->name('brnad_model');
 Route::post('/year/model', [NoticeCarController::class, 'year_model'])->name('year_model');
+Route::post('/model-tip', [NoticeCarController::class, 'model_tip']);
+Route::get('/form/step' , [NoticeCarController::class , 'create']);
+Route::get('/notice/index' , [NoticeCarController::class , 'index']);
+Route::post('/form/store' , [NoticeCarController::class , 'store'])->name('store');
+Route::post('/brand/model' , [NoticeCarController::class , 'brnad_model'])->name('brnad_model');
+Route::post('/year/model' , [NoticeCarController::class , 'year_model'])->name('year_model');
 
-Route::get('/form/step', function () {
-    return view("form");
-});
+// Route::get('/form/step', function () {
+//     return view("form");
+// });
 
 Route::get('/car_body_types', function () {
     Schema::table('car_body_types', function (Blueprint $table) {
         $table->string('is_active')->nullable()->after('title');
         $table->string('show_in_home')->nullable()->after('is_active');
+    });
+});
+
+Route::get('/notice_cars/type', function () {
+    Schema::table('notice_cars', function (Blueprint $table) {
+        $table->string('type')->nullable()->after('model')->nullable();
     });
 });
 
@@ -117,6 +130,21 @@ Route::group([
 });
 
 Route::group([
+    'prefix' => 'tip',
+    'as' => 'tip.',
+    'controller' => TipController::class,
+], function () {
+
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store');
+    Route::get('edit/{tip}', 'edit')->name('edit');
+    Route::get('delete/{tip}', 'delete')->name('delete');
+    Route::post('update', 'update')->name('update');
+    Route::get('index', 'index')->name('index');
+
+});
+
+Route::group([
     'prefix' => 'car_body_type',
     'as' => 'car_body_type.',
     'controller' => CarBodyTypeController::class,
@@ -181,6 +209,7 @@ Route::group([
     'as' => 'year_of_manufacture.',
     'controller' => YearOfManufactureController::class,
 ], function () {
+] , function(){
 
     Route::get('/create', 'create')->name('create');
     Route::post('/store', 'store')->name('store');

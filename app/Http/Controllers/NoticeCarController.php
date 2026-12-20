@@ -26,10 +26,11 @@ class NoticeCarController extends Controller
         // return view("notice_car.create");
     }
     public function store(Request $request){
-        // dd($request->img);
+        // dd($request->all());
         $notice = notice_car::create([
             'brand' => $request->brand,
             'model' => $request->model,
+            'type' => $request->type,
             'year' => $request->year,
             'use_car' => $request->use_car,
             'color_car' => $request->car_color,
@@ -71,6 +72,7 @@ class NoticeCarController extends Controller
     }
     public function year_model(Request $request){
         $model = modell::find($request->id);
+        $true_or_fals = 0;
         return response()->json($model->year);
     }
     public function showCities(Request $request)
@@ -86,4 +88,8 @@ class NoticeCarController extends Controller
     public function index(){
         return view("admin.notice_car.index");
     }
+    public function model_tip(Request $request){
+    $model = modell::find($request->id);
+    return response()->json($model ? $model->tip : []);
+}
 }
