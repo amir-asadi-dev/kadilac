@@ -2,263 +2,474 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\partnerRequests;
+use App\Models\phone_code;
+use App\Models\role;
+use App\classes\homeSetting;
+use App\Models\role_user;
 use Illuminate\Http\Request;
+// use App\Models\address;
+use App\Models\story;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User;
-use App\Models\phone_code;
-use App\Models\Role;
-use App\Models\Permission;
-use App\Models\role_permission;
-use App\Models\role_user;
-use Illuminate\Support\Str;
-
+use Illuminate\Support\Facades\Storage;
+use IPPanel\Models\Response;
+use Log;
 class UserController extends Controller
 {
-    public function loginPage()
+    // public function home()
+    // {
+    //     $story = story::all();
+    //     return view('home', ['story' => $story]);
+    // }
+
+    public function create()
     {
-        return view("loginPage");
-    }
-    public function signupPage()
-    {
-        return view("signupPage");
+        $setting = homeSetting::document();
+        return view('signup',['setting'=>$setting]);
     }
 
-    public function sendsignupCode(Request $request)
+    public function store(Request $request)
     {
-        $phone = $request->input("phone");
-        // return response()->json($phone);
-        // die();
-        $user = User::where("phoneNumber", $phone)->first();
-        // return response()->json($user);
-        if ($user) {
-            return response()->json(false);
-        } else {
-            $code = rand(1000, 10000);
-            phone_code::upsert(["phoneNumber" => $phone, "code" => $code], ["phoneNumber"], ["code"]);
-            return response()->json(["time" => 60, "status" => true, "phone" => $phone]);
-            // $apiKey = 'YTBhZjhlNDAtZGI1Zi00ZWQ1LTkwNmYtZWU2MWFhYTkzY2M0NTcxZGQ3ZjY2Yzk1MmNjZmFiM2M2ZjVmNjBhMDg2MTQ=';
-            // $client = new \IPPanel\Client($apiKey);
-            // $patternValue = [
-            //     "activation_code" => $code
-            // ];
-            // $client->sendPattern(
-            //     '7fvdx77gveizxqn',
-            //     '+983000505',
-            //     $request->phoneNumber,
-            //     $patternValue
-            // );
-            // return response()->json(["time" => 60, "status" => true]);
-        }
-    }
-    public function deletCode(Request $request)
-    {
-        $phone = $request->input("phone");
-        $number = phone_code::where("phoneNumber", $phone)->first();
-        $number->delete();
-    }
-    public function checkCode(Request $request)
-    {
-        $phone = User::where("phoneNumber", $request->phone)->first();
-        $code_phone = phone_code::where("phoneNumber", $request->phone)->first();
-
-        if ($phone) {
-            return response()->json(["type" => "phone", "status" => false]);
-        }
-        if (!$phone) {
-            if (!$code_phone || $code_phone->code != $request->code) {
-                return response()->json(["type" => "code", "status" => false]);
-            } else {
-                return response()->json(["type" => "code", "status" => true]);
-            }
-        }
-    }
-    public function create(Request $request)
-    {
-        // $user = User::where("phoneNumber", $request->phoneNumber)->first();
-        User::create([
-            "password" => Hash::make($request->password),
-            "phoneNumber" => $request->phoneNumber
+        $validated = $request->validate([
+            'phoneNumber'=>['required'],
+            'password'=>['required'],
+            'rules'=>['required'],
+            // 'code'=>['required']
+        ],[
+            'phoneNumber.required'=>"وارد کردن شماره تلفن الزامی میباشد",
+            'password.required'=>"وارد کردن گذرواژه الزامی میباشد",
+            'rules.required'=>"پذیرفتن قوانین الزامی میباشد",
+            // 'code.required'=>" وارد کردن کد ارسال شده الزامی میباشد",
         ]);
-        $us = User::where("phoneNumber", $request->phoneNumber)->first();
-        Auth::login($us);
-        $this->deleteCodeWithfunctionCreate($request->phoneNumber);
-        // dd(Auth::user());
+        if ($request->rules) {
+            $phone = User::where('phoneNumber', $request->phoneNumber)->first();
+            if ($phone) {
+                return redirect()->back()->with('message', 'این شماره تلفن قبلا استفاده شده');
+            }
+            $password = Hash::make($request->password);
+            // $user_id = User::insertGetId([
+                // 'phoneNumber' => $request->phoneNumber,
+                // 'password' => $password,
+            // ]);
+            User::upsert([
+                'phoneNumber' => $request->phoneNumber,
+                'password' => $password,
+            ], ['phoneNumber'], ['password']);
+            $user_id = User::where('phoneNumber', $request->phoneNumber)->first();
+            role_user::create(['role_id' => 2, 'user_id' => $user_id->id]);
+            Auth::loginUsingId($user_id);
+            return to_route('home');
+        }
+        return to_route('signup');
+        
+    }
+    public function check(Request $request)
+    {
+        // اعتبارسنجی شماره تلفن
+        $request->validate([
+            'phoneNumber' => ['required'],
+        ], [
+            'phoneNumber.required' => 'وارد کردن شماره تلفن الزامی میباشد',
+        ]);
+
+        // پیدا کردن کاربر
+        $user = User::where('phoneNumber', $request->phoneNumber)
+            ->whereNotNull('password')
+            ->first();
+
+        if (!$user) {
+            return to_route('signup');
+        }
+
+        // ورود با رمز عبور
+        if ($request->filled('password')) {
+
+            $request->validate([
+                'password' => ['required'],
+            ], [
+                'password.required' => 'وارد کردن گذرواژه الزامی میباشد',
+            ]);
+
+            if (Hash::check($request->password, $user->password)) {
+
+                $user->role;
+                Auth::login($user);
+
+                return to_route('home');
+            }
+
+            return to_route('login')->with(
+                'error',
+                'لطفا اطلاعات خود را مجددا بررسی کنید'
+            );
+        }
+
+        // ورود با کد یکبارمصرف
+        if ($request->filled('code')) {
+
+            $request->validate([
+                'code' => ['required'],
+            ], [
+                'code.required' => 'وارد کردن کد یکبارمصرف الزامی میباشد',
+            ]);
+
+            // دریافت کد ارسال شده به شماره تلفن
+            $phoneCode = phone_code::where('phoneNumber', $request->phoneNumber)
+                ->first();
+
+            if ($phoneCode && $phoneCode->code == $request->code) {
+
+                $user->role;
+                Auth::login($user);
+
+                return to_route('home');
+            }
+
+            return to_route('login')->with(
+                'error',
+                'لطفا اطلاعات خود را مجددا بررسی کنید'
+            );
+        }
+
+        return to_route('login')->with(
+            'error',
+            'لطفا اطلاعات ورود خود را وارد کنید'
+        );
+    }
+    // public function check(Request $request)
+    // {
+    //     if($request->code){
+    //         $validated = $request->validate([
+    //             'phoneNumber'=>['required'],
+    //             'code'=>['required'],
+    //         ],[
+    //             'phoneNumber.required'=>"وارد کردن شماره تلفن الزامی میباشد",
+    //             'code.required'=>"وارد کردن کد یکبارمصرف الزامی میباشد",
+    //         ]);
+    //     }
+    //     if($request->password){
+    //         $validated = $request->validate([
+    //             'phoneNumber'=>['required'],
+    //             'password'=>['required'],
+    //         ],[
+    //             'phoneNumber.required'=>"وارد کردن شماره تلفن الزامی میباشد",
+    //             'password.required'=>"وارد کردن گذرواژه الزامی میباشد",
+    //         ]);
+    //     }
+        
+        
+    //     $user = User::where('phoneNumber', $request->phoneNumber)->whereNotNull('password')->first();
+
+     
+    //     if ($user) {
+    //         if(isset($request->password)){
+    //             $checkHash = Hash::check($request->password, $user->password);
+    //             if ($checkHash) {
+    //                 $user->role;
+    //                 Auth::login($user);
+    //                 return to_route('home');
+    //             }
+    //         }
+    //         if(isset($request->code)){
+    //             $phoneCode = phone_code::where('phoneNumber', $request->phoneNumber)->first();
+    //             if($phoneCode){
+    //                 if($phoneCode->code == $request->code){
+    //                     $user->role;
+    //                     Auth::login($user);
+    //                     return to_route('home');
+    //                 }
+    //             }
+    //         }
+    //         return to_route('login')->with('error', 'لطفا اطلاعات خود را مجددا بررسی کنید');
+            
+    //     }
+    //     return to_route('signup');
+    // }
+
+    public function logout()
+    {
+        Auth::logout();
         return to_route('home');
     }
-    public function deleteCodeWithfunctionCreate($phone)
-    {
-        $number = phone_code::where("phoneNumber", $phone)->first();
-        $number->delete();
-    }
-    public function logOut(User $id)
-    {
-        Auth::logout($id);
-        return to_route("home");
-    }
-    public function sendLoginCode(Request $request)
-    {
-        $user = User::where("phoneNumber", $request->phone)->first();
-        if (!$user) {
-            return response()->json(["status" => false, "type" => "user"]);
-        } else {
-            $code = rand(1000, 10000);
-            phone_code::upsert(["phoneNumber" => $request->phone, "code" => $code], ["phoneNumber"], ["code"]);
-            return response()->json(["time" => 60, "type" => "sms", "status" => true, "phone" => $request->phone]);
-            // $apiKey = 'YTBhZjhlNDAtZGI1Zi00ZWQ1LTkwNmYtZWU2MWFhYTkzY2M0NTcxZGQ3ZjY2Yzk1MmNjZmFiM2M2ZjVmNjBhMDg2MTQ=';
-            // $client = new \IPPanel\Client($apiKey);
-            // $patternValue = [
-            //     "activation_code" => $code
-            // ];
-            // $client->sendPattern(
-            //     '7fvdx77gveizxqn',
-            //     '+983000505',
-            //     $request->phoneNumber,
-            //     $patternValue
-            // );
-        }
-    }
-    public function checkLoginCode(Request $request)
-    {
-        $phone = User::where("phoneNumber", $request->phone)->first();
-        $code_phone = phone_code::where("phoneNumber", $request->phone)->first();
 
-        if (!$phone) {
-            return response()->json(["type" => "phone", "status" => false]);
-        }
-        if ($phone) {
-            if (!$code_phone || $code_phone->code != $request->code) {
-                return response()->json(["type" => "code", "status" => false]);
-            } else {
-                return response()->json(["type" => "code", "status" => true]);
-            }
-        }
-    }
-    public function login(Request $request)
+    public function index()
     {
-        $user = User::where("phoneNumber", $request->phoneNumber)->first();
-        Auth::login($user);
-        if (!$request->password) {
-            $this->deleteCodeWithfunctionCreate($request->phoneNumber);
-        }
-        return to_route("home");
+        $users = User::all();
+        $setting = homeSetting::document();
+        return view('admin.users.index', ['users' => $users, 'setting'=>$setting]);
     }
-    public function checkLoginPass(Request $request)
-    {
-        $phone = $request->input("phone");
-        $password = $request->input("password");
-        $phoneUser = User::where("phoneNumber", $phone)->first();
-        if (!$phoneUser) {
-            return response()->json(["type" => "phone", "status" => false]);
-        }
-        if ($phoneUser) {
-            if (Hash::check($password, $phoneUser->password)) {
-                return response()->json(["type" => "pass", "status" => true]);
-            } else {
-                return response()->json(["type" => "pass", "status" => false]);
-            }
-        }
-    }
-    public function userCreate()
-    {
-        $rols = Role::all();
-        return view("admin.User.userCreate", ["rols" => $rols]);
-    }
-    public function createUser(Request $request)
-    {
-        $user = User::where("phoneNumber", $request->phoneNumber)->first();
-        if ($user) {
-            return redirect()->back()->with('message', 'این کاربر وجود داره');
-        } else {
-            $imgName = Request()->img->getClientOriginalName();
-            $imgg = $request->file("img")->storeAs(
-                "image",
-                Str::uuid() . $imgName,
-                "public"
-            );
-            $user = User::create([
-                "name" => $request->name,
-                "family" => $request->family,
-                "password" => Hash::make($request->password),
-                "phoneNumber" => $request->phoneNumber,
-                "email" => $request->email,
-                "nationalCode" => $request->nationalCode,
-                "img" => $imgg
-            ]);
-            role_user::create([
-                "user_id" => $user->id,
-                "role_id" => $request->role
-            ]);
-            return redirect()->back()->with(
-                'message',
-                'کاربر با موفقیت ایجاد شد'
-            );
-        }
 
-    }
-    public function list()
-    {
-        $user = User::all();
-        return view("admin.User.userList", ["users" => $user]);
-    }
-    public function delete(User $id)
-    {
-        $id->delete();
-        return to_route("User.list");
-    }
-    public function edite(User $id)
-    {
-        if (!$id) {
-            return redirect()->back()->with("message", "این کاربر و جود ندارد");
-        }
-        $roles = Role::all();
-        return view("admin.User.userEdite", ["user" => $id, "roles" => $roles]);
-    }
-    public function update(Request $request)
-    {
-        $user = User::where("id", $request->id)->first()->load("roles");
-
-        if ($user->roles->isEmpty()) {
-            Role_user::create([
-                "user_id" => $user->id,
-                "role_id" => $request->role
-            ]);
-        } else {
-            foreach ($user->roles as $rol) {
-                $rol->pivot->role_id = $request->role;
-                $rol->pivot->save();
-            }
-        }
-        $user->name = $request->name ? $request->name : $user->name;
-        $user->family = $request->family ? $request->family : $user->family;
-        $user->phoneNumber = $request->phoneNumber ? $request->phoneNumber : $user->phoneNumber;
-        $user->email = $request->email ? $request->email : $user->email;
-        $user->nationalCode = $request->nationalCode ? $request->nationalCode : $user->nationalCode;
-        $user->password = $request->password ? Hash::make($request->password) : $user->password;
-        $user->save();
-        return to_route("User.list");
-    }
     public function profile()
     {
-        return view("publicPage.profile");
+        $user = Auth::user();
+        $user->role;
+        $setting = homeSetting::document();
+        return view('profile', ['user' => $user, 'setting'=>$setting]);
     }
-    public function role()
+
+    public function show(user $user)
     {
-        $permis = Permission::all();
-        return view("admin.User.role", ["permis" => $permis]);
+        $setting = homeSetting::document();
+        return view('admin.users.single', ['user' => $user, 'setting'=>$setting]);
     }
-    public function createRol(Request $request)
+
+    public function edit(user $user)
     {
-        $role = Role::create(['title' => $request->role]);
-        foreach ($request->permi as $per) {
-            role_permission::create([
-                "role_id" => $role->id,
-                "permissions_id" => $per
+        $roles = role::all();
+        $setting = homeSetting::document();
+        return view('admin.users.edit', ['user' => $user, 'roles' => $roles, 'setting'=>$setting]);
+    }
+
+    public function update(Request $request)
+    {
+        $user = User::find($request->id);
+        if (isset($request->role)) {
+            $role = role_user::where('user_id', $user->id)->delete();
+            role_user::create([
+                'user_id' => $user->id,
+                'role_id' => $request->role
             ]);
         }
+        $user->name = $request->name;
+        $user->family = $request->family;
+        if (isset($request->phoneNumber)) {
+            $user->phoneNumber = $request->phoneNumber;
+        }
+        if (isset($request->email)) {
+            $user->email = $request->email;
+        }
+
+        if ($request->password) {
+            $password = Hash::make($request->password);
+            $user->password = $password;
+        }
+        if ($request->main_image) {
+            if ($user->main_image) {
+                Storage::disk('public')->delete($user->main_image);
+            }
+            $name = $request->main_image->getClientOriginalName();
+            $fullName = time() . '_' . $name;
+            $path = $request->file('main_image')->storeAs('images', $fullName, 'public');
+            $user->main_image = $path;
+        }
+        $user->save();
+        return to_route('user.list', [Auth::user()]);
     }
-    public function logincon()
+
+    public function delete(user $user)
     {
-        return view("ErrorePage.logincon");
+        $user->delete();
+        return to_route('user.list');
+    }
+
+    public function login()
+    {
+        $setting = homeSetting::document();
+        return view('login',['setting'=>$setting]);
+    }
+
+    public function compelete_form()
+    {
+        $setting = homeSetting::document();
+        return view('admin.users.compelete_form', ['user' => Auth::user()->roles, 'setting'=>$setting]);
+    }
+
+    public function save(Request $request)
+    {
+        $user = Auth::user();
+        $user->role;
+
+        // $name = $request->main_image->getClientOriginalName();
+        // $fullName = time() . '_' . $name;
+        // $path = $request->file('main_image')->storeAs('images', $fullName, 'public');
+        // $user->main_image = $path;
+        $user->name = $request->name;
+        $user->family = $request->family;
+        $user->email = $request->email;
+        $user->save();
+        return to_route('user.profile', [Auth::user()]);
+    }
+
+    public function setting()
+    {
+        $setting = homeSetting::document();
+        return view('admin.users.setting', ['setting'=>$setting]);
+    }
+
+    public function checkAuth(Request $request)
+    {
+        // $flag = false;
+        // $user = User::where('phoneNumber', $request->phoneNumber)->first();
+        // $code = phone_code::where('phoneNumber', $request->phoneNumber)->first();
+        // if($code && $code->code == $request->code){
+        //     $flag = true;
+        // }
+        $phoneNumber = $request->input('phoneNumber');
+        $user = User::where('phoneNumber', $phoneNumber)->first();
+        $flag = false;
+        if($user){
+            $flag = true;
+        }
+        return response()->json(['user'=>$user, 'flag'=>$flag]);
+
+    }
+
+    public function removeActivationCode(Request $request){
+        phone_code::where('phoneNumber', $request->phoneNumber)->delete();
+        return response()->json('code deleted');
+    }
+
+    public function create_user()
+    {
+        $roles = role::all();
+        $setting = homeSetting::document();
+        return view('admin.users.create', ['roles' => $roles, 'setting'=>$setting]);
+    }
+
+    public function store_user(Request $request)
+    {
+        $password = Hash::make($request->password);
+        // $path = null;
+        // if (isset($request->main_image)) {
+        //     $name = $request->main_image->getClientOriginalName();
+        //     $fullName = time()."_".$name;
+        //     $path = $request->file('main_image')->storeAs('images', $fullName, 'public');
+        // }
+        $user_id = User::insertGetId([
+            'name' => $request->name,
+            'family' => $request->family,
+            'phoneNumber' => $request->phoneNumber,
+            'email' => $request->email,
+            'password' => $password,
+        ]);
+        role_user::create([
+            'user_id' => $user_id,
+            'role_id' => $request->role
+        ]);
+        return to_route('user.list');
+    }
+
+    // public function dashboard()
+    // {
+    //     $user = Auth::user();
+    //     $partner = partnerRequests::where('user_id', $user->id)->where('status', 1)->get();
+    //     $partnerCount = $partner->count();
+    //     $setting = homeSetting::document();
+    //     return view('admin.users.dashboard', ['user' => $user, 'partnerCount' => $partnerCount, 'setting'=>$setting]);
+    // }
+
+    public function sendCode(Request $request){
+        $phoneNumber = $request->get('phoneNumber');
+        $user = User::where('phoneNumber', $phoneNumber)->first();
+        if($user){
+            return response()->json(false);
+        }
+        $code = rand(1000, 10000);
+        $phoneCode = phone_code::upsert(['phoneNumber' => $request->phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
+        
+        $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Accept: application/json',
+                'Api-Key: osgFftrhVdgwBgUCTgKpESk2mNzHBoIVfCm7cFIj6CMZZPcYSf',
+                'Content-Type: application/json'
+            ]);
+            $payload = [
+                'code' => 'r7wOuTW7lk',
+                'attributes' => [
+                    'activation_code' => $code,
+                ],
+                'recipient' => $phoneNumber,
+                'line_number' => '50002178584000',
+                'number_format' => 'english'
+            ];
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+            $response = curl_exec($ch);
+        return response()->json($response);
+    }
+
+    public function checkCode(Request $request){
+        $flag = false;
+        $phoneCode = phone_code::where('phoneNumber', $request->phoneNumber)->first();
+        if($phoneCode){
+            
+            if($phoneCode->code == $request->code){
+                $flag = true;
+            }
+        }
+        return response()->json($flag);
+    }
+
+    public function checkPassKey(Request $request){
+        // 1 => correct
+        // 2 => user not found
+        // 3 => incorrect password
+        // 4 => password null
+        $response = "userNotFount";
+        $userId = null;
+        $user = User::where('phoneNumber', $request->phoneNumber)->first();
+        if($user){
+            $response = "incorrectPassword";
+            if(Hash::check($request->password, $user->password)){
+                $response = "correct";
+            }
+            if($user->password == null){
+                $userId = $user->id;
+                $response = "passwordNull";
+            }
+        }
+        return response()->json(['response'=>$response, 'userId'=>$userId]);
+    }
+
+    public function setPassword(User $user){
+        return view('setPassword', ['user'=>$user]);
+    }
+
+    public function savePassword(Request $request, User $user){
+        $password = Hash::make($request->password);
+        $user->update(['password' => $password]);
+        Auth::login($user);
+        return redirect('/')->with('success', 'رمز عبور شما با موفقیت بروز شد');
+    }
+
+    public function sendActivationCode(Request $request){
+        $phoneNumber = $request->input('phoneNumber');
+        $user = User::where('phoneNumber', $phoneNumber)->first();
+        if(!$user){
+            return response()->json(false);
+        }
+        $code = rand(1000, 10000);
+        $phoneCode = phone_code::upsert(['phoneNumber' => $request->phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
+        $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Accept: application/json',
+                'Api-Key: osgFftrhVdgwBgUCTgKpESk2mNzHBoIVfCm7cFIj6CMZZPcYSf',
+                'Content-Type: application/json'
+            ]);
+            $payload = [
+                'code' => 'r7wOuTW7lk',
+                'attributes' => [
+                    'activation_code' => $code,
+                ],
+                'recipient' => $phoneNumber,
+                'line_number' => '50002178584000',
+                'number_format' => 'english'
+            ];
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+            $response = curl_exec($ch);
+        return response()->json($phoneCode);
+    }
+    public function about(){
+        $setting = homeSetting::document();
+        return view('about', ['setting' => $setting]);
+    }
+    public function contact(){
+        $setting = homeSetting::document();
+        return view('contact', ['setting' => $setting]);
     }
 }
