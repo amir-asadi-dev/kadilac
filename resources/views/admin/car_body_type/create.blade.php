@@ -1,345 +1,369 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+@extends("dashbord")
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section("content2")
 
-    <script src="{{asset('assets/js/tailwind.js')}}"></script>
-    <script src="{{asset('assets/js/jquery.js')}}"></script>
+<div class="min-h-screen bg-[#f7f8fc] px-3 py-7 text-slate-800 sm:px-6 lg:px-8" dir="rtl">
 
-    <title>ثبت نوع اتاق خودرو</title>
-</head>
+    <main class="mx-auto max-w-4xl">
 
-<body class="bg-[#f5f6fb] text-slate-800 min-h-screen">
+        {{-- عنوان صفحه --}}
+        <div class="mb-7">
 
-    <main class="max-w-6xl mx-auto px-4 py-10">
+            <div class="mb-4 flex size-14 items-center justify-center rounded-2xl bg-rose-50 text-[#e4063c]">
 
-        <!-- عنوان صفحه -->
-        <div class="mb-8 text-center">
-
-            <div class="w-20 h-20 rounded-full border-2 border-dashed border-slate-300 bg-white flex items-center justify-center mx-auto mb-4">
-
-                <svg class="w-10 h-10 text-[#d20b40]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="size-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                         d="M3 17h18l-2-7a2 2 0 0 0-2-1.5H7A2 2 0 0 0 5 10l-2 7Zm0 0v2m18-2v2M6 17h12M7 13h.01M17 13h.01" />
                 </svg>
 
             </div>
 
-            <h1 class="text-2xl font-black text-slate-900">
+            <h1 class="text-xl font-black text-[#0d101c] sm:text-2xl">
                 ثبت اطلاعات نوع اتاق خودرو
             </h1>
 
-            <p class="text-sm text-slate-500 mt-3">
-                لطفاً اطلاعات نوع اتاق جدید را وارد کنید
+            <p class="mt-2 text-sm text-slate-500">
+                اطلاعات نوع اتاق جدید را وارد کنید تا به فهرست خودروها اضافه شود.
             </p>
 
         </div>
 
 
-        <!-- فرم اصلی -->
-        <form action="{{route('car_body_type.store')}}"
-            class="bg-white rounded-[25px] border border-slate-100 shadow-sm p-5 md:p-8 flex flex-col gap-6"
-            method="post" enctype="multipart/form-data">
+        {{-- فرم اصلی --}}
+        <form action="{{ route('car_body_type.store') }}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
 
             @csrf
 
+            {{-- سربرگ فرم --}}
+            <div class="border-b border-slate-100 px-5 py-5 sm:px-7">
 
-            <!-- عنوان فرم -->
-            <div class="border-b border-slate-100 pb-5">
-
-                <h2 class="text-xl font-black text-slate-900">
+                <h2 class="text-base font-black text-[#0d101c] sm:text-lg">
                     اطلاعات نوع اتاق
                 </h2>
 
-                <p class="text-sm text-slate-400 mt-2">
-                    مشخصات نوع اتاق خودرو را در فرم زیر وارد کنید.
+                <p class="mt-1.5 text-xs text-slate-400 sm:text-sm">
+                    مشخصات موردنیاز را در قسمت‌های زیر تکمیل کنید.
                 </p>
 
             </div>
 
 
-            <!-- نام اتاق -->
-            <div>
+            <div class="space-y-7 p-5 sm:p-7">
 
-                <label for="title" class="block text-sm font-bold mb-3">
-                    نام اتاق <span class="text-[#d20b40]">*</span>
-                </label>
+                {{-- نام اتاق --}}
+                <div>
 
-                <div class="relative">
+                    <label for="title" class="mb-2.5 block text-sm font-bold text-slate-700">
+                        نام اتاق
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
 
-                    <input
-                        class="w-full h-14 rounded-xl border border-slate-200 bg-[#f7f8fc] px-12 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100"
-                        type="text"
-                        name="title"
-                        id="title"
-                        placeholder="نام اتاق خودرو را وارد کنید"
-                        required>
+                    <div class="relative">
 
-                    <svg class="w-5 h-5 absolute right-4 top-4 text-slate-500"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <input
+                            type="text"
+                            name="title"
+                            id="title"
+                            value="{{ old('title') }}"
+                            placeholder="مثلاً سدان، هاچ‌بک، شاسی‌بلند"
+                            required
+                            class="h-12 w-full rounded-xl border border-slate-200 bg-[#f8f8fb] pr-11 pl-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-rose-50">
 
-                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                            d="M7 7h10M7 12h10M7 17h6" />
+                        <svg class="absolute right-4 top-3.5 size-5 text-slate-400"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
-                    </svg>
+                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                d="M7 7h10M7 12h10M7 17h6" />
+
+                        </svg>
+
+                    </div>
+
+                    @error('title')
+                        <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
 
                 </div>
 
-            </div>
 
+                {{-- تصویر --}}
+                <div>
 
-            <!-- آپلود عکس -->
-            <div>
+                    <label class="mb-2.5 block text-sm font-bold text-slate-700">
+                        تصویر نوع اتاق
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
 
-                <label class="block text-sm font-bold mb-3">
-                    تصویر نوع اتاق <span class="text-[#d20b40]">*</span>
-                </label>
+                    <label for="file"
+                        class="group relative flex min-h-48 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-slate-200 bg-[#fafafd] px-4 py-6 transition hover:border-[#e4063c] hover:bg-rose-50/30">
 
-                <label for="file"
-                    class="relative flex flex-col items-center justify-center w-full min-h-[180px] rounded-xl border-2 border-dashed border-slate-200 bg-[#f7f8fc] hover:border-[#d20b40] hover:bg-red-50/30 transition duration-300 cursor-pointer overflow-hidden">
+                        {{-- محتوای اولیه --}}
+                        <div id="upload_content" class="flex flex-col items-center text-center">
 
-                    <!-- محتوای اولیه -->
-                    <div id="upload_content" class="flex flex-col items-center py-7">
+                            <div class="mb-4 flex size-14 items-center justify-center rounded-2xl bg-rose-50 text-[#e4063c] transition group-hover:scale-105">
 
-                        <div class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center mb-4">
+                                <svg class="size-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+                                </svg>
 
-                            <svg class="w-7 h-7 text-[#d20b40]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            </div>
 
-                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                    d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+                            <p class="text-sm font-bold text-slate-700">
+                                برای انتخاب تصویر کلیک کنید
+                            </p>
 
-                            </svg>
+                            <p class="mt-2 text-xs text-slate-400">
+                                تصویر خود را انتخاب کنید.
+                            </p>
 
                         </div>
 
-                        <p class="text-sm font-bold text-slate-700">
-                            برای انتخاب عکس کلیک کنید
-                        </p>
 
-                        <p class="text-xs text-slate-400 mt-2">
-                            یا تصویر خود را اینجا رها کنید
-                        </p>
+                        {{-- پیش نمایش تصویر --}}
+                        <img id="image_preview"
+                            class="my-3 hidden max-h-40 max-w-full rounded-xl object-contain"
+                            alt="پیش نمایش تصویر">
 
-                    </div>
-
-
-                    <!-- پیش نمایش -->
-                    <img id="image_preview"
-                        class="hidden w-32 h-32 object-contain rounded-xl my-4"
-                        alt="پیش نمایش تصویر">
-
-                    <span id="image_name" class="hidden text-sm text-slate-500 mb-4"></span>
-
-                    <input
-                        type="file"
-                        name="file"
-                        id="file"
-                        accept="image/*"
-                        class="hidden"
-                        required>
-
-                </label>
-
-            </div>
+                        <span id="image_name"
+                            class="mb-2 hidden max-w-full truncate text-xs text-slate-500">
+                        </span>
 
 
-            <!-- وضعیت ها -->
-            <div class="space-y-5">
+                        <input type="file"
+                            name="file"
+                            id="file"
+                            accept="image/*"
+                            class="hidden"
+                            required>
 
+                    </label>
 
-                <!-- فعال بودن -->
-                <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    @error('file')
+                        <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
 
-                    <div>
-
-                        <label class="block text-sm font-bold">
-                            فعال شود <span class="text-[#d20b40]">*</span>
-                        </label>
-
-                        <p class="text-xs text-slate-400 mt-2">
-                            نوع اتاق در سایت فعال باشد.
-                        </p>
-
-                    </div>
-
-                    <input type="hidden" name="is_active" id="is_active" value="0">
-
-                    <button type="button"
-                        data-switch="is_active"
-                        aria-pressed="false"
-                        class="relative w-12 h-7 rounded-full bg-slate-300 transition-all duration-300 shrink-0">
-
-                        <span class="absolute right-1 top-1 w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
-
-                    </button>
+                    <p class="mt-2 text-xs text-slate-400">
+                        لطفاً یک تصویر معتبر انتخاب کنید.
+                    </p>
 
                 </div>
 
 
-                <!-- نمایش در صفحه اول -->
-                <div class="flex items-center justify-between gap-4 pb-2">
+                {{-- تنظیمات وضعیت --}}
+                <div class="rounded-2xl border border-slate-100 bg-[#fafafd] p-4 sm:p-5">
 
-                    <div>
+                    <div class="mb-5">
+                        <h3 class="text-sm font-black text-[#0d101c]">
+                            تنظیمات نمایش
+                        </h3>
 
-                        <label class="block text-sm font-bold">
-                            در صفحه اول دیده شود <span class="text-[#d20b40]">*</span>
-                        </label>
-
-                        <p class="text-xs text-slate-400 mt-2">
-                            این نوع اتاق در صفحه اصلی سایت نمایش داده شود.
+                        <p class="mt-1 text-xs text-slate-400">
+                            وضعیت فعال بودن و نمایش نوع اتاق را مشخص کنید.
                         </p>
+                    </div>
+
+
+                    {{-- فعال بودن --}}
+                    <div class="flex items-center justify-between gap-4 border-b border-slate-200 pb-5">
+
+                        <div class="min-w-0">
+
+                            <label class="block text-sm font-bold text-slate-700">
+                                فعال بودن نوع اتاق
+                            </label>
+
+                            <p class="mt-1.5 text-xs leading-6 text-slate-400">
+                                در صورت فعال بودن، این نوع اتاق در سایت قابل استفاده خواهد بود.
+                            </p>
+
+                        </div>
+
+                        <input type="hidden" name="is_active" id="is_active" value="0">
+
+                        <button type="button"
+                            data-switch="is_active"
+                            aria-pressed="false"
+                            aria-label="تغییر وضعیت فعال بودن"
+                            class="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition-all duration-300">
+
+                            <span class="absolute right-1 top-1 size-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
+
+                        </button>
 
                     </div>
 
-                    <input type="hidden" name="show_in_home" id="show_in_home" value="0">
 
-                    <button type="button"
-                        data-switch="show_in_home"
-                        aria-pressed="false"
-                        class="relative w-12 h-7 rounded-full bg-slate-300 transition-all duration-300 shrink-0">
+                    {{-- نمایش در صفحه اصلی --}}
+                    <div class="flex items-center justify-between gap-4 pt-5">
 
-                        <span class="absolute right-1 top-1 w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
+                        <div class="min-w-0">
 
-                    </button>
+                            <label class="block text-sm font-bold text-slate-700">
+                                نمایش در صفحه اصلی
+                            </label>
+
+                            <p class="mt-1.5 text-xs leading-6 text-slate-400">
+                                در صورت فعال بودن، این نوع اتاق در صفحه اصلی سایت نمایش داده می‌شود.
+                            </p>
+
+                        </div>
+
+                        <input type="hidden" name="show_in_home" id="show_in_home" value="0">
+
+                        <button type="button"
+                            data-switch="show_in_home"
+                            aria-pressed="false"
+                            aria-label="تغییر وضعیت نمایش در صفحه اصلی"
+                            class="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition-all duration-300">
+
+                            <span class="absolute right-1 top-1 size-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
+
+                        </button>
+
+                    </div>
 
                 </div>
 
             </div>
 
 
-            <!-- دکمه ثبت -->
-            <button type="submit"
-                class="w-full h-14 rounded-xl bg-gradient-to-l from-[#d9003b] to-[#ed174f] text-white font-bold text-base shadow-lg shadow-red-100 transition duration-300 hover:shadow-red-200 hover:-translate-y-1 active:scale-[0.99] flex items-center justify-center gap-3">
+            {{-- دکمه ثبت --}}
+            <div class="border-t border-slate-100 bg-[#fafafd] p-5 sm:px-7 sm:py-6">
 
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button type="submit"
+                    class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#e4063c] px-5 text-sm font-bold text-white shadow-md shadow-red-200 transition hover:-translate-y-0.5 hover:bg-[#c90032] active:scale-[0.99] sm:h-13">
 
-                    <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        d="m5 12 4 4L19 6" />
+                    <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            d="m5 12 4 4L19 6" />
+                    </svg>
 
-                </svg>
+                    ثبت نوع اتاق خودرو
 
-                ثبت نوع اتاق خودرو
+                </button>
 
-            </button>
-
+            </div>
 
         </form>
 
     </main>
 
-
-    <!-- JavaScript -->
-    <script>
-
-        // =========================
-        // عملکرد سوییچ ها
-        // =========================
-
-        const switches = document.querySelectorAll('[data-switch]');
-
-        switches.forEach((switchBtn) => {
-
-            switchBtn.addEventListener('click', () => {
-
-                const inputId = switchBtn.dataset.switch;
-
-                const input = document.getElementById(inputId);
-
-                const isActive = input.value === '1';
-
-                input.value = isActive ? '0' : '1';
-
-                const circle = switchBtn.querySelector('span');
-
-                if (input.value === '1') {
-
-                    switchBtn.classList.remove('bg-slate-300');
-                    switchBtn.classList.add('bg-[#d20b40]');
-
-                    circle.classList.remove('right-1');
-                    circle.classList.add('right-6');
-
-                    switchBtn.setAttribute('aria-pressed', 'true');
-
-                } else {
-
-                    switchBtn.classList.remove('bg-[#d20b40]');
-                    switchBtn.classList.add('bg-slate-300');
-
-                    circle.classList.remove('right-6');
-                    circle.classList.add('right-1');
-
-                    switchBtn.setAttribute('aria-pressed', 'false');
-
-                }
-
-            });
-
-        });
+</div>
 
 
-        // =========================
-        // پیش نمایش عکس
-        // =========================
+{{-- JavaScript --}}
 
-        const fileInput = document.getElementById('file');
+<script>
 
-        const imagePreview = document.getElementById('image_preview');
+    // =========================
+    // عملکرد سوییچ ها
+    // =========================
 
-        const imageName = document.getElementById('image_name');
+    const switches = document.querySelectorAll('[data-switch]');
 
-        const uploadContent = document.getElementById('upload_content');
+    switches.forEach((switchBtn) => {
 
+        switchBtn.addEventListener('click', () => {
 
-        fileInput.addEventListener('change', () => {
+            const inputId = switchBtn.dataset.switch;
 
-            const file = fileInput.files[0];
+            const input = document.getElementById(inputId);
 
-            if (!file) return;
+            const isActive = input.value === '1';
 
-            if (!file.type.startsWith('image/')) {
+            input.value = isActive ? '0' : '1';
 
-                alert('لطفاً یک فایل تصویری انتخاب کنید.');
+            const circle = switchBtn.querySelector('span');
 
-                fileInput.value = '';
+            if (input.value === '1') {
 
-                imagePreview.src = '';
+                switchBtn.classList.remove('bg-slate-300');
+                switchBtn.classList.add('bg-[#e4063c]');
 
-                imagePreview.classList.add('hidden');
+                circle.classList.remove('right-1');
+                circle.classList.add('right-6');
 
-                imageName.classList.add('hidden');
+                switchBtn.setAttribute('aria-pressed', 'true');
 
-                uploadContent.classList.remove('hidden');
+            } else {
 
-                return;
+                switchBtn.classList.remove('bg-[#e4063c]');
+                switchBtn.classList.add('bg-slate-300');
+
+                circle.classList.remove('right-6');
+                circle.classList.add('right-1');
+
+                switchBtn.setAttribute('aria-pressed', 'false');
 
             }
 
-            const reader = new FileReader();
-
-            reader.onload = (event) => {
-
-                imagePreview.src = event.target.result;
-
-                imagePreview.classList.remove('hidden');
-
-                imageName.textContent = file.name;
-
-                imageName.classList.remove('hidden');
-
-                uploadContent.classList.add('hidden');
-
-            };
-
-            reader.readAsDataURL(file);
-
         });
 
+    });
 
-    </script>
 
-</body>
-</html>
+    // =========================
+    // پیش نمایش عکس
+    // =========================
+
+    const fileInput = document.getElementById('file');
+
+    const imagePreview = document.getElementById('image_preview');
+
+    const imageName = document.getElementById('image_name');
+
+    const uploadContent = document.getElementById('upload_content');
+
+
+    fileInput.addEventListener('change', () => {
+
+        const file = fileInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+
+            alert('لطفاً یک فایل تصویری انتخاب کنید.');
+
+            fileInput.value = '';
+
+            imagePreview.src = '';
+
+            imagePreview.classList.add('hidden');
+
+            imageName.classList.add('hidden');
+
+            uploadContent.classList.remove('hidden');
+
+            return;
+
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = (event) => {
+
+            imagePreview.src = event.target.result;
+
+            imagePreview.classList.remove('hidden');
+
+            imageName.textContent = file.name;
+
+            imageName.classList.remove('hidden');
+
+            uploadContent.classList.add('hidden');
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+</script>
+
+@endsection

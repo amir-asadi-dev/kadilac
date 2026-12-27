@@ -20,25 +20,43 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('checkPermission', function ($user) {
-            foreach ($user->roles as $role) {
-                foreach ($role->permissions as $per) {
-                    if ($per->title == $per->title) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        });
+        // Gate::define('checkPermission', function ($user) {
+        //     foreach ($user->roles as $role) {
+        //         foreach ($role->permissions as $per) {
+        //             if ($per->title == $per->title) {
+        //                 return true;
+        //             }
+        //         }
+        //     }
+        //     return false;
+        // });
+
+        // Gate::define("checkPermission_title", function ($user, $permission) {
+        //     foreach ($user->roles as $role) {
+        //         foreach ($role->permissions as $per) {
+        //             if ($per->title == $permission) {
+        //                 return true;
+        //             }
+        //         }
+        //     }
+        //     return false;
+        // });
+
+
 
         Gate::define("checkPermission_title", function ($user, $permission) {
+
             foreach ($user->roles as $role) {
+
                 foreach ($role->permissions as $per) {
+
                     if ($per->title == $permission) {
                         return true;
                     }
+
                 }
             }
+
             return false;
         });
     }

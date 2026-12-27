@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('year_model_ids', function (Blueprint $table) {
             $table->id();
-            $table->string('year');
+            $table->string('year_id');
+            $table->string('model_id');
             $table->timestamps();
         });
     }

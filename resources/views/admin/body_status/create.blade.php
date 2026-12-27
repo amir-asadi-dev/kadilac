@@ -1,21 +1,187 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="{{asset('assets/js/tailwind.js')}}"></script>
-    <script src="{{asset('assets/js/jquery.js')}}"></script>
-    <!-- <link rel="stylesheet" href="{{asset('assets/css/stylehome.css')}}"> -->
-    <title>Document</title>
-</head>
-<body>
-    <form action="{{route('body_status.store')}}" class = "flex flex-col gap-5" method = "post" enctype='multipart/form-data'>
-        @csrf
-        <label for="">وضعیت</label>
-        <input class = "border w-40 rounded-[10px]" type="text" name="title" id="title" required>
-        <label for="">خلاصه</label>
-        <input class = "border w-40 rounded-[10px]" type="text" name="summry" id="summry">
-        <button class = "w-30 h-10 border rounded-[10px]">ok</button>
-    </form>
-</body>
-</html>
+@extends("dashbord")
+
+@section("content2")
+
+<div class="min-h-screen bg-[#f5f6fb] px-4 py-8 md:py-12">
+
+    <main class="max-w-3xl mx-auto">
+
+        {{-- عنوان صفحه --}}
+        <div class="text-center mb-8">
+
+            <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-red-100 bg-white shadow-sm flex items-center justify-center mx-auto mb-4">
+
+                <svg class="w-9 h-9 text-[#e4063c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 3h6v4H9zM9 12h6M9 16h4" />
+                </svg>
+
+            </div>
+
+            <h1 class="text-xl md:text-2xl font-black text-[#0d101c]">
+                ثبت وضعیت بدنه خودرو
+            </h1>
+
+            <p class="text-xs md:text-sm text-[#9295a3] mt-3">
+                اطلاعات وضعیت جدید بدنه خودرو را وارد کنید.
+            </p>
+
+        </div>
+
+
+        {{-- فرم اصلی --}}
+        <form action="{{ route('body_status.store') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              class="bg-white rounded-2xl md:rounded-[25px] border border-[#e7e7eb] shadow-sm overflow-hidden">
+
+            @csrf
+
+            {{-- سربرگ فرم --}}
+            <div class="px-5 py-5 md:px-8 md:py-6 border-b border-[#f0f0f3]">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-1 h-8 rounded-full bg-[#e4063c]"></div>
+
+                    <div>
+                        <h2 class="text-base md:text-lg font-black text-[#0d101c]">
+                            اطلاعات وضعیت
+                        </h2>
+
+                        <p class="text-xs text-[#9295a3] mt-1">
+                            مشخصات وضعیت بدنه را در فرم زیر تکمیل کنید.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {{-- محتوای فرم --}}
+            <div class="p-5 md:p-8 space-y-7">
+
+
+                {{-- عنوان وضعیت --}}
+                <div>
+
+                    <label for="title" class="block text-sm font-bold text-[#263746] mb-3">
+                        عنوان وضعیت
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#9295a3]">
+
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    d="M7 7h10M7 12h10M7 17h6" />
+                            </svg>
+
+                        </div>
+
+                        <input
+                            type="text"
+                            name="title"
+                            id="title"
+                            value="{{ old('title') }}"
+                            placeholder="مثلاً: بدون رنگ، دور رنگ، رنگ‌شدگی"
+                            required
+                            class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
+
+                    </div>
+
+                    @error('title')
+                        <p class="text-xs text-red-500 mt-2">{{ $message }}</p>
+                    @enderror
+
+                </div>
+
+
+                {{-- خلاصه وضعیت --}}
+                <div>
+
+                    <label for="summry" class="block text-sm font-bold text-[#263746] mb-3">
+                        خلاصه وضعیت
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="absolute right-4 top-4 text-[#9295a3]">
+
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                            </svg>
+
+                        </div>
+
+                        <textarea
+                            name="summry"
+                            id="summry"
+                            rows="4"
+                            placeholder="توضیح کوتاهی درباره این وضعیت وارد کنید..."
+                            class="w-full min-h-[120px] rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 py-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] resize-y focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">{{ old('summry') }}</textarea>
+
+                    </div>
+
+                    @error('summry')
+                        <p class="text-xs text-red-500 mt-2">{{ $message }}</p>
+                    @enderror
+
+                </div>
+
+
+                {{-- راهنمای فرم --}}
+                <div class="flex items-start gap-3 rounded-xl bg-red-50/70 border border-red-100 p-4">
+
+                    <svg class="w-5 h-5 text-[#e4063c] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 18h.01M12 14a3 3 0 1 0-3-3" />
+                        <circle cx="12" cy="12" r="9" stroke-width="1.8" />
+                    </svg>
+
+                    <div>
+                        <p class="text-xs font-bold text-[#263746]">
+                            راهنمای ثبت اطلاعات
+                        </p>
+
+                        <p class="text-xs text-[#9295a3] leading-6 mt-1">
+                            عنوان وضعیت را واضح و کوتاه وارد کنید تا هنگام ثبت مشخصات خودرو، انتخاب آن برای کاربران آسان باشد.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                {{-- دکمه ثبت --}}
+                <div class="pt-2">
+
+                    <button
+                        type="submit"
+                        class="w-full h-12 md:h-14 rounded-xl bg-[#e4063c] hover:bg-[#c90034] text-white font-bold text-sm md:text-base shadow-lg shadow-red-100 transition duration-300 hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-3">
+
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                d="m5 12 4 4L19 6" />
+                        </svg>
+
+                        ثبت وضعیت بدنه
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+@endsection

@@ -1,201 +1,674 @@
+
 @extends("dashbord")
+
 @section("content2")
 
-    <div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 py-10 px-4">
-        <div class="max-w-7xl mx-auto space-y-6">
+    {{-- Toast Message --}}
+    <div id="messageBox"
+         class="fixed top-5 left-0 right-0 mx-auto z-[999999]
+                w-[calc(100%-24px)] max-w-md
+                -translate-y-[150%] opacity-0
+                rounded-2xl border border-emerald-200
+                bg-white p-4 shadow-2xl
+                flex items-center gap-3
+                transition-all duration-500 pointer-events-none">
 
-            {{-- ===== Page Header ===== --}}
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="w-10 h-10 shrink-0 rounded-full bg-emerald-100
+                    text-emerald-600 flex items-center justify-center">
+
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+
+        </div>
+
+        <div class="flex-1 min-w-0">
+            <p class="font-bold text-sm text-emerald-800">
+                عملیات موفق
+            </p>
+
+            <p id="messageText"
+               class="text-sm mt-1 text-emerald-700 break-words">
+            </p>
+        </div>
+
+        <button type="button"
+                onclick="hideMessage()"
+                class="text-emerald-600 hover:text-emerald-800 transition">
+
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+
+        </button>
+
+    </div>
+
+    @php
+        $totalUsers = $users->count();
+        $activeUsers = $users->where('active', 1)->count();
+        $blockedUsers = $totalUsers - $activeUsers;
+    @endphp
+
+    <div class="min-h-screen bg-[#f5f6fb] p-3 sm:p-5" dir="rtl">
+
+        <div class="max-w-[1500px] mx-auto space-y-5">
+
+            {{-- Header --}}
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
                 <div>
-                    <h1 class="text-2xl md:text-3xl font-bold text-slate-800 flex items-center gap-2">
-                        <svg class="w-7 h-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                        لیست کاربران
+                    <h1 class="text-xl md:text-2xl font-bold text-[#0d101c]">
+                        مدیریت کاربران
                     </h1>
-                    <p class="text-sm text-slate-500 mt-1">
-                        مجموع {{ $users->count() }} کاربر در سیستم ثبت شده است
+
+                    <p class="text-sm text-[#9295a3] mt-1">
+                        مشاهده، جستجو و مدیریت کاربران سیستم
                     </p>
                 </div>
 
-                <a href="{{ route('User.userCreate') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
-                                  bg-gradient-to-r from-indigo-600 to-purple-600
-                                  text-white font-semibold text-sm
-                                  shadow-lg shadow-indigo-300/50
-                                  hover:from-indigo-700 hover:to-purple-700
-                                  hover:-translate-y-0.5 active:translate-y-0
-                                  transition-all duration-200 self-start sm:self-auto">
+                <a href="{{ route('User.userCreate') }}"
+                   id="add"
+                   class="inline-flex items-center justify-center gap-2
+                          rounded-xl bg-[#e4063c] text-white font-bold
+                          px-5 py-3 text-sm hover:bg-[#c90034]
+                          shadow-lg shadow-[#e4063c]/20 transition-all">
+
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2.5" d="M12 4v16m8-8H4"/>
                     </svg>
-                    افزودن کاربر
+
+                    افزودن کاربر جدید
                 </a>
+
             </div>
 
-            {{-- ===== Table Card ===== --}}
-            <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 overflow-hidden">
+            {{-- Statistics --}}
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
 
-                {{-- Search Bar --}}
-                <div class="p-4 md:p-6 border-b border-slate-100">
-                    <div class="relative max-w-md">
-                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </span>
-                        <input type="text" id="searchInput" placeholder="جستجوی کاربر..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border-2 border-slate-200
-                                              bg-slate-50 text-slate-800 placeholder-slate-400 text-sm
-                                              focus:outline-none focus:border-indigo-500 focus:bg-white
-                                              focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
+                {{-- Total --}}
+                <div class="bg-white rounded-2xl border border-[#e7e7eb]
+                            p-5 shadow-sm flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50
+                                flex items-center justify-center shrink-0">
+
+                        <img src="{{ asset('assets/img/users-blue.svg') }}"
+                             alt="" class="w-8 h-8">
+
                     </div>
+
+                    <div>
+                        <p class="text-sm font-semibold text-[#9295a3]">
+                            کل کاربران
+                        </p>
+
+                        <p class="text-2xl font-extrabold text-[#0d101c] mt-1">
+                            {{ number_format($totalUsers) }}
+                        </p>
+                    </div>
+
                 </div>
 
-                {{-- Table Wrapper (for horizontal scroll on mobile) --}}
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-right" id="usersTable">
-                        <thead class="bg-slate-50 border-b border-slate-200">
-                            <tr class="text-slate-600 text-xs uppercase">
-                                <th class="px-4 md:px-6 py-4 font-semibold text-right">کاربر</th>
-                                <th class="px-4 md:px-6 py-4 font-semibold text-right hidden md:table-cell">موبایل</th>
-                                <th class="px-4 md:px-6 py-4 font-semibold text-right hidden lg:table-cell">ایمیل</th>
-                                <th class="px-4 md:px-6 py-4 font-semibold text-right hidden lg:table-cell">کد ملی</th>
-                                <th class="px-4 md:px-6 py-4 font-semibold text-center">نقش</th>
-                                <th class="px-4 md:px-6 py-4 font-semibold text-center">عملیات</th>
+                {{-- Active --}}
+                <div class="bg-white rounded-2xl border border-[#e7e7eb]
+                            p-5 shadow-sm flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50
+                                flex items-center justify-center shrink-0">
+
+                        <img src="{{ asset('assets/img/active.svg') }}"
+                             alt="" class="w-8 h-8">
+
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-semibold text-[#9295a3]">
+                            کاربران فعال
+                        </p>
+
+                        <p class="text-2xl font-extrabold text-emerald-600 mt-1">
+                            {{ number_format($activeUsers) }}
+                        </p>
+                    </div>
+
+                </div>
+
+                {{-- Blocked --}}
+                <div class="bg-white rounded-2xl border border-[#e7e7eb]
+                            p-5 shadow-sm flex items-center gap-4">
+
+                    <div class="w-14 h-14 rounded-2xl bg-[#fff0f3]
+                                flex items-center justify-center shrink-0">
+
+                        <img src="{{ asset('assets/img/blocked.svg') }}"
+                             alt="" class="w-8 h-8">
+
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-semibold text-[#9295a3]">
+                            کاربران مسدود
+                        </p>
+
+                        <p class="text-2xl font-extrabold text-[#e4063c] mt-1">
+                            {{ number_format($blockedUsers) }}
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {{-- Users Table Card --}}
+            <section class="bg-white rounded-2xl border border-[#e7e7eb] shadow-sm overflow-hidden">
+
+                {{-- Search Header --}}
+                <div class="p-4 sm:p-5 border-b border-[#eeeeF2]
+                            flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+                    <div>
+                        <h2 class="font-bold text-[#0d101c]">
+                            لیست کاربران
+                        </h2>
+
+                        <p class="text-xs text-[#9295a3] mt-1">
+                            فهرست تمام کاربران ثبت‌شده در سیستم
+                        </p>
+                    </div>
+
+                    <div class="relative w-full md:max-w-sm">
+
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-[#9295a3]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </span>
+
+                        <input type="text" id="search"
+                               placeholder="جستجوی نام، موبایل یا نقش..."
+                               class="w-full pr-10 pl-4 py-3 rounded-xl border border-[#e7e7eb]
+                                      bg-[#f7f8fc] text-[#0d101c] text-sm
+                                      placeholder:text-[#b2b4bf]
+                                      outline-none focus:bg-white focus:border-[#e4063c]
+                                      focus:ring-4 focus:ring-[#e4063c]/10 transition-all">
+
+                    </div>
+
+                </div>
+
+                {{-- Desktop Table --}}
+                <div class="hidden lg:block overflow-x-auto">
+
+                    <table class="w-full text-center whitespace-nowrap">
+
+                        <thead class="bg-[#fafafd] text-[#9295a3] text-xs">
+                            <tr>
+
+                                <th class="p-4">
+                                    <label class="inline-flex items-center gap-2">
+                                        انتخاب
+
+                                        <input id="all" type="checkbox"
+                                               aria-label="انتخاب همه"
+                                               class="w-4 h-4 accent-[#e4063c] cursor-pointer">
+                                    </label>
+                                </th>
+
+                                <th class="p-4">ردیف</th>
+                                <th class="p-4">تصویر</th>
+                                <th class="p-4">نام و نام خانوادگی</th>
+                                <th class="p-4">شماره موبایل</th>
+                                <th class="p-4">نقش کاربری</th>
+                                <th class="p-4">تاریخ عضویت</th>
+                                <th class="p-4">عملیات</th>
+
                             </tr>
                         </thead>
 
-                        <tbody class="divide-y divide-slate-100">
-                            @forelse ($users as $user)
-                                <tr class="hover:bg-indigo-50/40 transition-colors duration-150">
+                        <tbody id="rows">
 
-                                    {{-- User (Avatar + Name) --}}
-                                    <td class="px-4 md:px-6 py-4">
-                                        <div class="flex items-center gap-3">
-                                            @if ($user->img)
-                                                <img src="{{ asset('storage/' . $user->img) }}" alt="{{ $user->name }}"
-                                                    class="w-10 h-10 rounded-xl object-cover ring-2 ring-slate-100 shrink-0">
-                                            @else
-                                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600
-                                                                                            flex items-center justify-center text-white font-bold text-sm
-                                                                                            shadow-md shrink-0">
-                                                    {{ mb_substr($user->name ?? 'U', 0, 1) }}
-                                                </div>
-                                            @endif
-                                            <div class="min-w-0">
-                                                <p class="font-semibold text-slate-800 truncate">
-                                                    {{ $user->name }} {{ $user->family }}
-                                                </p>
-                                                <p class="text-xs text-slate-500 md:hidden" dir="ltr">
-                                                    {{ $user->phoneNumber ?? '---' }}
-                                                </p>
+                            @foreach ($users as $user)
+
+                                @php
+                                    $userRole = $user->roles->first();
+                                @endphp
+
+                                <tr class="border-b border-[#eeeeF2] hover:bg-[#fafafd] transition-colors"
+                                    data-search="{{ $user->name }} {{ $user->family }} {{ $user->phoneNumber }} {{ $userRole->title ?? '' }}">
+
+                                    {{-- Select --}}
+                                    <td class="p-4">
+                                        <input type="checkbox"
+                                               data-id="{{ $user->id }}"
+                                               aria-label="انتخاب {{ $user->name }}"
+                                               class="userCheckbox w-4 h-4 accent-[#e4063c] cursor-pointer">
+                                    </td>
+
+                                    {{-- Number --}}
+                                    <td class="p-4 text-sm text-[#9295a3]">
+                                        {{ $loop->iteration }}
+                                    </td>
+
+                                    {{-- Image --}}
+                                    <td class="p-4">
+                                        @if ($user->img)
+
+                                            <img src="{{ asset('storage/' . $user->img) }}"
+                                                 alt="{{ $user->name }}"
+                                                 class="w-11 h-11 mx-auto rounded-xl object-cover border border-[#e7e7eb]">
+
+                                        @else
+
+                                            <div class="w-11 h-11 mx-auto rounded-xl bg-[#fff0f3]
+                                                        flex items-center justify-center
+                                                        font-bold text-[#e4063c]">
+
+                                                {{ mb_substr($user->name ?? 'U', 0, 1) }}
+
                                             </div>
-                                        </div>
+
+                                        @endif
+                                    </td>
+
+                                    {{-- Name --}}
+                                    <td class="p-4">
+                                        <span class="font-semibold text-sm text-[#263746]">
+                                            {{ $user->name }} {{ $user->family }}
+                                        </span>
                                     </td>
 
                                     {{-- Phone --}}
-                                    <td class="px-4 md:px-6 py-4 hidden md:table-cell text-slate-600" dir="ltr">
-                                        {{ $user->phoneNumber ?? '---' }}
-                                    </td>
-
-                                    {{-- Email --}}
-                                    <td class="px-4 md:px-6 py-4 hidden lg:table-cell text-slate-600" dir="ltr">
-                                        {{ $user->email ?? '---' }}
-                                    </td>
-
-                                    {{-- National Code --}}
-                                    <td class="px-4 md:px-6 py-4 hidden lg:table-cell text-slate-600" dir="ltr">
-                                        {{ $user->nationalCode ?? '---' }}
+                                    <td class="p-4 text-sm text-[#263746]">
+                                        <span dir="ltr">
+                                            {{ $user->phoneNumber ?? '---' }}
+                                        </span>
                                     </td>
 
                                     {{-- Role --}}
-                                    <td class="px-4 md:px-6 py-4 text-center">
-                                        <span
-                                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
-                                                                         bg-indigo-100 text-indigo-700 border border-indigo-200">
+                                    <td class="p-4">
+                                        <span class="inline-block rounded-lg px-3 py-1.5 text-xs font-semibold
+                                            {{ $userRole ? 'bg-[#fff0f3] text-[#e4063c]' : 'bg-slate-100 text-slate-500' }}">
+
+                                            {{ $userRole->title ?? 'بدون نقش' }}
 
                                         </span>
                                     </td>
 
+                                    {{-- Date --}}
+                                    <td class="p-4 text-sm text-[#9295a3]">
+                                        {{ $user->created_at ? $user->created_at->format('Y/m/d') : '---' }}
+                                    </td>
+
                                     {{-- Actions --}}
-                                    <td class="px-4 md:px-6 py-4">
-                                        <div class="flex items-center justify-center gap-1">
+                                    <td class="p-4">
 
-                                            {{-- Edit --}}
-                                            <a href="{{ route("User.edite", ["id" => $user->id]) }}" title="ویرایش" class="p-2 rounded-lg text-slate-500 hover:text-amber-600 
-                                                                          hover:bg-amber-50 transition-colors duration-200">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                                </svg>
-                                            </a>
+                                        <span class="inline-flex items-center gap-2">
 
-                                            {{-- Delete --}}
-                                            <a href="{{ route("User.delete", ["id" => $user->id]) }}" title="حذف"
-                                                class="p-2 rounded-lg text-slate-500 hover:text-red-600 
-                                                                                   hover:bg-red-50 transition-colors duration-200">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                </svg>
-                                            </a>
+                                            <!-- {{-- View --}}
+                                            <button type="button"
+                                                    data-action="view"
+                                                    data-name="{{ $user->name }} {{ $user->family }}"
+                                                    class="grid place-items-center w-9 h-9 rounded-xl
+                                                           bg-[#f1f2f6] hover:bg-[#e7e8ee] transition"
+                                                    title="مشاهده">
 
+                                                <img src="{{ asset('assets/img/eye.svg') }}"
+                                                     alt="" class="w-5 h-5">
 
-                                        </div>
+                                            </button> -->
+
+                                            
+
+                                                <a href="{{ route('User.delete', ['id' => $user->id]) }}"
+                                                   class="deleteUser grid place-items-center w-9 h-9
+                                                          rounded-xl bg-[#fff0f3] hover:bg-[#ffe0e7] transition"
+                                                   title="حذف">
+
+                                                    <img src="{{ asset('assets/img/trash.svg') }}"
+                                                         alt="" class="w-5 h-5">
+
+                                                </a>
+
+                                            
+
+                                            
+
+                                                <a href="{{ route('User.edite', ['id' => $user->id]) }}"
+                                                   class="grid place-items-center w-9 h-9 rounded-xl
+                                                          bg-[#f1f2f6] hover:bg-[#e7e8ee] transition"
+                                                   title="ویرایش">
+
+                                                    <img src="{{ asset('assets/img/edit.svg') }}"
+                                                         alt="" class="w-5 h-5">
+
+                                                </a>
+
+                                            
+
+                                        </span>
+
                                     </td>
 
                                 </tr>
-                            @empty
-                                {{-- Empty State --}}
-                                <tr>
-                                    <td colspan="6" class="px-6 py-16 text-center">
-                                        <div class="flex flex-col items-center gap-3">
-                                            <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center">
-                                                <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor"
-                                                    viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                                                </svg>
-                                            </div>
-                                            <p class="text-slate-500 font-medium">هیچ کاربری یافت نشد</p>
-                                            <a href="{{ route('User.userCreate') }}"
-                                                class="text-sm text-indigo-600 font-semibold hover:underline">
-                                                افزودن اولین کاربر
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforelse
+
+                            @endforeach
+
                         </tbody>
+
                     </table>
+
                 </div>
 
-                {{-- Table Footer --}}
-                @if ($users->count() > 0)
-                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                        <p class="text-xs text-slate-500">
-                            نمایش {{ $users->count() }} کاربر
-                        </p>
-                        {{-- اگر pagination داری، اینجا قرار بده --}}
-                        {{-- {{ $users->links() }} --}}
-                    </div>
-                @endif
-            </div>
+                {{-- Mobile Cards --}}
+                <div id="mobileRows" class="lg:hidden p-3 sm:p-4 space-y-3">
+
+                    @foreach ($users as $user)
+
+                        @php
+                            $userRole = $user->roles->first();
+                        @endphp
+
+                        <div class="mobileUserCard rounded-2xl border border-[#e7e7eb]
+                                    bg-white p-4 space-y-4"
+                             data-search="{{ $user->name }} {{ $user->family }} {{ $user->phoneNumber }} {{ $userRole->title ?? '' }}">
+
+                            <div class="flex items-center gap-3">
+
+                                <input type="checkbox"
+                                       data-id="{{ $user->id }}"
+                                       aria-label="انتخاب {{ $user->name }}"
+                                       class="userCheckbox w-4 h-4 accent-[#e4063c] cursor-pointer">
+
+                                @if ($user->img)
+
+                                    <img src="{{ asset('storage/' . $user->img) }}"
+                                         alt="{{ $user->name }}"
+                                         class="w-12 h-12 rounded-xl object-cover border border-[#e7e7eb]">
+
+                                @else
+
+                                    <div class="w-12 h-12 rounded-xl bg-[#fff0f3]
+                                                flex items-center justify-center
+                                                font-bold text-[#e4063c]">
+
+                                        {{ mb_substr($user->name ?? 'U', 0, 1) }}
+
+                                    </div>
+
+                                @endif
+
+                                <div class="flex-1 min-w-0">
+
+                                    <p class="font-bold text-sm text-[#0d101c] truncate">
+                                        {{ $user->name }} {{ $user->family }}
+                                    </p>
+
+                                    <p class="text-xs text-[#9295a3] mt-1" dir="ltr">
+                                        {{ $user->phoneNumber ?? '---' }}
+                                    </p>
+
+                                </div>
+
+                                <span class="text-xs rounded-lg px-2.5 py-1.5 font-semibold shrink-0
+                                    {{ $userRole ? 'bg-[#fff0f3] text-[#e4063c]' : 'bg-slate-100 text-slate-500' }}">
+
+                                    {{ $userRole->title ?? 'بدون نقش' }}
+
+                                </span>
+
+                            </div>
+
+                            <div class="flex items-center justify-between border-t border-[#eeeeF2] pt-3">
+
+                                <span class="text-xs text-[#9295a3]">
+
+                                    تاریخ عضویت:
+
+                                    {{ $user->created_at ? $user->created_at->format('Y/m/d') : '---' }}
+
+                                </span>
+
+                                <div class="flex items-center gap-2">
+
+                                    <button type="button"
+                                            data-action="view"
+                                            data-name="{{ $user->name }} {{ $user->family }}"
+                                            class="grid place-items-center w-9 h-9 rounded-xl
+                                                   bg-[#f1f2f6] hover:bg-[#e7e8ee] transition"
+                                            title="مشاهده">
+
+                                        <img src="{{ asset('assets/img/eye.svg') }}"
+                                             alt="" class="w-5 h-5">
+
+                                    </button>
+
+                                    @can("checkPermission_title", "حذف کاربر")
+
+                                        <a href="{{ route('User.delete', ['id' => $user->id]) }}"
+                                           class="deleteUser grid place-items-center w-9 h-9
+                                                  rounded-xl bg-[#fff0f3] hover:bg-[#ffe0e7] transition"
+                                           title="حذف">
+
+                                            <img src="{{ asset('assets/img/trash.svg') }}"
+                                                 alt="" class="w-5 h-5">
+
+                                        </a>
+
+                                    @endcan
+
+                                    @can("checkPermission_title", "ویرایش کاربر")
+
+                                        <a href="{{ route('User.edite', ['id' => $user->id]) }}"
+                                           class="grid place-items-center w-9 h-9 rounded-xl
+                                                  bg-[#f1f2f6] hover:bg-[#e7e8ee] transition"
+                                           title="ویرایش">
+
+                                            <img src="{{ asset('assets/img/edit.svg') }}"
+                                                 alt="" class="w-5 h-5">
+
+                                        </a>
+
+                                    @endcan
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                </div>
+
+                {{-- Search Message --}}
+                <p id="msg" role="status"
+                   class="text-center text-sm text-[#9295a3] py-3">
+                </p>
+
+            </section>
 
         </div>
+
     </div>
 
-    {{-- Search Script --}}
     <script>
-        document.getElementById('searchInput')?.addEventListener('input', function (e) {
-            const term = e.target.value.trim().toLowerCase();
-            document.querySelectorAll('#usersTable tbody tr').forEach(row => {
-                if (row.querySelector('td[colspan]')) return; // skip empty row
-                const text = row.textContent.toLowerCase();
-                row.style.display = text.includes(term) ? '' : 'none';
+
+        const $ = id => document.getElementById(id);
+
+        // نمایش پیام
+        let messageTimer;
+
+        function showMessage(message) {
+
+            const box = $('messageBox');
+
+            $('messageText').textContent = message;
+
+            box.classList.remove('-translate-y-[150%]', 'opacity-0', 'pointer-events-none');
+
+            box.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+            clearTimeout(messageTimer);
+
+            messageTimer = setTimeout(() => {
+                hideMessage();
+            }, 3000);
+
+        }
+
+        // مخفی کردن پیام
+        function hideMessage() {
+
+            const box = $('messageBox');
+
+            box.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+            box.classList.add('-translate-y-[150%]', 'opacity-0', 'pointer-events-none');
+
+            clearTimeout(messageTimer);
+
+        }
+
+        // پیام Controller
+        @if (session("message"))
+            showMessage(@json(session("message")));
+        @endif
+
+        // جستجوی کاربران
+        function renderSearch() {
+
+            const q = $('search').value.trim().toLowerCase();
+
+            const rows = [...$('rows').querySelectorAll('tr[data-search]')];
+
+            const cards = [...$('mobileRows').querySelectorAll('.mobileUserCard')];
+
+            let count = 0;
+
+            rows.forEach(row => {
+
+                const found = row.dataset.search.toLowerCase().includes(q);
+
+                row.classList.toggle('hidden', !found);
+
             });
+
+            cards.forEach(card => {
+
+                const found = card.dataset.search.toLowerCase().includes(q);
+
+                card.classList.toggle('hidden', !found);
+
+                if (found) count++;
+
+            });
+
+            $('msg').textContent = count ? '' : 'کاربری پیدا نشد.';
+
+            sync();
+
+        }
+
+        $('search').addEventListener('input', renderSearch);
+
+        // انتخاب یک کاربر
+        document.addEventListener('change', function(e) {
+
+            if (!e.target.classList.contains('userCheckbox')) return;
+
+            const id = e.target.dataset.id;
+
+            document.querySelectorAll('.userCheckbox').forEach(c => {
+
+                if (c.dataset.id === id) {
+                    c.checked = e.target.checked;
+                }
+
+            });
+
+            sync();
+
         });
+
+        // انتخاب همه کاربران
+        $('all').addEventListener('change', function(e) {
+
+            const checked = e.target.checked;
+
+            document.querySelectorAll('.userCheckbox').forEach(c => {
+
+                const parent = c.closest('tr') || c.closest('.mobileUserCard');
+
+                if (!parent || parent.classList.contains('hidden')) return;
+
+                const id = c.dataset.id;
+
+                document.querySelectorAll('.userCheckbox').forEach(item => {
+
+                    if (item.dataset.id === id) {
+                        item.checked = checked;
+                    }
+
+                });
+
+            });
+
+            sync();
+
+        });
+
+        // هماهنگ کردن انتخاب همه
+        function sync() {
+
+            const visibleCards = [...$('mobileRows').querySelectorAll('.mobileUserCard')]
+                .filter(card => !card.classList.contains('hidden'));
+
+            const visibleIds = visibleCards.map(card => {
+                return card.querySelector('.userCheckbox').dataset.id;
+            });
+
+            const selectedIds = visibleIds.filter(id => {
+
+                const checkboxes = [...document.querySelectorAll('.userCheckbox')];
+
+                return checkboxes.some(c => c.dataset.id === id && c.checked);
+
+            });
+
+            $('all').checked = visibleIds.length > 0 &&
+                selectedIds.length === visibleIds.length;
+
+        }
+
+        // تأیید حذف کاربر
+        document.addEventListener('click', function(e) {
+
+            const deleteLink = e.target.closest('.deleteUser');
+
+            if (!deleteLink) return;
+
+            if (!confirm('آیا از حذف این کاربر مطمئن هستید؟')) {
+                e.preventDefault();
+            }
+
+        });
+
+        // دکمه مشاهده
+        document.addEventListener('click', function(e) {
+
+            const button = e.target.closest('button[data-action="view"]');
+
+            if (!button) return;
+
+            $('msg').textContent = 'مشاهده اطلاعات: ' + button.dataset.name;
+
+        });
+
     </script>
 
 @endsection
