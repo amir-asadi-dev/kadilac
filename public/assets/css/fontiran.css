@@ -2,10 +2,12 @@
 	font-family: "IRANSansX";
 	font-style: normal;
 	font-weight: 100;
-	src: url('../fonts/woff/IRANSansX-Thin.woff') format('woff'),
-		url('../fonts/woff2/IRANSansX-Thin.woff2') format('woff2');
+	src: url('fonts/IRANSans-FaNum.ttf') format('ttf'),
+		url('fonts/IRANSans-FaNum_Bold.ttf') format('ttf');
 }
-
+*{
+	font-family: "IRANSansX";
+}
 @font-face {
 	font-family: "IRANSansX";
 	font-style: normal;
@@ -76,12 +78,11 @@
 	font-weight: normal;
 	src: url('../fonts/woff/DimaShekasteh.woff') format('woff'),
 		url('../fonts/woff2/DimaShekasteh.woff2') format('woff2');
-		
 }
 
 
 @font-face {
-	font-family: "ÙSamim";
+	font-family: "ُSamim";
 	font-style: normal;
 	font-weight: bold;
 	src: url('../fonts/woff/Samim-Bold.woff') format('woff'),
@@ -90,7 +91,7 @@
 
 
 @font-face {
-	font-family: "ÙSamim";
+	font-family: "ُSamim";
 	font-style: normal;
 	font-weight: normal;
 	src: url('../fonts/woff/Samim.woff') format('woff'),
@@ -99,7 +100,7 @@
 
 
 @font-face {
-	font-family: "ÙSamim";
+	font-family: "ُSamim";
 	font-style: normal;
 	font-weight: 400;
 	src: url('../fonts/woff/Samim-Medium.woff') format('woff'),

@@ -1,20 +1,365 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-        <script src="{{asset('assets/js/tailwind.js')}}"></script>
-    <script src="{{asset('assets/js/jquery.js')}}"></script>
-    <!-- <link rel="stylesheet" href="{{asset('assets/css/stylehome.css')}}"> -->
-</head>
-<body>
-    <div class="flex flex-col">
-        @foreach($car_body_types as $car_body_type)
-            <div class="flex gap-5">
-                <span>{{$car_body_type->title}}</span>
+@extends("dashbord")
+
+@section("content2")
+
+    <div class="min-h-screen bg-[#f7f8fc] px-3 py-7 sm:px-6 lg:px-8" dir="rtl">
+
+        <div class="mx-auto max-w-7xl">
+
+            {{-- عنوان صفحه --}}
+            <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+                <div>
+                    <h1 class="text-xl font-black text-[#0d101c] sm:text-2xl">
+                        انواع اتاق خودرو
+                    </h1>
+
+                    <p class="mt-2 text-sm text-slate-500">
+                        مدیریت و مشاهده انواع اتاق خودرو
+                    </p>
+                </div>
+
+                <a href="{{ route('car_body_type.create') }}"
+                    class="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#e4063c] px-5 text-sm font-bold text-white shadow-md shadow-red-200 transition hover:bg-[#c90032]">
+
+                    <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 5v14m-7-7h14" />
+                    </svg>
+
+                    افزودن نوع اتاق جدید
+
+                </a>
+
             </div>
-        @endforeach
+
+
+            {{-- کارت آمار --}}
+            <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+
+                    <div class="flex items-center justify-between">
+
+                        <span class="text-sm text-slate-500">
+                            تعداد کل انواع اتاق
+                        </span>
+
+                        <div class="flex size-10 items-center justify-center rounded-xl bg-rose-50 text-[#e4063c]">
+
+                            <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path d="M3 17h18l-2-7a2 2 0 0 0-2-1.5H7A2 2 0 0 0 5 10l-2 7Z" />
+                                <path d="M6 17h12" />
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <p class="mt-3 text-2xl font-black text-[#0d101c]">
+                        {{ $car_body_types->count() }}
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+
+                    <div class="flex items-center justify-between">
+
+                        <span class="text-sm text-slate-500">
+                            آخرین وضعیت ثبت
+                        </span>
+
+                        <div class="flex size-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+
+                            <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path d="M12 8v4l3 2" />
+                                <circle cx="12" cy="12" r="9" />
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <p class="mt-3 text-sm font-bold text-[#0d101c]">
+                        مدیریت انواع اتاق
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {{-- جستجو --}}
+            <div class="mb-5 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+
+                <div class="relative">
+
+                    <svg class="absolute right-4 top-3.5 size-5 text-slate-400" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+
+                    <input type="text" id="searchBodyType" placeholder="جستجوی نوع اتاق..."
+                        class="h-12 w-full rounded-xl border border-slate-200 bg-[#f8f8fb] pr-12 pl-4 text-sm outline-none transition focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-rose-50">
+
+                </div>
+
+            </div>
+
+
+            {{-- جدول دسکتاپ --}}
+            <div class="hidden overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm md:block">
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-right">
+
+                        <thead class="border-b border-slate-100 bg-[#fafafd]">
+
+                            <tr class="text-xs font-bold text-slate-500">
+
+                                <th class="px-6 py-5">ردیف</th>
+
+                                <th class="px-6 py-5">نام نوع اتاق</th>
+
+                                <th class="px-6 py-5 text-center">عملیات</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody class="divide-y divide-slate-100" id="bodyTypeTable">
+
+                            @forelse($car_body_types as $car_body_type)
+
+                                <tr class="body-type-row transition hover:bg-slate-50/70">
+
+                                    <td class="px-6 py-5 text-sm text-slate-400">
+                                        {{ $loop->iteration }}
+                                    </td>
+
+                                    <td class="px-6 py-5">
+
+                                        <div class="flex items-center gap-3">
+
+                                            <div
+                                                class="flex size-10 items-center justify-center rounded-xl bg-rose-50 text-[#e4063c]">
+
+                                                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8"
+                                                    viewBox="0 0 24 24">
+                                                    <path d="M3 17h18l-2-7a2 2 0 0 0-2-1.5H7A2 2 0 0 0 5 10l-2 7Z" />
+                                                    <path d="M6 17h12" />
+                                                </svg>
+
+                                            </div>
+
+                                            <span class="body-type-title font-bold text-[#0d101c]">
+                                                {{ $car_body_type->title }}
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <td class="px-6 py-5">
+
+                                        <div class="flex items-center justify-center gap-2">
+
+                                            {{-- ویرایش --}}
+                                            <a href="{{ route('car_body_type.edit', ['id' => $car_body_type->id]) }}"
+                                                title="ویرایش"
+                                                class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition hover:bg-blue-100">
+
+                                                <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2"
+                                                    viewBox="0 0 24 24">
+                                                    <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z" />
+                                                </svg>
+
+                                            </a>
+
+
+                                            {{-- حذف --}}
+                                            <form action="{{ route('car_body_type.destroy', ['id' => $car_body_type->id]) }}"
+                                                method="POST" onsubmit="return confirm('آیا از حذف این نوع اتاق مطمئن هستید؟')">
+
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit" title="حذف"
+                                                    class="flex size-9 items-center justify-center rounded-lg bg-rose-50 text-[#e4063c] transition hover:bg-rose-100">
+
+                                                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2"
+                                                        viewBox="0 0 24 24">
+                                                        <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" />
+                                                    </svg>
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            @empty
+
+                                <tr>
+                                    <td colspan="3" class="px-6 py-16 text-center">
+
+                                        <p class="font-bold text-slate-600">
+                                            هنوز نوع اتاقی ثبت نشده است.
+                                        </p>
+
+                                        <p class="mt-2 text-sm text-slate-400">
+                                            برای شروع، یک نوع اتاق جدید اضافه کنید.
+                                        </p>
+
+                                    </td>
+                                </tr>
+
+                            @endforelse
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            {{-- کارت موبایل --}}
+            <div id="bodyTypeCards" class="space-y-4 md:hidden">
+
+                @forelse($car_body_types as $car_body_type)
+
+                    <div class="body-type-row rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-[#e4063c]">
+
+                                <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path d="M3 17h18l-2-7a2 2 0 0 0-2-1.5H7A2 2 0 0 0 5 10l-2 7Z" />
+                                    <path d="M6 17h12" />
+                                </svg>
+
+                            </div>
+
+                            <div class="min-w-0 flex-1">
+
+                                <p class="text-xs text-slate-400">
+                                    نوع اتاق خودرو
+                                </p>
+
+                                <h3 class="body-type-title mt-1 truncate font-black text-[#0d101c]">
+                                    {{ $car_body_type->title }}
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mt-4 flex gap-2 border-t border-slate-100 pt-4">
+
+                            <a href="{{ route('car_body_type.edit', ['id' => $car_body_type->id]) }}"
+                                class="flex h-10 flex-1 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-600 transition hover:bg-blue-100">
+                                ویرایش
+                            </a>
+
+
+                            <form action="{{ route('car_body_type.destroy', ['id' => $car_body_type->id]) }}" method="POST"
+                                class="flex-1" onsubmit="return confirm('آیا از حذف این نوع اتاق مطمئن هستید؟')">
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit"
+                                    class="h-10 w-full rounded-xl bg-rose-50 text-sm font-bold text-[#e4063c] transition hover:bg-rose-100">
+                                    حذف
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                @empty
+
+                    <div class="rounded-2xl border border-slate-100 bg-white px-5 py-12 text-center shadow-sm">
+
+                        <p class="font-bold text-slate-600">
+                            هنوز نوع اتاقی ثبت نشده است.
+                        </p>
+
+                        <p class="mt-2 text-sm text-slate-400">
+                            برای شروع، یک نوع اتاق جدید اضافه کنید.
+                        </p>
+
+                    </div>
+
+                @endforelse
+
+            </div>
+
+
+            {{-- نتیجه جستجو --}}
+            <p id="noSearchResult"
+                class="mt-5 hidden rounded-xl border border-slate-100 bg-white p-5 text-center text-sm text-slate-500">
+                نوع اتاقی با این نام پیدا نشد.
+            </p>
+
+        </div>
+
     </div>
-</body>
-</html>
+
+
+    {{-- JavaScript جستجو --}}
+    <script>
+
+        const searchBodyType = document.getElementById('searchBodyType');
+
+        searchBodyType.addEventListener('input', function () {
+
+            const value = this.value.trim().toLowerCase();
+
+            const rows = document.querySelectorAll('.body-type-row');
+
+            let visibleCount = 0;
+
+            rows.forEach(function (row) {
+
+                const title = row.querySelector('.body-type-title');
+
+                const text = title ? title.textContent.trim().toLowerCase() : '';
+
+                if (text.includes(value)) {
+
+                    row.classList.remove('hidden');
+
+                    visibleCount++;
+
+                } else {
+
+                    row.classList.add('hidden');
+
+                }
+
+            });
+
+            document.getElementById('noSearchResult')
+                .classList.toggle('hidden', visibleCount > 0);
+
+        });
+
+    </script>
+
+@endsection

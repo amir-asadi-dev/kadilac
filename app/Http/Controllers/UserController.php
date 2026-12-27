@@ -12,6 +12,7 @@ use App\Models\Permission;
 use App\Models\role_permission;
 use App\Models\role_user;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -176,45 +177,56 @@ class UserController extends Controller
     }
     public function createUser(Request $request)
     {
+        // dd($request->all());
         $user = User::where("phoneNumber", $request->phoneNumber)->first();
         if ($user) {
             return redirect()->back()->with('message', 'این کاربر وجود داره');
         } else {
-            $imgName = Request()->img->getClientOriginalName();
-            $imgg = $request->file("img")->storeAs(
-                "image",
-                Str::uuid() . $imgName,
-                "public"
-            );
+            if ($request->img) {
+                $imgName = Request()->img->getClientOriginalName();
+                $imgg = $request->file("img")->storeAs(
+                    "image",
+                    Str::uuid() . $imgName,
+                    "public"
+                );
+            }
             $user = User::create([
-                "name" => $request->name,
-                "family" => $request->family,
+                "name" => $request->name ? $request->name : null,
+                "family" => $request->family ? $request->family : null,
                 "password" => Hash::make($request->password),
                 "phoneNumber" => $request->phoneNumber,
-                "email" => $request->email,
-                "nationalCode" => $request->nationalCode,
-                "img" => $imgg
+                "email" => $request->email ? $request->email : null,
+                "nationalCode" => $request->nationalCode ? $request->nationalCode : null,
+                "img" => $request->img ? $imgg : null
             ]);
-            role_user::create([
-                "user_id" => $user->id,
-                "role_id" => $request->role
-            ]);
+            if (!$request->role == 0) {
+                role_user::create([
+                    "user_id" => $user->id,
+                    "role_id" => $request->role
+                ]);
+            }
             return redirect()->back()->with(
                 'message',
                 'کاربر با موفقیت ایجاد شد'
             );
         }
-        return redirect()->back()->with("message", "کاربر با موفقیت اضافه شد");
     }
     public function list()
     {
-        $user = User::all();
+        $user = User::all()->load("roles");
         return view("admin.User.userList", ["users" => $user]);
     }
     public function delete(User $id)
     {
+        if($id->img){
+            Storage::disk("public")->delete($id->img);
+        }
+        if($id->role){
+            $role_user = role_user::where("user_id", $id->id)->first();
+            $role_user->delete();
+        }
         $id->delete();
-        return to_route("User.list");
+        return redirect()->back()->with("message", "کاربر با موفقیت حذف شد");
     }
     public function edite(User $id)
     {
@@ -246,33 +258,19 @@ class UserController extends Controller
         $user->nationalCode = $request->nationalCode ? $request->nationalCode : $user->nationalCode;
         $user->password = $request->password ? Hash::make($request->password) : $user->password;
         $user->save();
-        return to_route("User.list");
+        return redirect()->back()->with('success', 'اطلاعات کاربر با موفقیت ویرایش شد');
     }
     public function profile()
     {
-        return view("publicPage.profile");
+        $user = User::find(Auth::user()->id);
+        return view("publicPage.profile", ["user" => $user]);
     }
-    public function role()
-    {
-        $permis = Permission::all();
-        return view("admin.User.role", ["permis" => $permis]);
-    }
-    public function createRol(Request $request)
-    {
-        $role = Role::create(['title' => $request->role]);
-        foreach ($request->permi as $per) {
-            role_permission::create([
-                "role_id" => $role->id,
-                "permissions_id" => $per
-            ]);
-        }
-        return redirect()->back()->with("message", "با موفقیت ثبت شد");
-    }
+    
+    
     public function logincon()
     {
         return view("ErrorePage.logincon");
     }
-
     public function checkCreateRole(Request $request)
     {
         $roleName = $request->input("roleName");
@@ -290,5 +288,31 @@ class UserController extends Controller
         } else if (!$isUser) {
             return response()->json(true);
         }
+    }
+    public function editeProfile(User $id)
+    {
+        return view("publicPage.editeProfile", ['user' => $id]);
+    }
+    public function updateProfile(Request $request)
+    {
+        $user = User::where("id", $request->id)->first();
+        if ($request->file) {
+
+            $imgName = Request()->file->getClientOriginalName();
+            $imgg = $request->file("file")->storeAs(
+                "image",
+                Str::uuid() . $imgName,
+                "public"
+            );
+        }
+        $user->img = $request->file ? $imgg : $user->img;
+        $user->name = $request->name ? $request->name : $user->name;
+        $user->family = $request->family ? $request->family : $user->family;
+        $user->phoneNumber = $request->phoneNumber ? $request->phoneNumber : $user->phoneNumber;
+        $user->email = $request->email ? $request->email : $user->email;
+        $user->nationalCode = $request->nationalCode ? $request->nationalCode : $user->nationalCode;
+        $user->password = $request->password ? Hash::make($request->password) : $user->password;
+        $user->save();
+        return to_route("User.profile");
     }
 }

@@ -16,7 +16,7 @@ class checkPermission_title
      */
     public function handle(Request $request, Closure $next, $permission): Response
     {
-        if (Gate::allows('checkPermission', $permission)) {
+        if (Gate::allows('checkPermission_title', $permission)) {
             return $next($request);
         }
 

@@ -1,279 +1,254 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+@extends("dashbord")
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section("content2")
 
-    <script src="{{asset('assets/js/tailwind.js')}}"></script>
-    <script src="{{asset('assets/js/jquery.js')}}"></script>
+<div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-8 sm:px-6 lg:px-8">
 
-    <title>ثبت مدل خودرو</title>
-</head>
+    <main class="mx-auto max-w-3xl">
 
-<body class="bg-[#f5f6fb] text-slate-800 min-h-screen">
+        {{-- عنوان صفحه --}}
+        <div class="mb-7">
+            <div class="flex items-center gap-4">
 
-    <main class="max-w-6xl mx-auto px-4 py-10">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#fff0f3] text-[#e4063c]">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                              d="M5 17h14l-1.5-6a2 2 0 0 0-2-1.5h-7A2 2 0 0 0 6.5 11L5 17Zm0 0v2m14-2v2M7 17h10"/>
+                    </svg>
+                </div>
 
-        <!-- عنوان صفحه -->
-        <div class="mb-8 text-center">
-
-            <div class="w-20 h-20 rounded-full border-2 border-dashed border-slate-300 bg-white flex items-center justify-center mx-auto mb-4">
-
-                <svg class="w-10 h-10 text-[#d20b40]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                        d="M5 17h14l-1.5-6a2 2 0 0 0-2-1.5h-7A2 2 0 0 0 6.5 11L5 17Zm0 0v2m14-2v2M7 17h10" />
-                </svg>
+                <div>
+                    <h1 class="text-xl font-extrabold text-[#0d101c] sm:text-2xl">
+                        ثبت مدل خودرو
+                    </h1>
+                    <p class="mt-2 text-sm text-[#9295a3]">
+                        اطلاعات مدل جدید خودرو را وارد کنید.
+                    </p>
+                </div>
 
             </div>
-
-            <h1 class="text-2xl font-black text-slate-900">
-                ثبت اطلاعات مدل خودرو
-            </h1>
-
-            <p class="text-sm text-slate-500 mt-3">
-                لطفاً اطلاعات مدل جدید خودرو را وارد کنید
-            </p>
-
         </div>
 
-
-        <!-- فرم ثبت مدل -->
-        <form action="{{route('modell.store')}}"
-            class="bg-white rounded-[25px] border border-slate-100 shadow-sm p-5 md:p-8 flex flex-col gap-6"
-            method="post" enctype="multipart/form-data">
+        {{-- فرم اصلی --}}
+        <form action="{{ route('modell.store') }}"
+              method="post"
+              enctype="multipart/form-data"
+              class="overflow-hidden rounded-2xl border border-[#e7e7eb] bg-white shadow-sm">
 
             @csrf
 
+            <div class="space-y-7 p-5 sm:p-7">
 
-            <!-- عنوان فرم -->
-            <div class="border-b border-slate-100 pb-5">
-
-                <h2 class="text-xl font-black text-slate-900">
-                    اطلاعات مدل خودرو
-                </h2>
-
-                <p class="text-sm text-slate-400 mt-2">
-                    مشخصات مدل جدید را در فرم زیر وارد کنید.
-                </p>
-
-            </div>
-
-
-            <!-- نام مدل -->
-            <div>
-
-                <label for="title" class="block text-sm font-bold mb-3">
-                    نام مدل <span class="text-[#d20b40]">*</span>
-                </label>
-
-                <div class="relative">
-
-                    <input
-                        class="w-full h-14 rounded-xl border border-slate-200 bg-[#f7f8fc] px-12 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100"
-                        type="text"
-                        name="title"
-                        id="title"
-                        placeholder="نام مدل خودرو را وارد کنید"
-                        required>
-
-                    <svg class="w-5 h-5 absolute right-4 top-4 text-slate-500"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                            d="M7 7h10M7 12h10M7 17h6" />
-
-                    </svg>
-
+                {{-- عنوان فرم --}}
+                <div class="border-b border-[#e7e7eb] pb-5">
+                    <h2 class="text-lg font-bold text-[#0d101c]">
+                        اطلاعات مدل خودرو
+                    </h2>
+                    <p class="mt-2 text-xs text-[#9295a3]">
+                        مشخصات مدل جدید را در فرم زیر وارد کنید.
+                    </p>
                 </div>
 
-            </div>
+                {{-- نام مدل --}}
+                <div>
+                    <label for="title" class="mb-2 block text-sm font-bold text-[#263746]">
+                        نام مدل
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
 
+                    <div class="relative">
+                        <input
+                            type="text"
+                            name="title"
+                            id="title"
+                            value="{{ old('title') }}"
+                            placeholder="نام مدل خودرو را وارد کنید"
+                            required
+                            class="h-12 w-full rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] px-12 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-[#e4063c]/10">
 
-            <!-- انتخاب برند -->
-            <div>
+                        <svg class="absolute right-4 top-3.5 h-5 w-5 text-[#9295a3]"
+                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                  d="M7 7h10M7 12h10M7 17h6"/>
+                        </svg>
+                    </div>
 
-                <label class="block text-sm font-bold mb-3">
-                    برند خودرو <span class="text-[#d20b40]">*</span>
-                </label>
+                    @error('title')
+                        <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                <div class="relative">
+                {{-- انتخاب برند --}}
+                <div>
+                    <label for="brand_id" class="mb-2 block text-sm font-bold text-[#263746]">
+                        برند خودرو
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
 
-                    <select name="brand_id"
-                        class="w-full h-14 rounded-xl border border-slate-200 bg-[#f7f8fc] px-4 pl-10 text-sm outline-none transition focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100 appearance-none cursor-pointer">
+                    <div class="relative">
+                        <select
+                            name="brand_id"
+                            id="brand_id"
+                            required
+                            class="h-12 w-full cursor-pointer appearance-none rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] px-4 pl-10 text-sm text-[#0d101c] outline-none transition focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-[#e4063c]/10">
 
-                        <option value="0">انتخاب برند خودرو</option>
-
-                        @foreach($brands as $brand)
-
-                            <option value="{{$brand->id}}">
-                                {{$brand->title}}
+                            <option value="0" disabled {{ old('brand_id', '0') == '0' ? 'selected' : '' }}>
+                                انتخاب برند خودرو
                             </option>
 
-                        @endforeach
+                            @foreach($brands as $brand)
+                                <option
+                                    value="{{ $brand->id }}"
+                                    {{ old('brand_id') == $brand->id ? 'selected' : '' }}>
+                                    {{ $brand->title }}
+                                </option>
+                            @endforeach
 
-                    </select>
+                        </select>
 
-                    <svg class="w-4 h-4 absolute left-4 top-5 text-slate-500 pointer-events-none"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="pointer-events-none absolute left-4 top-4 h-4 w-4 text-[#9295a3]"
+                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                  d="m19 9-7 7-7-7"/>
+                        </svg>
+                    </div>
 
+                    @error('brand_id')
+                        <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- تنظیمات مدل --}}
+                <div class="rounded-xl border border-[#e7e7eb] bg-[#fafafd] p-4 sm:p-5">
+
+                    <h3 class="mb-5 text-sm font-bold text-[#0d101c]">
+                        تنظیمات نمایش مدل
+                    </h3>
+
+                    <div class="space-y-5">
+
+                        {{-- فعال بودن --}}
+                        <div class="flex items-center justify-between gap-4 border-b border-[#e7e7eb] pb-5">
+
+                            <div>
+                                <p class="text-sm font-bold text-[#263746]">
+                                    فعال بودن مدل
+                                </p>
+                                <p class="mt-2 text-xs text-[#9295a3]">
+                                    مدل خودرو در سایت فعال باشد.
+                                </p>
+                            </div>
+
+                            <input type="hidden" name="is_active" id="is_active"
+                                   value="{{ old('is_active', '0') }}">
+
+                            <button type="button"
+                                    data-switch="is_active"
+                                    aria-pressed="{{ old('is_active', '0') == '1' ? 'true' : 'false' }}"
+                                    class="relative h-7 w-12 shrink-0 rounded-full transition-all duration-300 {{ old('is_active', '0') == '1' ? 'bg-[#e4063c]' : 'bg-slate-300' }}">
+
+                                <span class="absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300 {{ old('is_active', '0') == '1' ? 'right-6' : 'right-1' }}"></span>
+
+                            </button>
+                        </div>
+
+                        {{-- نمایش در صفحه اول --}}
+                        <div class="flex items-center justify-between gap-4">
+
+                            <div>
+                                <p class="text-sm font-bold text-[#263746]">
+                                    نمایش در صفحه اول
+                                </p>
+                                <p class="mt-2 text-xs text-[#9295a3]">
+                                    این مدل در صفحه اصلی سایت نمایش داده شود.
+                                </p>
+                            </div>
+
+                            <input type="hidden" name="show_in_home" id="show_in_home"
+                                   value="{{ old('show_in_home', '0') }}">
+
+                            <button type="button"
+                                    data-switch="show_in_home"
+                                    aria-pressed="{{ old('show_in_home', '0') == '1' ? 'true' : 'false' }}"
+                                    class="relative h-7 w-12 shrink-0 rounded-full transition-all duration-300 {{ old('show_in_home', '0') == '1' ? 'bg-[#e4063c]' : 'bg-slate-300' }}">
+
+                                <span class="absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300 {{ old('show_in_home', '0') == '1' ? 'right-6' : 'right-1' }}"></span>
+
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            {{-- دکمه ثبت --}}
+            <div class="border-t border-[#e7e7eb] bg-[#fafafd] p-5 sm:px-7">
+
+                <button type="submit"
+                        class="flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#e4063c] text-sm font-bold text-white shadow-sm shadow-red-100 transition hover:-translate-y-0.5 hover:bg-[#c90034] active:scale-[0.99]">
+
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            d="m19 9-7 7-7-7" />
-
+                              d="m5 12 4 4L19 6"/>
                     </svg>
 
-                </div>
+                    ثبت مدل خودرو
+
+                </button>
 
             </div>
-
-
-            <!-- وضعیت ها -->
-            <div class="space-y-5">
-
-
-                <!-- فعال بودن -->
-                <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-5">
-
-                    <div>
-
-                        <label class="block text-sm font-bold">
-                            فعال شود <span class="text-[#d20b40]">*</span>
-                        </label>
-
-                        <p class="text-xs text-slate-400 mt-2">
-                            مدل خودرو در سایت فعال باشد.
-                        </p>
-
-                    </div>
-
-                    <!-- مقدار ارسالی به بک اند -->
-                    <input type="hidden" name="is_active" id="is_active" value="0">
-
-                    <!-- دکمه سوییچ -->
-                    <button type="button"
-                        data-switch="is_active"
-                        aria-pressed="false"
-                        class="relative w-12 h-7 rounded-full bg-slate-300 transition-all duration-300 shrink-0">
-
-                        <span class="absolute right-1 top-1 w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
-
-                    </button>
-
-                </div>
-
-
-                <!-- نمایش در صفحه اول -->
-                <div class="flex items-center justify-between gap-4 pb-2">
-
-                    <div>
-
-                        <label class="block text-sm font-bold">
-                            در صفحه اول دیده شود <span class="text-[#d20b40]">*</span>
-                        </label>
-
-                        <p class="text-xs text-slate-400 mt-2">
-                            این مدل در صفحه اصلی سایت نمایش داده شود.
-                        </p>
-
-                    </div>
-
-                    <!-- مقدار ارسالی به بک اند -->
-                    <input type="hidden" name="show_in_home" id="show_in_home" value="0">
-
-                    <!-- دکمه سوییچ -->
-                    <button type="button"
-                        data-switch="show_in_home"
-                        aria-pressed="false"
-                        class="relative w-12 h-7 rounded-full bg-slate-300 transition-all duration-300 shrink-0">
-
-                        <span class="absolute right-1 top-1 w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- دکمه ثبت -->
-            <button type="submit"
-                class="w-full h-14 rounded-xl bg-gradient-to-l from-[#d9003b] to-[#ed174f] text-white font-bold text-base shadow-lg shadow-red-100 transition duration-300 hover:shadow-red-200 hover:-translate-y-1 active:scale-[0.99] flex items-center justify-center gap-3">
-
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                    <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        d="m5 12 4 4L19 6" />
-
-                </svg>
-
-                ثبت مدل خودرو
-
-            </button>
-
 
         </form>
 
     </main>
 
+</div>
 
-    <!-- JavaScript -->
-    <script>
+{{-- JavaScript --}}
+<script>
+    // عملکرد سوییچ ها
+    const switches = document.querySelectorAll('[data-switch]');
 
-        // دریافت تمام سوییچ ها
-        const switches = document.querySelectorAll('[data-switch]');
+    switches.forEach((switchBtn) => {
 
+        switchBtn.addEventListener('click', () => {
 
-        // بررسی کلیک روی سوییچ ها
-        switches.forEach((switchBtn) => {
+            const inputId = switchBtn.dataset.switch;
+            const input = document.getElementById(inputId);
 
-            switchBtn.addEventListener('click', () => {
+            const isActive = input.value === '1';
 
-                // دریافت آیدی input مربوط به سوییچ
-                const inputId = switchBtn.dataset.switch;
+            input.value = isActive ? '0' : '1';
 
-                const input = document.getElementById(inputId);
+            const circle = switchBtn.querySelector('span');
 
-                // تغییر مقدار 0 به 1 و برعکس
-                const isActive = input.value === '1';
+            if (input.value === '1') {
 
-                input.value = isActive ? '0' : '1';
+                switchBtn.classList.remove('bg-slate-300');
+                switchBtn.classList.add('bg-[#e4063c]');
 
+                circle.classList.remove('right-1');
+                circle.classList.add('right-6');
 
-                // تغییر ظاهر سوییچ
-                const circle = switchBtn.querySelector('span');
+                switchBtn.setAttribute('aria-pressed', 'true');
 
-                if (input.value === '1') {
+            } else {
 
-                    switchBtn.classList.remove('bg-slate-300');
+                switchBtn.classList.remove('bg-[#e4063c]');
+                switchBtn.classList.add('bg-slate-300');
 
-                    switchBtn.classList.add('bg-[#d20b40]');
+                circle.classList.remove('right-6');
+                circle.classList.add('right-1');
 
-                    circle.classList.remove('right-1');
+                switchBtn.setAttribute('aria-pressed', 'false');
 
-                    circle.classList.add('right-6');
-
-                    switchBtn.setAttribute('aria-pressed', 'true');
-
-                } else {
-
-                    switchBtn.classList.remove('bg-[#d20b40]');
-
-                    switchBtn.classList.add('bg-slate-300');
-
-                    circle.classList.remove('right-6');
-
-                    circle.classList.add('right-1');
-
-                    switchBtn.setAttribute('aria-pressed', 'false');
-
-                }
-
-            });
+            }
 
         });
 
-    </script>
+    });
+</script>
 
-</body>
-</html>
+@endsection

@@ -8,14 +8,16 @@ use Illuminate\Support\Str;
 
 class BrandController extends Controller
 {
-    public function create(){
+    public function create()
+    {
         return view('admin.brand.create');
     }
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         if (isset($request->file)) {
-            $img_name=Str::uuid().$request->file->getClientOriginalName();
-            $format=$request->file->getClientOriginalExtension();
-            $request->file->storeAs("brand","$img_name","public");
+            $img_name = Str::uuid() . $request->file->getClientOriginalName();
+            $format = $request->file->getClientOriginalExtension();
+            $request->file->storeAs("image", "$img_name", "public");
         }
         brand::create([
             'title' => $request->title,
@@ -25,23 +27,29 @@ class BrandController extends Controller
             'show_in_home' => $request->show_in_home
         ]);
         // dd($request->title);
-    }   
-    public function delete(brand $brand){
+        return to_route("brand.index")->with("message", "برند جدید با موفقیت ثبت شد.");
+    }
+    public function delete(brand $brand)
+    {
         $brand->delete();
+        return to_route("brand.index")->with("message", "برند با موفقیت حذف شد.");
     }
-    public function index(){
+    public function index()
+    {
         $brands = brand::all();
-        return view('admin.brand.list' , ['brands' => $brands]);
+        return view('admin.brand.list', ['brands' => $brands]);
     }
-    public function edit(brand $brand){
-        return view('admin.brand.edit' , ['brand' => $brand]); 
+    public function edit(brand $brand)
+    {
+        return view('admin.brand.edit', ['brand' => $brand]);
     }
-    public function update(Request $request){
+    public function update(Request $request)
+    {
         $brand = brand::find($request->id);
         if (isset($request->file)) {
-            $img_name=Str::uuid().$request->file->getClientOriginalName();
-            $format=$request->file->getClientOriginalExtension();
-            $request->file->storeAs("brand","$img_name","public");
+            $img_name = Str::uuid() . $request->file->getClientOriginalName();
+            $format = $request->file->getClientOriginalExtension();
+            $request->file->storeAs("image", "$img_name", "public");
             $brand->img_path = $img_name;
         }
         $brand->title = $request->title;
@@ -49,5 +57,9 @@ class BrandController extends Controller
         $brand->is_active = $request->is_active;
         $brand->show_in_home = $request->show_in_home;
         $brand->save();
+        return to_route("brand.index")->with("message", "اطلاعات برند با موفقیت به‌روزرسانی شد.");
+    }
+    public function single(brand $id){
+        return view("admin.brand.single", ["brand"=>$id]);
     }
 }
