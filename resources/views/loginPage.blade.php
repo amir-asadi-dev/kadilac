@@ -1,286 +1,807 @@
-<script src="{{ asset('assets/js/tailwind.js') }}"></script>
-<script src="{{ asset('assets/js/jquery.js') }}"></script>
 
-<div class="min-h-screen flex items-center justify-center px-3 sm:px-4 md:px-6 py-6 sm:py-8 md:py-10">
-<form method="POST" action="{{ route('User.login') }}" id="form_login"
-    class="w-full max-w-sm sm:max-w-md lg:max-w-lg bg-white rounded-2xl shadow-xl shadow-slate-200/70 
-           p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-5">
-    @csrf
+@extends("home")
+@section("content")
 
-    {{-- Header --}}
-    <div class="text-center mb-4 sm:mb-6">
-        <div
-            class="inline-flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl 
-                   bg-gradient-to-br from-indigo-500 to-purple-600 mb-2 sm:mb-3 
-                   shadow-lg shadow-indigo-300/50">
-            <svg class="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-            </svg>
-        </div>
-        <h2 class="text-lg sm:text-2xl md:text-3xl font-bold text-slate-800">ورود به حساب</h2>
-        <p class="text-xs sm:text-sm md:text-base text-slate-500 mt-1">برای ورود، شماره موبایل خود را وارد کنید</p>
-    </div>
+<style>
+    #toastBox {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        z-index: 999999;
+        width: calc(100% - 24px);
+        max-width: 420px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, -130%);
+        transition: transform .45s cubic-bezier(.22, 1, .36, 1),
+                    opacity .35s ease,
+                    visibility .35s ease;
+    }
 
-    {{-- Phone Number --}}
-    <div>
-        <label for="loginPhone" class="block text-xs sm:text-sm md:text-base font-semibold text-slate-700 mb-1.5 sm:mb-2">
-            شماره موبایل
-        </label>
-        <div class="relative">
-            <span class="absolute inset-y-0 right-0 flex items-center pr-2.5 sm:pr-3 text-slate-400">
-                <svg class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-            </span>
-            <input type="tel" id="loginPhone" name="phoneNumber" placeholder="09123456789" dir="ltr"
-                class="w-full pr-9 sm:pr-11 pl-3 sm:pl-4 py-2.5 sm:py-3 rounded-xl border-2 border-slate-200 
-                       bg-slate-50 text-slate-800 placeholder-slate-400 text-sm sm:text-base md:text-lg
-                       focus:outline-none focus:border-indigo-500 focus:bg-white 
-                       focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
-        </div>
-    </div>
+    #toastBox.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
 
-    {{-- Code + Send Button (OTP Mode) --}}
-    <div id="loginCodeBox">
-        <label for="loginCode" class="block text-xs sm:text-sm md:text-base font-semibold text-slate-700 mb-1.5 sm:mb-2">
-            کد تأیید
-        </label>
+    #toastBox.hide {
+        opacity: 0;
+        transform: translate(-50%, -130%);
+    }
 
-        {{-- در موبایل زیر هم، در sm+ کنار هم --}}
-        <div class="flex gap-2 sm:gap-3">
-            <div class="relative flex-1">
-                <span class="absolute inset-y-0 right-0 flex items-center pr-2.5 sm:pr-3 text-slate-400">
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+    .toast-progress {
+        height: 3px;
+        width: 100%;
+        transform-origin: right;
+        animation: toastProgress var(--toast-duration, 4s) linear forwards;
+    }
+
+    @keyframes toastProgress {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #toastBox { transition: none; }
+    }
+</style>
+
+<div class="grid min-h-dvh place-items-center bg-white p-4 font-sans text-[#152747] antialiased">
+
+    <!-- Toast -->
+
+    <div id="toastBox">
+        <div id="toastContent" class="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xl">
+
+            <div class="flex items-center gap-3 p-4">
+
+                <div id="toastIcon" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+
+                    <svg id="successIcon" class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                     </svg>
-                </span>
-                <input type="text" id="loginCode" name="code" placeholder="کد ۶ رقمی" dir="ltr" maxlength="6"
-                    class="w-full pr-9 sm:pr-11 pl-3 sm:pl-4 py-2.5 sm:py-3 rounded-xl border-2 border-slate-200 
-                           bg-slate-50 text-slate-800 placeholder-slate-400 text-sm sm:text-base md:text-lg
-                           tracking-widest text-center font-semibold
-                           focus:outline-none focus:border-indigo-500 focus:bg-white 
-                           focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
+
+                    <svg id="errorIcon" class="hidden size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+
+                    <svg id="infoIcon" class="hidden size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M22 12a10 10 0 11-20 0 10 10 0 0120 0z"/>
+                    </svg>
+
+                </div>
+
+                <div class="min-w-0 flex-1">
+                    <p id="toastTitle" class="font-bold text-[#152747]">موفقیت</p>
+                    <p id="toastMessage" class="mt-1 text-sm text-[#697089]">پیام</p>
+                </div>
+
+                <button type="button" onclick="closeToast()" class="shrink-0 text-xl text-[#697089] hover:text-[#152747]">
+                    &times;
+                </button>
+
             </div>
-            <button type="button" onclick="loginsendCode(this)"
-                class="whitespace-nowrap px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl 
-                       border-2 border-indigo-500 text-indigo-600 font-semibold text-xs sm:text-sm md:text-base
-                       bg-white hover:bg-indigo-50 hover:border-indigo-600
-                       active:scale-95 transition-all duration-200 
-                       disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white">
-                دریافت کد
+
+            <div id="toastProgress" class="toast-progress bg-emerald-500"></div>
+        </div>
+    </div>
+
+
+    <!-- Login Container -->
+
+    <main class="w-full max-w-[420px] rounded-[20px] border border-[#e2e4ea] bg-white px-5 pt-4 pb-6 shadow-sm">
+
+        <!-- Logo -->
+
+        <h1 class="flex justify-center">
+            <img src="{{ asset('assets/img/kadilac.png') }}" alt="کادیلاک" class="h-auto w-[125px]">
+        </h1>
+
+
+        <!-- Tabs -->
+
+        <div role="tablist" aria-label="روش ورود" class="mt-5 grid grid-cols-2 gap-4">
+
+            <button type="button" role="tab" id="tab-otp" aria-controls="form-otp"
+                aria-selected="true"
+                class="border-b-2 border-[#e60039] pb-3 font-bold text-[#e60039] transition hover:text-[#152747] focus-visible:outline-2 focus-visible:outline-[#e60039]">
+
+                ورود با کد تأیید
+
             </button>
-        </div>
-    </div>
 
-    {{-- Password (hidden by default) --}}
-    <div id="loginPasswordBox" class="hidden">
-        <label for="loginPassword" class="block text-xs sm:text-sm md:text-base font-semibold text-slate-700 mb-1.5 sm:mb-2">
-            رمز عبور
-        </label>
-        <div class="relative">
-            <span class="absolute inset-y-0 right-0 flex items-center pr-2.5 sm:pr-3 text-slate-400">
-                <svg class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            <button type="button" role="tab" id="tab-password" aria-controls="form_password"
+                aria-selected="false" tabindex="-1"
+                class="border-b-2 border-transparent pb-3 font-bold text-[#697089] transition hover:text-[#152747] focus-visible:outline-2 focus-visible:outline-[#e60039]">
+
+                ورود با پسورد
+
+            </button>
+
+        </div>
+
+
+        <!-- OTP Form -->
+
+        <form id="form-otp" method="POST" action="{{ route('User.login') }}"
+            role="tabpanel" aria-labelledby="tab-otp"
+            class="mt-4 space-y-4" novalidate>
+
+            @csrf
+
+            <!-- Phone -->
+
+            <label class="flex h-[50px] min-w-0 items-center gap-3 rounded-2xl border border-[#e2e4ea] bg-white px-4 transition focus-within:border-[#e60039] focus-within:ring-2 focus-within:ring-[#e60039]/15">
+
+                <svg class="size-6 shrink-0 text-[#152747]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="3"/>
+                    <path d="M11 18.5h2"/>
                 </svg>
-            </span>
-            <input type="password" id="loginPassword" name="password" placeholder="••••••••" dir="ltr"
-                class="w-full pr-9 sm:pr-11 pl-3 sm:pl-4 py-2.5 sm:py-3 rounded-xl border-2 border-slate-200 
-                       bg-slate-50 text-slate-800 placeholder-slate-400 text-sm sm:text-base md:text-lg
-                       focus:outline-none focus:border-indigo-500 focus:bg-white 
-                       focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
-        </div>
-    </div>
 
-    {{-- Toggle + Forgot Password --}}
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 
-                text-xs sm:text-sm md:text-base pt-1">
-        <button type="button" id="clickWithPass" onclick="loginPassFanction()"
-            class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline 
-                   transition-colors duration-200">
-            ورود با پسورد
-        </button>
-        <a href="#" class="text-slate-500 hover:text-red-500 transition-colors duration-200">
-            فراموشی رمز عبور؟
+                <span class="sr-only">شماره موبایل</span>
+
+                <input name="phoneNumber" id="otpPhone" type="tel" dir="ltr"
+                    inputmode="numeric" autocomplete="tel" maxlength="11"
+                    placeholder="شماره موبایل"
+                    class="h-full w-full min-w-0 bg-transparent text-right text-base text-[#152747] outline-none placeholder:text-[#697089]">
+
+            </label>
+
+
+            <!-- Code -->
+
+            <div class="flex min-w-0 gap-2">
+
+                <label class="flex h-[50px] min-w-0 flex-1 items-center gap-3 rounded-2xl border border-[#e2e4ea] bg-white px-4 transition focus-within:border-[#e60039] focus-within:ring-2 focus-within:ring-[#e60039]/15">
+
+                    <svg class="size-6 shrink-0 text-[#152747]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6z"/>
+                        <path d="m8.5 12 2.5 2.5 4.5-5"/>
+                    </svg>
+
+                    <span class="sr-only">کد تأیید</span>
+
+                    <input name="code" id="otpCode" type="text" dir="ltr"
+                        inputmode="numeric" autocomplete="one-time-code"
+                        maxlength="4" placeholder="کد تأیید"
+                        class="h-full w-full min-w-0 bg-transparent text-right text-base text-[#152747] outline-none placeholder:text-[#697089]">
+
+                </label>
+
+
+                <button type="button" id="send-code"
+                    class="h-[50px] w-28 shrink-0 cursor-pointer rounded-2xl bg-[#e60039] font-bold text-white transition hover:bg-[#c40031] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#e60039] disabled:cursor-not-allowed disabled:opacity-60">
+
+                    دریافت کد
+
+                </button>
+
+            </div>
+
+
+            <!-- Submit -->
+
+            <button type="submit" id="otpSubmit"
+                class="mt-2 h-[50px] w-full cursor-pointer rounded-2xl bg-[#e60039] text-lg font-bold text-white transition hover:bg-[#c40031] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#e60039] disabled:cursor-not-allowed disabled:opacity-60">
+
+                ورود
+
+            </button>
+
+        </form>
+
+
+        <!-- Password Form -->
+
+        <form id="form-password" method="POST" action="{{ route('User.login') }}"
+            role="tabpanel" aria-labelledby="tab-password"
+            class="mt-4 space-y-4" novalidate hidden>
+
+            @csrf
+
+            <!-- Phone -->
+
+            <label class="flex h-[50px] min-w-0 items-center gap-3 rounded-2xl border border-[#e2e4ea] bg-white px-4 transition focus-within:border-[#e60039] focus-within:ring-2 focus-within:ring-[#e60039]/15">
+
+                <svg class="size-6 shrink-0 text-[#152747]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="3"/>
+                    <path d="M11 18.5h2"/>
+                </svg>
+
+                <span class="sr-only">شماره موبایل</span>
+
+                <input name="phoneNumber" id="passPhone" type="tel" dir="ltr"
+                    inputmode="numeric" autocomplete="username" maxlength="11"
+                    placeholder="شماره موبایل"
+                    class="h-full w-full min-w-0 bg-transparent text-right text-base text-[#152747] outline-none placeholder:text-[#697089]">
+
+            </label>
+
+
+            <!-- Password -->
+
+            <div class="flex h-[50px] min-w-0 items-center gap-3 rounded-2xl border border-[#e2e4ea] bg-white px-4 transition focus-within:border-[#e60039] focus-within:ring-2 focus-within:ring-[#e60039]/15">
+
+                <svg class="size-6 shrink-0 text-[#152747]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <rect x="4" y="10" width="16" height="11" rx="3"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+
+                <input name="password" id="loginPassword" type="password"
+                    autocomplete="current-password" aria-label="پسورد"
+                    placeholder="پسورد"
+                    class="h-full w-full min-w-0 bg-transparent text-right text-base text-[#152747] outline-none placeholder:text-[#697089]">
+
+                <button type="button" id="toggle-password" aria-pressed="false"
+                    class="shrink-0 cursor-pointer text-sm text-[#697089] hover:text-[#152747]">
+
+                    نمایش
+
+                </button>
+
+            </div>
+
+
+            <!-- Submit -->
+
+            <button type="submit" id="passSubmit"
+                class="mt-2 h-[50px] w-full cursor-pointer rounded-2xl bg-[#e60039] text-lg font-bold text-white transition hover:bg-[#c40031] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#e60039] disabled:cursor-not-allowed disabled:opacity-60">
+
+                ورود
+
+            </button>
+
+        </form>
+
+
+        <!-- Home -->
+
+        <a href="{{ route('home') }}"
+            class="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#e2e4ea] bg-white text-sm font-bold text-[#152747] transition-all duration-300 hover:border-[#e60039] hover:bg-[#e60039]/5 hover:text-[#e60039] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#e60039]">
+
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 10 9-7 9 7"/>
+                <path d="M5 9v11h14V9"/>
+                <path d="M9 20v-6h6v6"/>
+            </svg>
+
+            بازگشت به خانه
+
         </a>
-    </div>
 
-    {{-- Submit Button --}}
-    <button type="button" id="loginBt" onclick="btloginCode(event)"
-        class="w-full py-2.5 sm:py-3 md:py-3.5 rounded-xl 
-               bg-gradient-to-r from-indigo-600 to-purple-600 
-               text-white font-semibold text-sm sm:text-base md:text-lg
-               shadow-lg shadow-indigo-300/50
-               hover:from-indigo-700 hover:to-purple-700 
-               hover:shadow-indigo-400/60 hover:-translate-y-0.5
-               active:translate-y-0 active:shadow-md
-               disabled:opacity-60 disabled:cursor-not-allowed 
-               disabled:translate-y-0 disabled:hover:shadow-lg
-               transition-all duration-200">
-        ورود به حساب
-    </button>
 
-    {{-- Footer Link --}}
-    <p class="text-center text-xs sm:text-sm md:text-base text-slate-500 pt-2">
-        حساب کاربری ندارید؟
-        <a href="{{ route("User.signupPage") }}" class="text-indigo-600 font-semibold hover:text-indigo-700 hover:underline">ثبت‌نام کنید</a>
-    </p>
-</form>
-</div>
+        <p id="message" role="status" class="mt-3 text-center text-sm text-[#e60039] empty:hidden"></p>
+
+
+        <!-- Register -->
+
+        <p class="mt-5 text-center text-[#697089]">
+
+            حساب کاربری ندارید؟
+
+            <a href="{{ route('User.signupPage') }}" class="font-bold text-[#e60039] hover:underline">
+                ثبت نام کنید
+            </a>
+
+        </p>
+
+    </main>
+
 
 <script>
-    // ===== Elements =====
-    const loginPhone = document.getElementById('loginPhone');
-    const loginPassword = document.getElementById('loginPassword');
-    const loginPasswordBox = document.getElementById('loginPasswordBox');
-    const loginCodeBox = document.getElementById('loginCodeBox');
-    const loginCode = document.getElementById('loginCode');
-    const form_login = document.getElementById('form_login');
-    const clickWithPass = document.getElementById('clickWithPass');
-    const loginBt = document.getElementById('loginBt');
+
+    // آدرس ها و تنظیمات اولیه
+
     const link = "{{ url('/') }}/";
 
-    // ===== State =====
-    let mode = 'code';
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 
-    // ===== Send Code =====
-    function loginsendCode(e) {
-        if (loginPhone.value.trim() === "") {
-            alert("شماره موبایل الزامیست");
-            return;
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': csrfToken
         }
-        e.classList.add("opacity-50", "cursor-not-allowed");
-        e.disabled = true;
+    });
+
+
+    // عناصر صفحه
+
+    const otpPhone = document.getElementById('otpPhone');
+    const otpCode = document.getElementById('otpCode');
+    const passPhone = document.getElementById('passPhone');
+    const loginPassword = document.getElementById('loginPassword');
+
+    const otpForm = document.getElementById('form-otp');
+    const passForm = document.getElementById('form-password');
+
+    const sendCodeButton = document.getElementById('send-code');
+    const otpSubmit = document.getElementById('otpSubmit');
+    const passSubmit = document.getElementById('passSubmit');
+
+
+    // Toast
+
+    const toastBox = document.getElementById('toastBox');
+    const toastContent = document.getElementById('toastContent');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+    const toastIcon = document.getElementById('toastIcon');
+    const toastProgress = document.getElementById('toastProgress');
+
+    let toastTimer = null;
+
+
+    function showToast(type, message, duration = 4000) {
+
+        clearTimeout(toastTimer);
+
+        toastBox.classList.remove('hide', 'show');
+
+        const settings = {
+            success: {
+                title: 'موفقیت',
+                icon: 'successIcon',
+                color: 'emerald',
+                border: 'border-emerald-200',
+                bg: 'bg-emerald-100',
+                text: 'text-emerald-600'
+            },
+            error: {
+                title: 'خطا',
+                icon: 'errorIcon',
+                color: 'red',
+                border: 'border-red-200',
+                bg: 'bg-red-100',
+                text: 'text-red-600'
+            },
+            info: {
+                title: 'توجه',
+                icon: 'infoIcon',
+                color: 'blue',
+                border: 'border-blue-200',
+                bg: 'bg-blue-100',
+                text: 'text-blue-600'
+            }
+        };
+
+        const current = settings[type] || settings.info;
+
+        toastTitle.innerText = current.title;
+        toastMessage.innerText = message;
+
+        ['successIcon', 'errorIcon', 'infoIcon'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+
+        document.getElementById(current.icon).classList.remove('hidden');
+
+        toastContent.className =
+            `overflow-hidden rounded-2xl border ${current.border} bg-white shadow-2xl`;
+
+        toastIcon.className =
+            `flex size-10 shrink-0 items-center justify-center rounded-full ${current.bg} ${current.text}`;
+
+        toastProgress.className =
+            `toast-progress bg-${current.color}-500`;
+
+        toastProgress.style.setProperty('--toast-duration', duration + 'ms');
+
+        toastProgress.style.animation = 'none';
+        void toastProgress.offsetWidth;
+        toastProgress.style.animation = '';
+
+        requestAnimationFrame(() => {
+            toastBox.classList.add('show');
+        });
+
+        toastTimer = setTimeout(closeToast, duration);
+    }
+
+
+    function closeToast() {
+        clearTimeout(toastTimer);
+        toastBox.classList.remove('show');
+        toastBox.classList.add('hide');
+    }
+
+
+    // بررسی شماره موبایل
+
+    function checkPhone(phone) {
+
+        const value = phone.trim();
+
+        if (value === '') {
+            showToast('error', 'شماره موبایل را وارد کنید.');
+            return false;
+        }
+
+        if (!/^09\d{9}$/.test(value)) {
+            showToast('error', 'شماره موبایل معتبر نیست.');
+            return false;
+        }
+
+        return true;
+    }
+
+
+    // ارسال کد تأیید
+
+    function loginsendCode() {
+
+        const phone = otpPhone.value.trim();
+
+        if (!checkPhone(phone)) return;
+
+        sendCodeButton.disabled = true;
+        sendCodeButton.classList.add('opacity-50', 'cursor-not-allowed');
+        sendCodeButton.innerText = 'در حال ارسال...';
 
         $.ajax({
-            url: link + "api/sendLoginCode",
-            type: "POST",
-            dataType: "json",
-            data: { phone: loginPhone.value },
-            success: function (el) {
-                if (el.type === "user" && !el.status) {
-                    alert("این کاربر موجود نمی باشد");
-                    e.disabled = false;
-                    e.classList.remove("opacity-50", "cursor-not-allowed");
-                }
-                if (el.type === "sms" && el.status) {
-                    startcountNumber(el.time, e, el.phone);
-                }
+
+            url: link + 'api/sendLoginCode',
+            type: 'POST',
+            dataType: 'json',
+
+            data: {
+                phone: phone
             },
-            error: function () {
-                alert("خطا در ارسال کد");
-                e.disabled = false;
-                e.classList.remove("opacity-50", "cursor-not-allowed");
+
+            success: function (el) {
+
+                if (el.type === 'user' && !el.status) {
+
+                    showToast('error', 'این شماره موبایل در سیستم ثبت نشده است.');
+                    resetSendButton();
+                    return;
+
+                }
+
+                if (el.type === 'sms' && el.status) {
+
+                    showToast('success', 'کد تأیید با موفقیت ارسال شد.');
+                    startcountNumber(el.time, sendCodeButton, el.phone);
+                    return;
+
+                }
+
+                showToast('error', 'در ارسال کد مشکلی به وجود آمد.');
+                resetSendButton();
+
+            },
+
+            error: function (xhr) {
+
+                console.log(xhr.responseText);
+
+                showToast('error', 'ارسال کد با مشکل مواجه شد. دوباره تلاش کنید.');
+
+                resetSendButton();
+
             }
+
         });
+
     }
 
-    function startcountNumber(value, e, phone) {
-        let timer = value;
-        const originalText = e.innerHTML;
-        e.innerHTML = timer + " ثانیه";
 
-        const count = setInterval(function () {
+    // شمارش معکوس
+
+    let countdownInterval = null;
+
+    function startcountNumber(value, button, phone) {
+
+        clearInterval(countdownInterval);
+
+        let timer = Number(value) || 60;
+
+        button.disabled = true;
+        button.innerText = timer + ' ثانیه';
+
+        countdownInterval = setInterval(function () {
+
             timer--;
+
             if (timer <= 0) {
-                clearInterval(count);
-                e.innerHTML = originalText;
+
+                clearInterval(countdownInterval);
+
+                button.innerText = 'دریافت کد';
+
+                resetSendButton();
+
                 deleteCode(phone);
-                e.disabled = false;
-                e.classList.remove("opacity-50", "cursor-not-allowed");
+
             } else {
-                e.innerHTML = timer + " ثانیه";
+
+                button.innerText = timer + ' ثانیه';
+
             }
+
         }, 1000);
+
     }
+
+
+    function resetSendButton() {
+
+        sendCodeButton.disabled = false;
+        sendCodeButton.innerText = 'دریافت کد';
+
+        sendCodeButton.classList.remove('opacity-50', 'cursor-not-allowed');
+
+    }
+
+
+    // حذف کد
 
     function deleteCode(phone) {
+
         $.ajax({
-            url: link + "api/deleteCode",
-            type: "POST",
-            dataType: "json",
-            data: { phone: phone },
-            success: function (el) { console.log(el); }
+
+            url: link + 'api/deleteCode',
+            type: 'POST',
+            dataType: 'json',
+
+            data: {
+                phone: phone
+            },
+
+            success: function (el) {
+                console.log('Delete code:', el);
+            },
+
+            error: function (xhr) {
+                console.log('Delete code error:', xhr.responseText);
+            }
+
         });
+
     }
 
-    // ===== Toggle Mode =====
-    function loginPassFanction() {
-        mode = 'pass';
-        loginCodeBox.classList.add('hidden');
-        loginPasswordBox.classList.remove('hidden');
-        clickWithPass.innerText = 'ورود با کد';
-        clickWithPass.setAttribute('onclick', 'loginCodeFunction()');
-        loginBt.innerText = 'ورود با پسورد';
-        loginBt.setAttribute('onclick', 'btloginPass(event)');
+
+    // دکمه ارسال کد
+
+    sendCodeButton.addEventListener('click', function () {
+        loginsendCode();
+    });
+
+
+    // تغییر تب
+
+    const tabOtp = document.getElementById('tab-otp');
+    const tabPassword = document.getElementById('tab-password');
+
+    function changeLoginMode(mode) {
+
+        const isOtp = mode === 'otp';
+
+        otpForm.hidden = !isOtp;
+        passForm.hidden = isOtp;
+
+        tabOtp.setAttribute('aria-selected', isOtp ? 'true' : 'false');
+        tabPassword.setAttribute('aria-selected', isOtp ? 'false' : 'true');
+
+        tabOtp.tabIndex = isOtp ? 0 : -1;
+        tabPassword.tabIndex = isOtp ? -1 : 0;
+
+        tabOtp.className = isOtp
+            ? 'border-b-2 border-[#e60039] pb-3 font-bold text-[#e60039] transition hover:text-[#152747] focus-visible:outline-2 focus-visible:outline-[#e60039]'
+            : 'border-b-2 border-transparent pb-3 font-bold text-[#697089] transition hover:text-[#152747] focus-visible:outline-2 focus-visible:outline-[#e60039]';
+
+        tabPassword.className = !isOtp
+            ? 'border-b-2 border-[#e60039] pb-3 font-bold text-[#e60039] transition hover:text-[#152747] focus-visible:outline-2 focus-visible:outline-[#e60039]'
+            : 'border-b-2 border-transparent pb-3 font-bold text-[#697089] transition hover:text-[#152747] focus-visible:outline-2 focus-visible:outline-[#e60039]';
+
     }
 
-    function loginCodeFunction() {
-        mode = 'code';
-        loginPasswordBox.classList.add('hidden');
-        loginCodeBox.classList.remove('hidden');
-        clickWithPass.innerText = 'ورود با پسورد';
-        clickWithPass.setAttribute('onclick', 'loginPassFanction()');
-        loginBt.innerText = 'ورود به حساب';
-        loginBt.setAttribute('onclick', 'btloginCode(event)');
-    }
+    tabOtp.addEventListener('click', function () {
+        changeLoginMode('otp');
+    });
 
-    // ===== Login with Code =====
-    function btloginCode(e) {
+    tabPassword.addEventListener('click', function () {
+        changeLoginMode('password');
+    });
+
+
+    // نمایش و مخفی کردن رمز
+
+    const togglePassword = document.getElementById('toggle-password');
+
+    togglePassword.addEventListener('click', function () {
+
+        if (loginPassword.type === 'password') {
+
+            loginPassword.type = 'text';
+            togglePassword.innerText = 'مخفی کردن';
+            togglePassword.setAttribute('aria-pressed', 'true');
+
+        } else {
+
+            loginPassword.type = 'password';
+            togglePassword.innerText = 'نمایش';
+            togglePassword.setAttribute('aria-pressed', 'false');
+
+        }
+
+    });
+
+
+    // ورود با کد تأیید
+
+    otpForm.addEventListener('submit', function (e) {
+
         e.preventDefault();
-        if (loginPhone.value.trim() === "" || loginCode.value.trim() === "") {
-            alert("همه فیلد ها الزامیست");
+
+        const phone = otpPhone.value.trim();
+        const code = otpCode.value.trim();
+
+        if (!checkPhone(phone)) return;
+
+        if (code === '') {
+            showToast('error', 'کد تأیید را وارد کنید.');
             return;
         }
 
-        $.ajax({
-            url: link + "api/loginWithCode",
-            dataType: "json",
-            type: "POST",
-            data: { phone: loginPhone.value, code: loginCode.value },
-            success: function (el) {
-                if (el.type === "phone" && !el.status) {
-                    alert("این کاربر موجود نمیباشد");
-                }
-                if (el.type === "code" && !el.status) {
-                    alert("کد معتبر نیست");
-                }
-                if (el.type === "code" && el.status) {
-                    form_login.submit();
-                }
-            },
-            error: function () { alert("خطا در ورود"); }
-        });
-    }
-
-    // ===== Login with Password =====
-    function btloginPass(e) {
-        e.preventDefault();
-        if (loginPhone.value.trim() === "" || loginPassword.value.trim() === "") {
-            alert("همه فیلد ها الزامیست");
+        if (!/^\d{4}$/.test(code)) {
+            showToast('error', 'کد تأیید باید 4 رقم باشد.');
             return;
         }
 
+        otpSubmit.disabled = true;
+        otpSubmit.innerText = 'در حال بررسی...';
+
         $.ajax({
-            url: link + "api/loginWithPass",
-            dataType: "json",
-            type: "POST",
-            data: { phone: loginPhone.value, password: loginPassword.value },
-            success: function (el) {
-                if (el.type === "phone" && !el.status) {
-                    alert("این کاربر موجود نمیباشد");
-                }
-                if (el.type === "pass" && !el.status) {
-                    alert("رمز اشتباه است");
-                }
-                if (el.type === "pass" && el.status) {
-                    form_login.submit();
-                }
+
+            url: link + 'api/loginWithCode',
+            type: 'POST',
+            dataType: 'json',
+
+            data: {
+                phone: phone,
+                code: code
             },
-            error: function () { alert("خطا در ورود"); }
+
+            success: function (el) {
+
+                if (el.type === 'phone' && !el.status) {
+
+                    showToast('error', 'این شماره موبایل در سیستم موجود نیست.');
+                    resetOtpSubmit();
+                    return;
+
+                }
+
+                if (el.type === 'code' && !el.status) {
+
+                    showToast('error', 'کد تأیید وارد شده معتبر نیست.');
+                    resetOtpSubmit();
+                    return;
+
+                }
+
+                if (el.type === 'code' && el.status) {
+
+                    showToast('success', 'ورود شما با موفقیت انجام شد.', 1500);
+
+                    setTimeout(function () {
+                        otpForm.submit();
+                    }, 500);
+
+                    return;
+
+                }
+
+                showToast('error', 'پاسخ سرور قابل شناسایی نیست.');
+                resetOtpSubmit();
+
+            },
+
+            error: function (xhr) {
+
+                console.log(xhr.responseText);
+
+                showToast('error', 'در بررسی کد تأیید مشکلی به وجود آمد.');
+
+                resetOtpSubmit();
+
+            }
+
         });
+
+    });
+
+
+    // ورود با رمز عبور
+
+    passForm.addEventListener('submit', function (e) {
+
+        e.preventDefault();
+
+        const phone = passPhone.value.trim();
+        const password = loginPassword.value.trim();
+
+        if (!checkPhone(phone)) return;
+
+        if (password === '') {
+            showToast('error', 'رمز عبور را وارد کنید.');
+            return;
+        }
+
+        passSubmit.disabled = true;
+        passSubmit.innerText = 'در حال بررسی...';
+
+        $.ajax({
+
+            url: link + 'api/loginWithPass',
+            type: 'POST',
+            dataType: 'json',
+
+            data: {
+                phone: phone,
+                password: password
+            },
+
+            success: function (el) {
+
+                if (el.type === 'phone' && !el.status) {
+
+                    showToast('error', 'این شماره موبایل در سیستم موجود نیست.');
+                    resetPassSubmit();
+                    return;
+
+                }
+
+                if (el.type === 'pass' && !el.status) {
+
+                    showToast('error', 'رمز عبور وارد شده اشتباه است.');
+                    resetPassSubmit();
+                    return;
+
+                }
+
+                if (el.type === 'pass' && el.status) {
+
+                    showToast('success', 'ورود شما با موفقیت انجام شد.', 1500);
+
+                    setTimeout(function () {
+                        passForm.submit();
+                    }, 500);
+
+                    return;
+
+                }
+
+                showToast('error', 'پاسخ سرور قابل شناسایی نیست.');
+                resetPassSubmit();
+
+            },
+
+            error: function (xhr) {
+
+                console.log(xhr.responseText);
+
+                showToast('error', 'در ورود به حساب مشکلی به وجود آمد.');
+
+                resetPassSubmit();
+
+            }
+
+        });
+
+    });
+
+
+    function resetOtpSubmit() {
+        otpSubmit.disabled = false;
+        otpSubmit.innerText = 'ورود';
     }
+
+
+    function resetPassSubmit() {
+        passSubmit.disabled = false;
+        passSubmit.innerText = 'ورود';
+    }
+
 </script>
+
+@endsection

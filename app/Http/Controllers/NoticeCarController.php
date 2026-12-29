@@ -86,7 +86,8 @@ class NoticeCarController extends Controller
         return response()->json($cities);
     }
     public function index(){
-        return view("admin.notice_car.index");
+        $notice=notice_car::all();
+        return view("admin.notice_car.index", ["notices"=>$notice]);
     }
     public function model_tip(Request $request){
     $model = modell::find($request->id);

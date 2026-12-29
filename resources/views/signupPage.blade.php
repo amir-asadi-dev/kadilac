@@ -1,317 +1,549 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends("home")
+@section("content")
 
-    <title>kadilak/register</title>
+<style>
+    * {
+        font-family: "Vazirmatn", Tahoma, sans-serif;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    #toastBox {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        z-index: 999999;
+        width: calc(100% - 24px);
+        max-width: 420px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, -130%);
+        transition:
+            transform .45s cubic-bezier(.22, 1, .36, 1),
+            opacity .35s ease,
+            visibility .35s ease;
+    }
 
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    #toastBox.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
 
-    <link rel="stylesheet" href="{{ asset('assets/css/style_withLogin.css') }}">
+    #toastBox.hide {
+        opacity: 0;
+        transform: translate(-50%, -130%);
+    }
 
-    <script src="{{ asset('assets/js/tailwind.js') }}"></script>
-    <script src="{{ asset('assets/js/jquery.js') }}"></script>
+    .toast-progress {
+        height: 3px;
+        width: 100%;
+        transform-origin: right;
+        animation: toastProgress var(--toast-duration, 4s) linear forwards;
+    }
 
-    <style>
-        * {
-            font-family: "Vazirmatn";
+    @keyframes toastProgress {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #toastBox {
+            transition: none;
         }
+    }
+</style>
 
-        /* پیام اطلاع رسانی */
+<div class="grid min-h-dvh place-items-center bg-white p-4 font-sans text-[#152747] antialiased">
 
-        #messageBox {
-            position: fixed;
-            top: 25px;
-            left: 50%;
-            transform: translate(-50%, -25px);
-            opacity: 0;
-            visibility: hidden;
-            z-index: 9999;
-            min-width: 280px;
-            max-width: calc(100% - 30px);
-            padding: 14px 22px;
-            border-radius: 16px;
-            color: white;
-            font-size: 14px;
-            font-weight: 700;
-            text-align: center;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
-            transition: all 0.45s ease;
-        }
+    <!-- Toast -->
 
-        #messageBox.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translate(-50%, 0);
-        }
+    <div id="toastBox">
 
-        #messageBox.success {
-            background: #16a34a;
-        }
+        <div id="toastContent"
+            class="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xl">
 
-        #messageBox.error {
-            background: #dc2626;
-        }
+            <div class="flex items-center gap-3 p-4">
 
-        #messageBox.info {
-            background: #2563eb;
-        }
-    </style>
+                <div id="toastIcon"
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
 
-</head>
+                    <svg id="successIcon" class="size-6" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
 
-<body class="flex items-center">
+                    <svg id="errorIcon" class="hidden size-6" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
 
-    <!-- پیام ها -->
-    <div id="messageBox"></div>
-
-    <!-- سمت راست فرم -->
-    <section class="w-5/12 bg-(--color-motoro-purple) p-3">
-
-        <div class="w-11/12 bg-white flex flex-col items-center justify-center rounded-2xl">
-
-            <!-- آیکون -->
-            <div class="p-3 bg-white shadow-lg rounded-full relative mt-4">
-
-                <svg class="w-15 h-15 text-gray-800 dark:text-(--color-motoro-navy)" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-
-                    <path stroke="currentColor" stroke-width="2"
-                        d="M7 17v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3Zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-
-                </svg>
-
-                <div
-                    class="rounded-full bg-(--color-motoro-red) p-1 flex items-center justify-center absolute bottom-3 right-1">
-
-                    <svg class="w-6 h-6 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M5 12h14m-7 7V5" />
-
+                    <svg id="infoIcon" class="hidden size-6" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 8v4m0 4h.01M22 12a10 10 0 11-20 0 10 10 0 0120 0z" />
                     </svg>
 
                 </div>
 
-            </div>
-
-            <!-- عنوان -->
-            <div class="mt-3 text-center">
-
-                <h1 class="font-black text-(--color-motoro-navy) text-3xl">
-                    ثبت نام در کادیلاک
-                </h1>
-
-                <span class="text-(--color-motoro-grayblue) font-extrabold">
-                    برای استفاده از امکانات کامل سایت ثبت نام کنید
-                </span>
-
-            </div>
-
-
-            <form action="{{ route('User.signup') }}" method="POST" id="form_signUp"
-                class="w-full flex flex-col items-center justify-center px-5 mt-5">
-
-                @csrf
-
-                <!-- شماره موبایل -->
-                <label class="w-full flex items-center gap-4 border border-(--color-motoro-pink) p-3 rounded-2xl">
-
-                    <input type="tel" name="phoneNumber" id="phoneNumber" dir="ltr" placeholder="شماره موبایل" required
-                        class="w-full h-full text-(--color-motoro-navy) border-none outline-none">
-
-                </label>
-
-                <!-- رمز عبور -->
-                <label class="w-full flex items-center gap-4 border border-(--color-motoro-pink) p-3 rounded-2xl mt-2">
-
-                    <input type="password" name="password" id="password" placeholder="رمز عبور" required
-                        class="w-full h-full text-(--color-motoro-navy) border-none outline-none">
-
-                </label>
-
-                <!-- کد تایید -->
-                <div class="w-full mt-2">
-
-                    <div class="flex items-center gap-2">
-
-                        <input type="text" name="code" id="code" maxlength="6" dir="ltr" placeholder="کد ۶ رقمی"
-                            required
-                            class="w-full border border-(--color-motoro-pink) rounded-2xl p-3 outline-none text-center">
-
-                        <button type="button" id="sendCode" onclick="sendsignupCode(this)"
-                            class="whitespace-nowrap bg-(--color-motoro-red) text-white font-bold p-3 rounded-2xl">
-
-                            دریافت کد
-
-                        </button>
-
-                    </div>
-
+                <div class="min-w-0 flex-1">
+                    <p id="toastTitle" class="font-bold text-[#152747]">موفقیت</p>
+                    <p id="toastMessage" class="mt-1 text-sm text-[#697089]">پیام</p>
                 </div>
 
-                <!-- دکمه ثبت نام -->
-                <button type="submit" id="btSubmit"
-                    class="w-full flex justify-center items-center bg-(--color-motoro-red) p-3 rounded-3xl gap-3 mt-4">
+                <button type="button" onclick="closeToast()"
+                    class="shrink-0 cursor-pointer text-xl text-[#697089] hover:text-[#152747]">
+                    &times;
+                </button>
 
-                    <span class="text-white font-bold">
-                        ثبت نام
-                    </span>
+            </div>
+
+            <div id="toastProgress" class="toast-progress bg-emerald-500"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Register Container -->
+
+    <main class="w-full max-w-[420px] rounded-[20px] border border-[#e2e4ea] bg-white px-5 pt-4 pb-6 shadow-sm">
+
+        <!-- Logo -->
+
+        <h1 class="flex justify-center">
+            <img src="{{ asset('assets/img/kadilac.png') }}"
+                alt="کادیلاک"
+                class="h-auto w-[125px]">
+        </h1>
+
+        <!-- Title -->
+
+        <h2 id="title" class="mt-5 text-center text-lg font-bold text-[#152747]">
+            ثبت نام
+        </h2>
+
+
+        <!-- Register Form -->
+
+        <form id="form-register"
+            action="{{ route('User.signup') }}"
+            method="POST"
+            aria-labelledby="title"
+            class="mt-4 space-y-4"
+            novalidate>
+
+            @csrf
+
+            <!-- Phone -->
+
+            <label class="flex h-[50px] min-w-0 items-center gap-3 rounded-2xl border border-[#e2e4ea] bg-white px-4 transition focus-within:border-[#e60039] focus-within:ring-3 focus-within:ring-[#e60039]/15">
+
+                <svg class="size-6 shrink-0 text-[#152747]"
+                    viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" aria-hidden="true">
+
+                    <rect x="6" y="2" width="12" height="20" rx="3" />
+                    <path d="M11 18.5h2" />
+
+                </svg>
+
+                <span class="sr-only">شماره موبایل</span>
+
+                <input name="phoneNumber"
+                    id="phoneNumber"
+                    type="tel"
+                    dir="ltr"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    maxlength="11"
+                    placeholder="شماره موبایل"
+                    enterkeyhint="next"
+                    class="h-full w-full min-w-0 bg-transparent text-right text-base text-[#152747] outline-none placeholder:text-[#697089]">
+
+            </label>
+
+
+            <!-- Password -->
+
+            <div class="flex h-[50px] min-w-0 items-center gap-3 rounded-2xl border border-[#e2e4ea] bg-white px-4 transition focus-within:border-[#e60039] focus-within:ring-3 focus-within:ring-[#e60039]/15">
+
+                <svg class="size-6 shrink-0 text-[#152747]"
+                    viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" aria-hidden="true">
+
+                    <rect x="4" y="10" width="16" height="11" rx="3" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+
+                </svg>
+
+                <input name="password"
+                    id="password"
+                    type="password"
+                    autocomplete="new-password"
+                    aria-label="رمز عبور"
+                    placeholder="رمز عبور (حداقل ۸ کاراکتر)"
+                    enterkeyhint="next"
+                    class="h-full w-full min-w-0 bg-transparent text-right text-base text-[#152747] outline-none placeholder:text-[#697089]">
+
+                <button type="button"
+                    id="toggle-password"
+                    aria-pressed="false"
+                    class="shrink-0 cursor-pointer text-sm text-[#697089] hover:text-[#152747]">
+                    نمایش
+                </button>
+
+            </div>
+
+
+            <!-- Verification Code -->
+
+            <div class="flex gap-2">
+
+                <label class="flex h-[50px] min-w-0 flex-1 items-center gap-3 rounded-2xl border border-[#e2e4ea] bg-white px-4 transition focus-within:border-[#e60039] focus-within:ring-3 focus-within:ring-[#e60039]/15">
+
+                    <svg class="size-6 shrink-0 text-[#152747]"
+                        viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10v-6z" />
+                        <path d="m8.5 12 2.5 2.5 4.5-5" />
+
+                    </svg>
+
+                    <span class="sr-only">کد تأیید</span>
+
+                    <input name="code"
+                        id="code"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        maxlength="6"
+                        dir="ltr"
+                        placeholder="کد تأیید"
+                        enterkeyhint="go"
+                        class="h-full w-full min-w-0 bg-transparent text-right text-base text-[#152747] outline-none placeholder:text-[#697089]">
+
+                </label>
+
+
+                <button type="button"
+                    id="send-code"
+                    class="h-[50px] w-28 shrink-0 cursor-pointer rounded-2xl bg-[#e60039] font-bold text-white transition hover:bg-[#c40031] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#e60039] disabled:cursor-not-allowed disabled:opacity-60">
+
+                    دریافت کد
 
                 </button>
 
-            </form>
+            </div>
 
 
-            <!-- ورود -->
-            <a href="{{ route('User.loginPage') }}" class="flex items-center justify-center gap-1 mt-4 mb-6">
+            <!-- Submit -->
 
-                <span class="font-bold">حساب کاربری دارید؟</span>
+            <button type="submit"
+                id="submit-register"
+                class="mt-2 h-[50px] w-full cursor-pointer rounded-2xl bg-[#e60039] text-lg font-bold text-white transition hover:bg-[#c40031] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#e60039] disabled:cursor-not-allowed disabled:opacity-60">
 
-                <span class="font-bold text-(--color-motoro-red)">
-                    ورود به حساب کاربری
-                </span>
+                ثبت نام
+
+            </button>
+
+        </form>
+
+
+        <!-- Login Link -->
+
+        <p class="mt-5 text-center text-[#697089]">
+
+            حساب کاربری دارید؟
+
+            <a href="{{ route('User.loginPage') }}"
+                class="font-bold text-[#e60039] hover:underline focus-visible:outline-2 focus-visible:outline-[#e60039]">
+
+                وارد شوید
 
             </a>
 
-        </div>
+        </p>
 
-    </section>
-
-    <!-- سمت چپ -->
-    <section class="hero">
-
-        <img src="{{ asset('assets/img/hero-bg.jpg') }}" alt="" class="object-cover">
-
-        <div class="hero-head">
-
-            <img src="{{ asset('assets/img/kadilac.png') }}" alt="Kadilac">
-
-            <h2>به <b>kadilac</b> خوش آمدید!</h2>
-
-            <p>همیشه یک قدم جلوتر باشید</p>
-
-        </div>
-
-        <ul class="hero-features">
-
-            <li>
-                <span>تجربه متفاوت</span>
-            </li>
-
-            <li>
-                <span>پشتیبانی حرفه‌ای</span>
-            </li>
-
-            <li>
-                <span>سرعت بالا</span>
-            </li>
-
-            <li>
-                <span>امنیت بالا</span>
-            </li>
-
-        </ul>
-
-    </section>
+    </main>
 
 
     <script>
-        let link = "{{ url('/') }}/";
-        let phone = document.getElementById("phoneNumber");
-        let code = document.getElementById("code");
-        let pass = document.getElementById("password");
-        let form_signUp = document.getElementById("form_signUp");
-        let messageBox = document.getElementById("messageBox");
-        let sendCodeButton = document.getElementById("sendCode");
-        let messageTimer;
-        // نمایش پیام با انیمیشن
-        function showMessage(message, type = "info") {
 
-            clearTimeout(messageTimer);
+        // آدرس ها و تنظیمات اولیه
 
-            messageBox.innerHTML = message;
+        const link = "{{ url('/') }}/";
 
-            messageBox.className = "";
+        const csrfToken = document.querySelector(
+            'meta[name="csrf-token"]'
+        ).content;
 
-            messageBox.classList.add(type);
 
-            setTimeout(function () {
-                messageBox.classList.add("show");
-            }, 10);
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            }
+        });
 
-            messageTimer = setTimeout(function () {
 
-                messageBox.classList.remove("show");
+        // عناصر صفحه
 
-            }, 3500);
+        const phone = document.getElementById('phoneNumber');
+        const code = document.getElementById('code');
+        const pass = document.getElementById('password');
+        const formRegister = document.getElementById('form-register');
+        const sendCodeButton = document.getElementById('send-code');
+        const submitButton = document.getElementById('submit-register');
+        const togglePassword = document.getElementById('toggle-password');
+
+
+        // Toast Message System
+
+        const toastBox = document.getElementById('toastBox');
+        const toastContent = document.getElementById('toastContent');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastMessage = document.getElementById('toastMessage');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastProgress = document.getElementById('toastProgress');
+
+        let toastTimer = null;
+
+
+        function showToast(type, message, duration = 4000) {
+
+            clearTimeout(toastTimer);
+
+            toastBox.classList.remove('hide', 'show');
+
+            const settings = {
+
+                success: {
+                    title: 'موفقیت',
+                    icon: 'successIcon',
+                    color: 'emerald',
+                    border: 'border-emerald-200',
+                    bg: 'bg-emerald-100',
+                    text: 'text-emerald-600'
+                },
+
+                error: {
+                    title: 'خطا',
+                    icon: 'errorIcon',
+                    color: 'red',
+                    border: 'border-red-200',
+                    bg: 'bg-red-100',
+                    text: 'text-red-600'
+                },
+
+                info: {
+                    title: 'توجه',
+                    icon: 'infoIcon',
+                    color: 'blue',
+                    border: 'border-blue-200',
+                    bg: 'bg-blue-100',
+                    text: 'text-blue-600'
+                }
+
+            };
+
+            const current = settings[type] || settings.info;
+
+            toastTitle.innerText = current.title;
+            toastMessage.innerText = message;
+
+            ['successIcon', 'errorIcon', 'infoIcon'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            document.getElementById(current.icon).classList.remove('hidden');
+
+            toastContent.className =
+                `overflow-hidden rounded-2xl border ${current.border} bg-white shadow-2xl`;
+
+            toastIcon.className =
+                `flex size-10 shrink-0 items-center justify-center rounded-full ${current.bg} ${current.text}`;
+
+            toastProgress.className =
+                `toast-progress bg-${current.color}-500`;
+
+            toastProgress.style.setProperty(
+                '--toast-duration',
+                duration + 'ms'
+            );
+
+            toastProgress.style.animation = 'none';
+
+            void toastProgress.offsetWidth;
+
+            toastProgress.style.animation = '';
+
+            requestAnimationFrame(() => {
+                toastBox.classList.add('show');
+            });
+
+            toastTimer = setTimeout(() => {
+                closeToast();
+            }, duration);
 
         }
 
 
-        // ارسال کد تایید
+        function closeToast() {
 
-        function sendsignupCode(e) {
+            clearTimeout(toastTimer);
 
-            if (phone.value.trim() === "") {
+            toastBox.classList.remove('show');
 
-                showMessage("لطفاً شماره موبایل را وارد کنید", "error");
+            toastBox.classList.add('hide');
 
-                return;
+        }
+
+
+        // بررسی شماره موبایل
+
+        function checkPhone(phoneNumber) {
+
+            const value = phoneNumber.trim();
+
+            if (value === '') {
+
+                showToast('error', 'شماره موبایل را وارد کنید.');
+
+                return false;
+
             }
 
-            e.disabled = true;
+            if (!/^09\d{9}$/.test(value)) {
+
+                showToast('error', 'شماره موبایل معتبر نیست.');
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+
+        // نمایش و مخفی کردن رمز عبور
+
+        togglePassword.addEventListener('click', function () {
+
+            if (pass.type === 'password') {
+
+                pass.type = 'text';
+
+                togglePassword.innerText = 'مخفی کردن';
+
+                togglePassword.setAttribute('aria-pressed', 'true');
+
+            } else {
+
+                pass.type = 'password';
+
+                togglePassword.innerText = 'نمایش';
+
+                togglePassword.setAttribute('aria-pressed', 'false');
+
+            }
+
+        });
+
+
+        // ارسال کد تأیید
+
+        function sendsignupCode() {
+
+            const phoneNumber = phone.value.trim();
+
+            if (!checkPhone(phoneNumber)) {
+
+                phone.focus();
+
+                return;
+
+            }
+
+            sendCodeButton.disabled = true;
+
+            sendCodeButton.classList.add(
+                'opacity-50',
+                'cursor-not-allowed'
+            );
+
+            sendCodeButton.innerText = 'در حال ارسال...';
 
             $.ajax({
 
-                url: link + "api/sendsignupCode",
+                url: link + 'api/sendsignupCode',
 
-                dataType: "json",
+                type: 'POST',
 
-                type: "POST",
+                dataType: 'json',
 
                 data: {
-                    phone: phone.value
+                    phone: phoneNumber
                 },
 
                 success: function (el) {
 
                     if (!el) {
 
-                        showMessage("این کاربر قبلاً ثبت نام کرده است. لطفاً وارد شوید", "error");
+                        showToast(
+                            'error',
+                            'این کاربر قبلاً ثبت نام کرده است. لطفاً وارد شوید.'
+                        );
 
-                        e.disabled = false;
+                        resetSendButton();
 
                         return;
-                    }
-
-                    if (el && el.status) {
-
-                        startcountNumber(el.time, e, el.phone);
-
-                        showMessage("کد تأیید با موفقیت ارسال شد", "success");
-
-                    } else {
-
-                        e.disabled = false;
-
-                        showMessage("ارسال کد با مشکل مواجه شد", "error");
 
                     }
+
+                    if (el.status) {
+
+                        showToast(
+                            'success',
+                            'کد تأیید با موفقیت ارسال شد.'
+                        );
+
+                        startcountNumber(
+                            el.time,
+                            sendCodeButton,
+                            el.phone
+                        );
+
+                        return;
+
+                    }
+
+                    showToast(
+                        'error',
+                        'در ارسال کد مشکلی به وجود آمد.'
+                    );
+
+                    resetSendButton();
 
                 },
 
-                error: function () {
+                error: function (xhr) {
 
-                    showMessage("خطا در ارسال کد تأیید", "error");
+                    console.log(xhr.responseText);
 
-                    e.disabled = false;
+                    showToast(
+                        'error',
+                        'ارسال کد با مشکل مواجه شد. دوباره تلاش کنید.'
+                    );
+
+                    resetSendButton();
 
                 }
 
@@ -322,31 +554,35 @@
 
         // شمارش معکوس
 
-        function startcountNumber(value, e, phoneNumber) {
+        let countdownInterval = null;
 
-            let timer = value;
+        function startcountNumber(value, button, phoneNumber) {
 
-            const originalText = "دریافت کد";
+            clearInterval(countdownInterval);
 
-            e.innerHTML = timer + " ثانیه";
+            let timer = Number(value) || 60;
 
-            const count = setInterval(function () {
+            button.disabled = true;
+
+            button.innerText = timer + ' ثانیه';
+
+            countdownInterval = setInterval(function () {
 
                 timer--;
 
                 if (timer <= 0) {
 
-                    clearInterval(count);
+                    clearInterval(countdownInterval);
 
-                    e.innerHTML = originalText;
+                    button.innerText = 'دریافت کد';
+
+                    resetSendButton();
 
                     deleteCode(phoneNumber);
 
-                    e.disabled = false;
-
                 } else {
 
-                    e.innerHTML = timer + " ثانیه";
+                    button.innerText = timer + ' ثانیه';
 
                 }
 
@@ -355,17 +591,33 @@
         }
 
 
-        // حذف کد
+        // فعال کردن مجدد دکمه ارسال
+
+        function resetSendButton() {
+
+            sendCodeButton.disabled = false;
+
+            sendCodeButton.innerText = 'دریافت کد';
+
+            sendCodeButton.classList.remove(
+                'opacity-50',
+                'cursor-not-allowed'
+            );
+
+        }
+
+
+        // حذف کد بعد از پایان زمان
 
         function deleteCode(phoneNumber) {
 
             $.ajax({
 
-                url: link + "api/deleteCode",
+                url: link + 'api/deleteCode',
 
-                type: "POST",
+                type: 'POST',
 
-                dataType: "json",
+                dataType: 'json',
 
                 data: {
                     phone: phoneNumber
@@ -373,7 +625,13 @@
 
                 success: function (el) {
 
-                    console.log(el);
+                    console.log('Delete code:', el);
+
+                },
+
+                error: function (xhr) {
+
+                    console.log('Delete code error:', xhr.responseText);
 
                 }
 
@@ -382,71 +640,170 @@
         }
 
 
-        // ثبت نام
+        // دکمه ارسال کد
 
-        form_signUp.addEventListener("submit", function (e) {
+        sendCodeButton.addEventListener('click', function () {
+
+            sendsignupCode();
+
+        });
+
+
+        // بررسی کد و ثبت نام
+
+        formRegister.addEventListener('submit', function (e) {
 
             e.preventDefault();
 
-            // بررسی فیلدهای الزامی
+            const phoneNumber = phone.value.trim();
 
-            if (
-                phone.value.trim() === "" ||
-                pass.value.trim() === "" ||
-                code.value.trim() === ""
-            ) {
+            const password = pass.value.trim();
 
-                showMessage("لطفاً تمام فیلدهای الزامی را تکمیل کنید", "error");
+            const verificationCode = code.value.trim();
+
+
+            if (!checkPhone(phoneNumber)) {
+
+                phone.focus();
 
                 return;
 
             }
 
-            // بررسی کد تایید
+
+            if (password === '') {
+
+                showToast('error', 'رمز عبور را وارد کنید.');
+
+                pass.focus();
+
+                return;
+
+            }
+
+
+            if (password.length < 8) {
+
+                showToast('error', 'رمز عبور باید حداقل ۸ کاراکتر باشد.');
+
+                pass.focus();
+
+                return;
+
+            }
+
+
+            if (verificationCode === '') {
+
+                showToast('error', 'کد تأیید را وارد کنید.');
+
+                code.focus();
+
+                return;
+
+            }
+
+
+            if (!/^\d{6}$/.test(verificationCode)) {
+
+                showToast('error', 'کد تأیید باید ۶ رقم باشد.');
+
+                code.focus();
+
+                return;
+
+            }
+
+
+            submitButton.disabled = true;
+
+            submitButton.innerText = 'در حال بررسی...';
+
 
             $.ajax({
 
-                url: link + "api/checkCode",
+                url: link + 'api/checkCode',
 
-                type: "POST",
+                type: 'POST',
 
-                dataType: "json",
+                dataType: 'json',
 
                 data: {
 
-                    phone: phone.value,
+                    phone: phoneNumber,
 
-                    code: code.value
+                    code: verificationCode
 
                 },
 
                 success: function (el) {
 
-                    if (el.type === "phone" && !el.status) {
+                    if (el.type === 'phone' && !el.status) {
 
-                        showMessage("این کاربر قبلاً ثبت نام کرده است", "error");
+                        showToast(
+                            'error',
+                            'این کاربر قبلاً ثبت نام کرده است.'
+                        );
+
+                        resetSubmitButton();
+
+                        return;
+
+                    }
+
+
+                    if (el.type === 'code' && !el.status) {
+
+                        showToast(
+                            'error',
+                            'کد تأیید وارد شده معتبر نیست.'
+                        );
+
+                        resetSubmitButton();
+
+                        return;
 
                     }
 
-                    else if (el.type === "code" && !el.status) {
 
-                        showMessage("کد تأیید وارد شده معتبر نیست", "error");
+                    if (el.type === 'code' && el.status) {
+
+                        showToast(
+                            'success',
+                            'کد تأیید صحیح است. در حال ثبت نام...',
+                            1500
+                        );
+
+                        setTimeout(function () {
+
+                            formRegister.submit();
+
+                        }, 500);
+
+                        return;
 
                     }
 
-                    else if (el.type === "code" && el.status) {
 
-                        showMessage("کد تأیید صحیح است. در حال ثبت نام...", "success");
+                    showToast(
+                        'error',
+                        'پاسخ سرور قابل شناسایی نیست.'
+                    );
 
-                        form_signUp.submit();
-
-                    }
+                    resetSubmitButton();
 
                 },
 
-                error: function () {
+                error: function (xhr) {
 
-                    showMessage("خطا در بررسی کد تأیید", "error");
+                    console.log(xhr.responseText);
+
+                    showToast(
+                        'error',
+                        'در بررسی کد تأیید مشکلی به وجود آمد.'
+                    );
+
+                    resetSubmitButton();
 
                 }
 
@@ -454,6 +811,19 @@
 
         });
 
+
+        // فعال کردن مجدد دکمه ثبت نام
+
+        function resetSubmitButton() {
+
+            submitButton.disabled = false;
+
+            submitButton.innerText = 'ثبت نام';
+
+        }
+
     </script>
-</body>
-</html>
+
+</div>
+
+@endsection

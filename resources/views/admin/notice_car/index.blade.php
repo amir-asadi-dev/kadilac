@@ -1,511 +1,411 @@
 @extends("dashbord")
+
 @section("content2")
-  <!doctype html>
-  <html lang="fa" dir="rtl">
 
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>موتورو | آگهی خودرو</title>
+<div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-6 sm:px-6 lg:px-8">
 
-    <script src="{{asset('assets/js/tailwind.js')}}"></script>
-    <script src="{{asset('assets/js/jquery.js')}}"></script>
+    <div class="mx-auto max-w-7xl">
 
-    <style type="text/tailwindcss">
-      @theme {
-    --color-brand: #e4063c;
-    --color-ink: #0d101c;
-    --font-sans: "Vazirmatn", Tahoma, sans-serif;
-  }
-  </style>
-  </head>
-
-  <body class="bg-[#f4f5f9] font-sans text-ink">
-
-    <!-- Header -->
-    <header class="bg-white shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-
-        <a href="#" class="text-3xl font-black italic" dir="ltr">
-          <span class="text-brand">M</span>OTORO
-        </a>
-
-        <div class="flex-1 max-w-xl">
-          <div class="flex items-center bg-[#f4f5f9] rounded-xl px-4 py-3 gap-3">
-            <span class="text-slate-400">⌕</span>
-            <input id="search" type="search" placeholder="جستجوی برند، مدل خودرو..."
-              class="w-full bg-transparent outline-none text-sm">
-          </div>
-        </div>
-
-        <button class="bg-brand text-white px-5 py-3 rounded-xl text-sm font-bold">
-          ثبت آگهی خودرو +
-        </button>
-
-      </div>
-    </header>
-
-
-    <!-- Hero -->
-    <section class="bg-[#0d101c] text-white">
-      <div class="max-w-7xl mx-auto px-4 py-12 md:py-16">
-
-        <span class="text-brand font-bold text-sm">
-          بازار خرید و فروش خودرو
-        </span>
-
-        <h1 class="text-3xl md:text-5xl font-black mt-4">
-          خودروی مورد علاقه‌ات
-          <span class="text-brand">اینجاست!</span>
-        </h1>
-
-        <p class="text-slate-400 mt-4 text-sm md:text-base">
-          جدیدترین آگهی‌های خرید و فروش خودرو را در موتورو پیدا کن.
-        </p>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <span class="bg-white/10 rounded-lg px-4 py-2 text-sm">خودروهای صفر و کارکرده</span>
-          <span class="bg-white/10 rounded-lg px-4 py-2 text-sm">آگهی‌های متنوع</span>
-          <span class="bg-white/10 rounded-lg px-4 py-2 text-sm">جستجوی آسان</span>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- Main -->
-    <main class="max-w-7xl mx-auto px-4 py-10">
-
-      <div class="flex flex-col lg:flex-row gap-6">
-
-        <!-- Filters -->
-        <aside class="w-full lg:w-72 shrink-0">
-
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-
-            <div class="flex justify-between items-center mb-6">
-              <h2 class="font-black text-lg">فیلتر آگهی‌ها</h2>
-              <button onclick="resetFilters()" class="text-brand text-xs font-bold">
-                حذف فیلترها
-              </button>
-            </div>
-
-            <div class="flex flex-col gap-5">
-
-              <div>
-                <label class="text-sm font-bold block mb-2">برند خودرو</label>
-                <select id="brandFilter"
-                  class="filter w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-brand">
-                  <option value="">همه برندها</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="text-sm font-bold block mb-2">مدل خودرو</label>
-                <select id="modelFilter"
-                  class="filter w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-brand">
-                  <option value="">همه مدل‌ها</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="text-sm font-bold block mb-2">سال ساخت</label>
-                <select id="yearFilter"
-                  class="filter w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-brand">
-                  <option value="">همه سال‌ها</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="text-sm font-bold block mb-2">استان</label>
-                <select id="provinceFilter"
-                  class="filter w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-brand">
-                  <option value="">همه استان‌ها</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="text-sm font-bold block mb-2">شهر</label>
-                <select id="cityFilter"
-                  class="filter w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-brand">
-                  <option value="">همه شهرها</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="text-sm font-bold block mb-2">وضعیت بدنه</label>
-                <select id="bodyFilter"
-                  class="filter w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-brand">
-                  <option value="">همه وضعیت‌ها</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="text-sm font-bold block mb-2">نوع کارکرد</label>
-                <select id="usageFilter"
-                  class="filter w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-brand">
-                  <option value="">همه</option>
-                  <option value="صفر">صفر کیلومتر</option>
-                  <option value="کارکرده">کارکرده</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="text-sm font-bold block mb-2">نوع قیمت</label>
-                <select id="priceFilter"
-                  class="filter w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-brand">
-                  <option value="">همه قیمت‌ها</option>
-                  <option value="توافقی">توافقی</option>
-                  <option value="قیمت">قیمت‌دار</option>
-                </select>
-              </div>
-
-              <button onclick="applyFilters()"
-                class="bg-brand text-white rounded-xl py-3 font-bold text-sm hover:bg-red-700 transition">
-                اعمال فیلترها
-              </button>
-
-            </div>
-          </div>
-
-        </aside>
-
-
-        <!-- Listings -->
-        <section class="flex-1 min-w-0">
-
-          <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+        {{-- عنوان صفحه --}}
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
-              <h2 class="font-black text-xl">آگهی‌های خودرو</h2>
-              <p class="text-xs text-slate-400 mt-2">
-                <span id="resultCount">۰</span> آگهی پیدا شد
-              </p>
+                <h1 class="text-2xl font-black text-[#0d101c] sm:text-3xl">
+                    آگهی‌های من
+                </h1>
+
+                <p class="mt-2 text-sm text-[#9295a3]">
+                    مدیریت و مشاهده آگهی‌های ثبت‌شده شما
+                </p>
             </div>
 
-            <select id="sortFilter" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none">
-              <option value="newest">جدیدترین</option>
-              <option value="cheap">ارزان‌ترین</option>
-              <option value="expensive">گران‌ترین</option>
-              <option value="year">جدیدترین مدل</option>
-            </select>
+            <a href="{{ route('Notice.create') }}"
+               class="flex items-center justify-center gap-2 rounded-xl bg-[#e4063c] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#c90034]">
 
-          </div>
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 4v16m8-8H4"/>
+                </svg>
 
-
-          <!-- Cars Grid -->
-          <div id="carsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-
-          </div>
-
-          <div id="emptyState" class="hidden bg-white rounded-2xl p-10 text-center">
-            <div class="text-4xl mb-4">🚗</div>
-            <h3 class="font-black text-lg">خودرویی پیدا نشد!</h3>
-            <p class="text-slate-400 text-sm mt-2">
-              فیلترها را تغییر بده و دوباره جستجو کن.
-            </p>
-          </div>
-
-        </section>
-
-      </div>
-
-    </main>
-
-
-    <script>
-
-      // نمونه اطلاعات؛ بعداً با اطلاعات Laravel جایگزین می‌شوند.
-
-      const cars = [
-
-        {
-          id: 1,
-          brand: "بنز",
-          model: "C200",
-          year: 1402,
-          usage: "25000",
-          body: "بدون رنگ",
-          color: "مشکی",
-          inside: "کرم",
-          price: 4850000000,
-          province: "تهران",
-          city: "تهران",
-          priceType: "قیمت",
-          image: "{{asset('assets/img/hero.jpg')}}",
-          date: 3
-        },
-
-        {
-          id: 2,
-          brand: "بی ام و",
-          model: "530",
-          year: 1401,
-          usage: "صفر",
-          body: "بدون رنگ",
-          color: "سفید",
-          inside: "مشکی",
-          price: 6200000000,
-          province: "تهران",
-          city: "تهران",
-          priceType: "قیمت",
-          image: "{{asset('assets/img/hero.jpg')}}",
-          date: 2
-        },
-
-        {
-          id: 3,
-          brand: "پژو",
-          model: "207",
-          year: 1400,
-          usage: "85000",
-          body: "یک لکه رنگ",
-          color: "سفید",
-          inside: "مشکی",
-          price: null,
-          province: "اصفهان",
-          city: "اصفهان",
-          priceType: "توافقی",
-          image: "{{asset('assets/img/hero.jpg')}}",
-          date: 1
-        },
-
-        {
-          id: 4,
-          brand: "پژو",
-          model: "پارس",
-          year: 1399,
-          usage: "120000",
-          body: "دو لکه رنگ",
-          color: "نقره‌ای",
-          inside: "مشکی",
-          price: 850000000,
-          province: "فارس",
-          city: "شیراز",
-          priceType: "قیمت",
-          image: "{{asset('assets/img/hero.jpg')}}",
-          date: 4
-        }
-
-      ];
-
-      const carsGrid = document.getElementById("carsGrid");
-
-      const filters = {
-        search: document.getElementById("search"),
-        brand: document.getElementById("brandFilter"),
-        model: document.getElementById("modelFilter"),
-        year: document.getElementById("yearFilter"),
-        province: document.getElementById("provinceFilter"),
-        city: document.getElementById("cityFilter"),
-        body: document.getElementById("bodyFilter"),
-        usage: document.getElementById("usageFilter"),
-        price: document.getElementById("priceFilter"),
-        sort: document.getElementById("sortFilter")
-      };
-
-      function money(value) {
-        return new Intl.NumberFormat("fa-IR").format(value) + " تومان";
-      }
-
-      function fillSelect(select, values) {
-        const firstOption = select.options[0];
-        select.innerHTML = "";
-        select.appendChild(firstOption);
-
-        [...new Set(values)].filter(Boolean).forEach(value => {
-          const option = document.createElement("option");
-          option.value = value;
-          option.textContent = value;
-          select.appendChild(option);
-        });
-      }
-
-      function setupFilters() {
-        fillSelect(filters.brand, cars.map(c => c.brand));
-        fillSelect(filters.model, cars.map(c => c.model));
-        fillSelect(filters.year, cars.map(c => c.year));
-        fillSelect(filters.province, cars.map(c => c.province));
-        fillSelect(filters.city, cars.map(c => c.city));
-        fillSelect(filters.body, cars.map(c => c.body));
-      }
-
-      function renderCars(data) {
-
-        carsGrid.innerHTML = "";
-
-        document.getElementById("resultCount").textContent =
-          data.length.toLocaleString("fa-IR");
-
-        document.getElementById("emptyState").classList.toggle(
-          "hidden", data.length !== 0
-        );
-
-        data.forEach(car => {
-
-          const usage = car.usage === "صفر"
-            ? "صفر کیلومتر"
-            : Number(car.usage).toLocaleString("fa-IR") + " کیلومتر";
-
-          const price = car.priceType === "توافقی"
-            ? "توافقی"
-            : money(car.price);
-
-          const card = document.createElement("article");
-
-          card.className =
-            "group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300";
-
-          card.innerHTML = `
-
-        <div class="relative h-48 overflow-hidden bg-slate-100">
-
-          <img src="${car.image}" alt="${car.brand} ${car.model}"
-            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-
-          <span class="absolute top-3 right-3 bg-white/95 text-brand text-xs font-bold px-3 py-2 rounded-lg">
-            ${car.year}
-          </span>
-
-          <button class="absolute top-3 left-3 bg-white/90 rounded-full size-9 text-lg"
-            aria-label="علاقه‌مندی">
-            ♡
-          </button>
+                ثبت آگهی جدید
+            </a>
 
         </div>
 
-        <div class="p-4">
 
-          <div class="flex justify-between items-center gap-2">
-            <h3 class="font-black text-base">${car.brand} ${car.model}</h3>
-            <span class="text-[10px] bg-slate-100 px-2 py-1 rounded-lg">
-              ${car.body}
-            </span>
-          </div>
+        {{-- جستجو و فیلتر --}}
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-          <div class="grid grid-cols-2 gap-3 mt-5 text-xs text-slate-500">
+            <div class="flex w-full rounded-xl border border-[#e7e7eb] bg-white p-1 sm:w-auto">
 
-            <span>⚙️ ${usage}</span>
-            <span>🎨 ${car.color}</span>
-            <span>📍 ${car.city}</span>
-            <span>🚘 ${car.inside}</span>
+                <button type="button" data-filter="all"
+                        class="notice-tab active-tab flex-1 rounded-lg px-4 py-2.5 text-sm font-bold sm:flex-none">
+                    همه آگهی‌ها
+                </button>
 
-          </div>
+                <button type="button" data-filter="active"
+                        class="notice-tab flex-1 rounded-lg px-4 py-2.5 text-sm font-bold sm:flex-none">
+                    فعال
+                </button>
 
-          <div class="border-t border-slate-100 mt-5 pt-4 flex items-center justify-between">
+                <button type="button" data-filter="inactive"
+                        class="notice-tab flex-1 rounded-lg px-4 py-2.5 text-sm font-bold sm:flex-none">
+                    غیرفعال
+                </button>
 
-            <div>
-              <p class="text-[10px] text-slate-400 mb-1">قیمت خودرو</p>
-              <strong class="text-sm text-brand">
-                ${price}
-              </strong>
             </div>
 
-            <button onclick="showDetails(${car.id})"
-              class="bg-[#0d101c] text-white rounded-xl px-4 py-3 text-xs font-bold hover:bg-brand transition">
-              جزئیات
-            </button>
 
-          </div>
+            <div class="relative w-full sm:max-w-xs">
+
+                <svg class="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#9295a3]"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7" stroke-width="2"/>
+                    <path stroke-linecap="round" stroke-width="2" d="m20 20-4-4"/>
+                </svg>
+
+                <input type="text"
+                       id="noticeSearch"
+                       placeholder="جستجوی برند یا مدل خودرو..."
+                       class="w-full rounded-xl border border-[#e7e7eb] bg-white py-3 pr-12 pl-4 text-sm outline-none transition focus:border-[#e4063c]">
+
+            </div>
 
         </div>
-      `;
 
-          carsGrid.appendChild(card);
+
+        {{-- لیست آگهی‌ها --}}
+        <div id="noticeContainer"
+             class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+            @forelse($notices as $notice)
+
+                @php
+                    $status = !empty($notice->is_active) ? 'active' : 'inactive';
+
+                    $carName = ($notice->brand->title ?? '') . ' ' . ($notice->model->title ?? '');
+
+                    $searchName = strtolower($carName);
+                @endphp
+
+                <article class="notice-card overflow-hidden rounded-xl border border-[#e7e7eb] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                         data-status="{{ $status }}"
+                         data-name="{{ $searchName }}">
+
+                    {{-- تصویر خودرو --}}
+                    <div class="group relative aspect-[16/9] overflow-hidden bg-[#f0f0f0]">
+
+                        @if(!empty($notice->img))
+
+                            <img src="{{ asset('storage/' . $notice->img) }}"
+                                 alt="{{ $carName }}"
+                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+
+                        @else
+
+                            <div class="flex h-full w-full flex-col items-center justify-center gap-2 text-[#9295a3]">
+
+                                <svg class="h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                          d="M3 13h2l2-5h10l2 5h2v6h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3v-6Z"/>
+                                    <circle cx="7" cy="17" r="1.5"/>
+                                    <circle cx="17" cy="17" r="1.5"/>
+                                </svg>
+
+                                <span class="text-xs">تصویر خودرو</span>
+
+                            </div>
+
+                        @endif
+
+
+                        {{-- وضعیت آگهی --}}
+                        <div class="absolute right-3 top-3">
+
+                            @if($status == 'active')
+                                <span class="rounded-md bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white shadow">
+                                    فعال
+                                </span>
+                            @else
+                                <span class="rounded-md bg-gray-600 px-3 py-1.5 text-xs font-bold text-white shadow">
+                                    غیرفعال
+                                </span>
+                            @endif
+
+                        </div>
+
+                        {{-- سال تولید روی عکس --}}
+                        <div class="absolute bottom-3 left-3 rounded-md bg-black/60 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">
+                            مدل {{ $notice->year ?? '---' }}
+                        </div>
+
+                    </div>
+
+
+                    {{-- اطلاعات خودرو --}}
+                    <div class="p-4">
+
+                        <h2 class="truncate text-base font-black text-[#0d101c]">
+                            {{ $carName ?: 'خودرو' }}
+                        </h2>
+
+                        <div class="mt-2 flex items-center gap-1.5 text-xs text-[#9295a3]">
+
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M17.657 16.657 13.414 20.9a2 2 0 0 1-2.828 0l-4.243-4.243a8 8 0 1 1 11.314 0Z"/>
+                                <circle cx="12" cy="11" r="2.5" stroke-width="2"/>
+                            </svg>
+
+                            {{ $notice->city->title ?? 'شهر ثبت نشده' }}
+
+                        </div>
+
+
+                        {{-- مشخصات --}}
+                        <div class="mt-4 grid grid-cols-3 gap-2 border-y border-[#eeeeef] py-4">
+
+                            <div>
+                                <p class="text-[11px] text-[#9295a3]">سال تولید</p>
+                                <p class="mt-1 truncate text-xs font-bold text-[#263746]">
+                                    {{ $notice->year ?? '---' }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-[11px] text-[#9295a3]">کارکرد</p>
+                                <p class="mt-1 truncate text-xs font-bold text-[#263746]">
+                                    {{ $notice->use_car ?? '---' }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-[11px] text-[#9295a3]">رنگ</p>
+                                <p class="mt-1 truncate text-xs font-bold text-[#263746]">
+                                    {{ $notice->car_color ?? '---' }}
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        {{-- قیمت --}}
+                        <div class="flex items-center justify-between gap-2 py-4">
+
+                            <div class="min-w-0">
+                                <p class="mb-1 text-[11px] text-[#9295a3]">
+                                    قیمت خودرو
+                                </p>
+
+                                <p class="truncate text-base font-black text-[#0d101c]">
+                                    {{ $notice->prices ?: 'توافقی' }}
+
+                                    @if(is_numeric($notice->prices ?? null))
+                                        <span class="text-xs font-normal text-[#9295a3]">تومان</span>
+                                    @endif
+                                </p>
+                            </div>
+
+                            <span class="shrink-0 rounded-lg bg-[#fff0f3] px-3 py-2 text-xs font-bold text-[#e4063c]">
+                                آگهی خودرو
+                            </span>
+
+                        </div>
+
+
+                        {{-- عملیات --}}
+                        <div class="grid grid-cols-3 gap-2 border-t border-[#eeeeef] pt-4">
+
+                            {{-- مشاهده --}}
+                            @if(Route::has('Notice.show'))
+
+                                <a href="{{ route('Notice.show', $notice->id) }}"
+                                   class="flex flex-col items-center justify-center gap-1.5 rounded-lg bg-[#f7f8fc] py-3 text-xs font-bold text-[#263746] transition hover:bg-[#e9ebf2]">
+
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                              d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7s-8.268-2.943-9.542-7Z"/>
+                                        <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                                    </svg>
+
+                                    مشاهده
+                                </a>
+
+                            @else
+
+                                <div class="flex flex-col items-center justify-center gap-1.5 rounded-lg bg-[#f7f8fc] py-3 text-xs text-[#9295a3]">
+                                    <icon name="eye" size="lg"/>
+                                    مشاهده
+                                </div>
+
+                            @endif
+
+
+                            {{-- ویرایش --}}
+                            @if(Route::has('Notice.edite'))
+
+                                <a href="{{ route('Notice.edite', $notice->id) }}"
+                                   class="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-[#e7e7eb] bg-white py-3 text-xs font-bold text-[#263746] transition hover:border-[#e4063c] hover:text-[#e4063c]">
+
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                              d="m16.862 4.487 1.687-1.687a2.121 2.121 0 0 1 3 3l-1.687 1.687m-3-3L7.5 13.849 6 18l4.151-1.5 9.711-9.711m-3-3 3 3"/>
+                                    </svg>
+
+                                    ویرایش
+                                </a>
+
+                            @else
+
+                                <div class="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-[#e7e7eb] bg-white py-3 text-xs text-[#9295a3]">
+                                    <icon name="pencil" size="lg"/>
+                                    ویرایش
+                                </div>
+
+                            @endif
+
+
+                            {{-- حذف --}}
+                            @if(Route::has('Notice.delete'))
+
+                            <a href="{{route("'Notice.delete', $notice->id")}}" onsubmit="return confirm('آیا از حذف این آگهی مطمئن هستید؟');" class="flex w-full flex-col items-center justify-center gap-1.5 rounded-lg bg-[#fff0f3] py-3 text-xs font-bold text-[#e4063c] transition hover:bg-[#ffe0e7]">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                  d="M19 7 18 20H6L5 7m4 0V4h6v3m-9 0h12m-7 4v5m-3-5v5"/>
+                                        </svg>
+
+                                        حذف
+                            </a>
+
+                            @else
+
+                                <div class="flex flex-col items-center justify-center gap-1.5 rounded-lg bg-[#fff0f3] py-3 text-xs text-[#e4063c]">
+                                    <icon name="trash-2" size="lg"/>
+                                    حذف
+                                </div>
+
+                            @endif
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            @empty
+
+                <div class="col-span-full rounded-xl border border-[#e7e7eb] bg-white px-5 py-16 text-center">
+
+                    <svg class="mx-auto h-16 w-16 text-[#c5c6ce]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                              d="M3 13h2l2-5h10l2 5h2v6h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3v-6Z"/>
+                        <circle cx="7" cy="17" r="1.5"/>
+                        <circle cx="17" cy="17" r="1.5"/>
+                    </svg>
+
+                    <h3 class="mt-4 text-lg font-black text-[#0d101c]">
+                        هنوز آگهی ثبت نکرده‌اید
+                    </h3>
+
+                    <p class="mt-2 text-sm text-[#9295a3]">
+                        اولین آگهی خود را ثبت کنید تا اینجا نمایش داده شود.
+                    </p>
+
+                    <a href="{{ route('Notice.create') }}"
+                       class="mt-5 inline-flex rounded-xl bg-[#e4063c] px-6 py-3 text-sm font-bold text-white hover:bg-[#c90034]">
+                        ثبت آگهی جدید
+                    </a>
+
+                </div>
+
+            @endforelse
+
+        </div>
+
+
+        {{-- نتیجه جستجو --}}
+        <div id="noSearchResult"
+             class="mt-6 hidden rounded-xl border border-[#e7e7eb] bg-white p-8 text-center text-sm text-[#9295a3]">
+            آگهی موردنظر پیدا نشد.
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+    .notice-tab {
+        color: #777b86;
+        transition: all .2s ease;
+    }
+
+    .notice-tab.active-tab {
+        background: #e4063c;
+        color: white;
+    }
+</style>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const tabs = document.querySelectorAll('.notice-tab');
+        const cards = document.querySelectorAll('.notice-card');
+        const searchInput = document.getElementById('noticeSearch');
+        const noResult = document.getElementById('noSearchResult');
+
+        let currentFilter = 'all';
+
+        function filterNotices() {
+
+            const search = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach(function (card) {
+
+                const status = card.dataset.status;
+                const name = card.dataset.name.toLowerCase();
+
+                const statusMatch =
+                    currentFilter === 'all' || status === currentFilter;
+
+                const searchMatch = name.includes(search);
+
+                if (statusMatch && searchMatch) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+
+            });
+
+            noResult.classList.toggle('hidden', visibleCount !== 0);
+
+        }
+
+        tabs.forEach(function (tab) {
+
+            tab.addEventListener('click', function () {
+
+                tabs.forEach(function (item) {
+                    item.classList.remove('active-tab');
+                });
+
+                this.classList.add('active-tab');
+
+                currentFilter = this.dataset.filter;
+
+                filterNotices();
+
+            });
 
         });
 
-      }
+        searchInput.addEventListener('input', filterNotices);
 
-      function getFilteredCars() {
-
-        let result = cars.filter(car => {
-
-          const search = filters.search.value.trim().toLowerCase();
-
-          const searchable = `${car.brand} ${car.model} ${car.city}`.toLowerCase();
-
-          return (
-            (!search || searchable.includes(search)) &&
-            (!filters.brand.value || car.brand === filters.brand.value) &&
-            (!filters.model.value || car.model === filters.model.value) &&
-            (!filters.year.value || car.year == filters.year.value) &&
-            (!filters.province.value || car.province === filters.province.value) &&
-            (!filters.city.value || car.city === filters.city.value) &&
-            (!filters.body.value || car.body === filters.body.value) &&
-            (!filters.usage.value ||
-              (filters.usage.value === "صفر"
-                ? car.usage === "صفر"
-                : car.usage !== "صفر")) &&
-            (!filters.price.value || car.priceType === filters.price.value)
-          );
-
-        });
-
-        if (filters.sort.value === "cheap") {
-          result.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
-        }
-
-        if (filters.sort.value === "expensive") {
-          result.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
-        }
-
-        if (filters.sort.value === "year") {
-          result.sort((a, b) => b.year - a.year);
-        }
-
-        if (filters.sort.value === "newest") {
-          result.sort((a, b) => b.date - a.date);
-        }
-
-        return result;
-      }
-
-      function applyFilters() {
-        renderCars(getFilteredCars());
-      }
-
-      function resetFilters() {
-
-        Object.values(filters).forEach(filter => {
-          filter.value = "";
-        });
-
-        applyFilters();
-      }
-
-      function showDetails(id) {
-        const car = cars.find(car => car.id === id);
-
-        if (!car) return;
-
-        alert(
-          `${car.brand} ${car.model}\n` +
-          `سال ساخت: ${car.year}\n` +
-          `کارکرد: ${car.usage}\n` +
-          `وضعیت بدنه: ${car.body}\n` +
-          `رنگ بدنه: ${car.color}\n` +
-          `رنگ داخل: ${car.inside}\n` +
-          `استان: ${car.province}\n` +
-          `شهر: ${car.city}\n` +
-          `قیمت: ${car.priceType === "توافقی" ? "توافقی" : money(car.price)}`
-        );
-      }
-
-      document.querySelectorAll(".filter").forEach(element => {
-        element.addEventListener("change", applyFilters);
-      });
-
-      filters.search.addEventListener("input", applyFilters);
-      filters.sort.addEventListener("change", applyFilters);
-
-      setupFilters();
-      renderCars(cars);
-
-    </script>
-
-  </body>
-
-  </html>
+    });
+</script>
 
 @endsection
