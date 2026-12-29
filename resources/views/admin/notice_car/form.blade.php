@@ -106,7 +106,6 @@
 /* =========================================
    MOTORO - MODERN WIZARD DESIGN V2
    No Header / No Footer
-========================================= */
 
 :root {
     --red: #e4063c;
@@ -546,6 +545,310 @@ main > div > div::after {
     }
 }
 
+      @theme {
+        --color-brand: #e4063c;
+        --color-ink: #0d101c;
+        --font-sans: "Vazirmatn", Tahoma, sans-serif;
+      }
+    </style>
+
+    <style id="visual-style-only">
+      /* بازطراحی ظاهری فرم؛ بدون تغییر ساختار، بک‌اند یا JavaScript */
+      :root {
+        --form-purple: #e4063c;
+        --form-purple-soft: #ffe9ee;
+        --form-lime: #e4063c;
+        --form-text: #0d101c;
+        --form-muted: #9295a3;
+        --form-border: #e7e7eb;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        background: #fff !important;
+        color: var(--form-text) !important;
+        font-family: Tahoma, Arial, sans-serif !important;
+      }
+
+      body {
+        background: #fff !important;
+      }
+
+      header,
+      section[aria-label="معرفی"] {
+        display: none !important;
+      }
+
+      main {
+        min-height: 100vh !important;
+        padding: 18px 0 0 !important;
+        background: #fff !important;
+      }
+
+      main>div {
+        max-width: 580px !important;
+        padding: 0 16px !important;
+      }
+
+      main>div>div {
+        padding: 0 0 88px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        ring: none !important;
+      }
+
+      main>div>div::before {
+        content: "ثبت آگهی خودرو";
+        display: block;
+        margin: 0 0 34px;
+        color: #111;
+        text-align: center;
+        font-size: 29px;
+        line-height: 1.5;
+        font-weight: 800;
+      }
+
+      #stepper {
+        display: none !important;
+      }
+
+      #panel {
+        justify-content: flex-start !important;
+        gap: 7px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 0 24px !important;
+        padding: 7px 2px 13px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        scrollbar-width: none !important;
+      }
+
+      #panel::-webkit-scrollbar {
+        display: none !important;
+      }
+
+      #panel>div[id^="step-"] {
+        flex: 0 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 34px !important;
+        padding: 0 13px !important;
+        border-radius: 9px !important;
+        background: #f1f2f7 !important;
+        color: #9999a5 !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        white-space: nowrap !important;
+        transition: .2s ease !important;
+      }
+
+      #panel>div[id^="step-"]>div {
+        display: none !important;
+      }
+
+      #panel>div[id^="step-"] span {
+        display: block !important;
+        color: inherit !important;
+        font-size: inherit !important;
+      }
+
+      #panel>div[id^="step-"].text-red-500 {
+        background: var(--form-purple) !important;
+        color: #fff !important;
+      }
+
+      #panel>div[id^="line-"] {
+        flex: 0 0 12px !important;
+        width: 12px !important;
+        height: 2px !important;
+        margin: auto 0 !important;
+        border-radius: 99px !important;
+        background: #e6e8ef !important;
+      }
+
+      #panel>div[id^="line-"].bg-\[\#0b0d1a\] {
+        background: var(--form-purple) !important;
+      }
+
+      #wizard {
+        display: flex !important;
+        flex-direction: column !important;
+        margin-top: 0 !important;
+        gap: 0 !important;
+      }
+
+      #wizard>div:not(#actions) {
+        height: min(510px, 62vh) !important;
+        min-height: 260px !important;
+        padding: 0 1px 12px !important;
+        overflow-y: auto !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: #f0c2cc transparent !important;
+      }
+
+      #wizard>div:not(#actions)::-webkit-scrollbar {
+        width: 4px !important;
+      }
+
+      #wizard>div:not(#actions)::-webkit-scrollbar-thumb {
+        background: #f0c2cc !important;
+        border-radius: 20px !important;
+      }
+
+      #wizard label {
+        color: #25232b !important;
+        font-size: 14px !important;
+      }
+
+      #form_1 label,
+      #form_2 label,
+      #form_3 label,
+      #form_4 label,
+      #form_6 label {
+        min-height: 48px !important;
+        padding: 12px 15px !important;
+        border: 0 !important;
+        border-bottom: 1px solid #ededf0 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+      }
+
+      #form_1 label:hover,
+      #form_2 label:hover,
+      #form_3 label:hover,
+      #form_4 label:hover,
+      #form_6 label:hover {
+        background: #fff7f9 !important;
+      }
+
+      #form_1 label:has(input:checked),
+      #form_2 label:has(input:checked),
+      #form_3 label:has(input:checked),
+      #form_4 label:has(input:checked),
+      #form_6 label:has(input:checked) {
+        border-color: #ffd6de !important;
+        background: var(--form-purple-soft) !important;
+        color: var(--form-purple) !important;
+      }
+
+      #wizard input[type="radio"] {
+        accent-color: var(--form-purple) !important;
+      }
+
+      #wizard select,
+      #wizard textarea,
+      #wizard input[type="text"] {
+        border: 1px solid var(--form-border) !important;
+        border-radius: 10px !important;
+        background: #f5f4f8 !important;
+        color: #292733 !important;
+        box-shadow: none !important;
+      }
+
+      #wizard select:focus,
+      #wizard textarea:focus,
+      #wizard input[type="text"]:focus {
+        border-color: var(--form-purple) !important;
+        background: #fff !important;
+        outline: none !important;
+        box-shadow: 0 0 0 3px #e4063c17 !important;
+      }
+
+      #wizard textarea {
+        min-height: 130px !important;
+      }
+
+      #wizard #actions {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 10 !important;
+        min-height: 78px !important;
+        margin: 8px -16px 0 !important;
+        padding: 14px 16px !important;
+        border: 0 !important;
+        border-top: 1px solid #f0f0f2 !important;
+        background: rgba(255, 255, 255, .97) !important;
+        box-shadow: 0 -8px 24px rgba(20, 20, 30, .035) !important;
+      }
+
+      #wizard #nextText {
+        min-width: 190px !important;
+        min-height: 48px !important;
+        border: 0 !important;
+        border-radius: 13px !important;
+        background: var(--form-lime) !important;
+        color: #fff !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        box-shadow: none !important;
+      }
+
+      #wizard #nextText:hover {
+        filter: brightness(.96) !important;
+        transform: translateY(-1px) !important;
+      }
+
+      #wizard #back {
+        min-height: 46px !important;
+        padding: 12px 20px !important;
+        border: 0 !important;
+        border-radius: 12px !important;
+        background: #f4f3f7 !important;
+        color: #24212b !important;
+        box-shadow: none !important;
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding-top: 14px !important;
+        }
+
+        main>div {
+          padding: 0 12px !important;
+        }
+
+        main>div>div::before {
+          margin-bottom: 25px;
+          font-size: 25px;
+        }
+
+        #panel {
+          margin-bottom: 17px !important;
+        }
+
+        #panel>div[id^="step-"] {
+          min-height: 32px !important;
+          padding: 0 11px !important;
+          font-size: 11px !important;
+        }
+
+        #wizard>div:not(#actions) {
+          height: min(500px, 60vh) !important;
+        }
+
+        #wizard #actions {
+          margin-right: -12px !important;
+          margin-left: -12px !important;
+        }
+
+        #wizard #nextText {
+          min-width: 155px !important;
+        }
+      }
     </style>
 
   </head>
@@ -699,6 +1002,8 @@ main > div > div::after {
                     @if($status->body_status)
                       <option value="{{$status->body_status}}">{{$status->body_status}}</option>
                     @endif
+                  @foreach($car_colors as $color)
+                    <option value="{{$color->color}}">{{$color->color}}</option>
                   @endforeach
                 </select>
               </div>
@@ -710,6 +1015,8 @@ main > div > div::after {
                     @if($color_car->color_car)
                       <option value="{{$color_car->color_car}}">{{$color_car->color_car}}</option>
                     @endif
+                  @foreach($car_colors as $color)
+                    <option value="{{$color->color}}">{{$color->color}}</option>
                   @endforeach
                 </select>
 
@@ -722,6 +1029,8 @@ main > div > div::after {
                     @if($interior_car->interior_car)
                       <option value="{{$interior_car->interior_car}}">{{$interior_car->interior_car}}</option>
                     @endif  
+                  @foreach($body_status as $body)
+                    <option value="{{$body->title}}">{{$body->title}}</option>
                   @endforeach
                 </select>
               </div>
@@ -849,6 +1158,37 @@ main > div > div::after {
                   text-align: center;
                   font-size: 12px !important;
                 }
+
+                #form_1 .brand-list b {
+                  margin-inline-start: auto;
+                }
+
+                #form_1 .brand-grid .brand-item:has(input:checked) {
+                  border-color: #e4063c !important;
+                }
+
+                #form_1 .brand-item[hidden] {
+                  display: none !important;
+                }
+              </style>
+            </div>
+            <div id="actions"
+              class=" mt-7 flex items-center justify-between gap-3 border-t border-slate-100 pt-5 px-1 md:px-3">
+              <div id="back"
+                class="relative cursor-pointer select-none items-center gap-4 rounded-full border border-slate-300 bg-white px-7 py-3 text-xs font-bold text-slate-700 shadow-sm transition-all duration-300 hover:border-slate-500 hover:bg-slate-50 hover:shadow-md hidden">
+                <span id="backText">قبل</span><span aria-hidden="true">←</span>
+              </div>
+              <button type="button" id="nextText" onclick="stepp1()" type="submit"
+                class="relative flex min-w-40 select-none cursor-pointer items-center justify-center gap-6 rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-xl active:translate-y-0">
+                <span></span>بعد<span aria-hidden="true">←</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script>
+
 
                 #form_1 .brand-list b {
                   margin-inline-start: auto;
@@ -1110,6 +1450,9 @@ main > div > div::after {
           form2.classList.add('hidden')
         }
       }
+
+
+
 
 
 
@@ -1438,6 +1781,38 @@ main > div > div::after {
           prices.children[1].remove()
         }
       }
+        }
+      }
+      function stepp9() {
+        nextText.type = "submit"
+      }
+
+      function usage(value = null) {
+        console.log("rere")
+        let usagee = document.getElementById('usagee')
+        if (usagee.children.length < 2 && value == null) {
+          usagee.innerHTML += `
+          <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+          <span>کارکرد خود را وارد کنید</span>
+          <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
+          </div>`
+        } else if (usagee.children.length == 2 && value != null) {
+          usagee.children[1].remove()
+        }
+      }
+      function price(value = null) {
+        console.log("rere")
+        let prices = document.getElementById('prices')
+        if (prices.children.length < 2 && value == null) {
+          prices.innerHTML += `
+          <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+          <span>کارکرد خود را وارد کنید</span>
+          <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "prices" id = "_carusage" placeholder = "قیمت...">
+          </div>`
+        } else if (prices.children.length == 2 && value != null) {
+          prices.children[1].remove()
+        }
+      }
 
 
       // ==========================================
@@ -1623,6 +1998,41 @@ main > div > div::after {
         originalStepp7(value);
       };
 
+        originalStepp7(value);
+      };
+
+
+      // مرحله هشتم: توضیحات و آپلود عکس و ویدیو
+      stepp8 = function (value = null) {
+        originalStepp8(value);
+
+        // فقط هنگام رفتن به مرحله آپلود
+        if (value == null) {
+          const form9 = document.getElementById('form_9');
+
+          if (!form9) return;
+
+          form9.innerHTML = `
+              <div class="w-full flex flex-col gap-5">
+
+                  <div class="flex flex-col gap-2">
+                      <span class="text-sm font-bold text-slate-700">
+                          بارگذاری تصاویر خودرو
+                      </span>
+
+                      <label for="imageUpload"
+                          class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
+
+                          <svg class="size-9 text-brand" fill="none" stroke="currentColor"
+                              stroke-width="1.7" viewBox="0 0 24 24">
+                              <rect x="3" y="3" width="18" height="18" rx="3"/>
+                              <circle cx="8.5" cy="8.5" r="1.5"/>
+                              <path d="m21 15-5-5L5 21"/>
+                          </svg>
+
+                          <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
+                              انتخاب عکس
+                          </span>
 
       // مرحله هشتم: توضیحات و آپلود عکس و ویدیو
       stepp8 = function (value = null) {

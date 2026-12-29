@@ -93,6 +93,7 @@
             </style>
 
         @endif
+
     <main class="max-w-3xl mx-auto">
 
         {{-- عنوان صفحه --}}
@@ -158,6 +159,7 @@
                 <div>
 
                     <label for="body_status" class="block text-sm font-bold text-[#263746] mb-3">
+                    <label for="title" class="block text-sm font-bold text-[#263746] mb-3">
                         عنوان وضعیت
                         <span class="text-[#e4063c]">*</span>
                     </label>
@@ -179,11 +181,17 @@
                             id="body_status"
                             value="{{ old('body_status') }}"
                             placeholder="مثلاً: بدون رنگ، دور رنگ، رنگ‌شدگی"
+                            name="title"
+                            id="title"
+                            value="{{ old('title') }}"
+                            placeholder="مثلاً: بدون رنگ، دور رنگ، رنگ‌شدگی"
+                            required
                             class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
 
                     </div>
 
                     @error('body_status')
+                    @error('title')
                         <p class="text-xs text-red-500 mt-2">{{ $message }}</p>
                     @enderror
 
@@ -230,6 +238,13 @@
                     <label for="interior_car" class="block text-sm font-bold text-[#263746] mb-3">
                         عنوان رنگ داخل
                         <span class="text-[#e4063c]">*</span>
+
+
+                {{-- خلاصه وضعیت --}}
+                <div>
+
+                    <label for="summry" class="block text-sm font-bold text-[#263746] mb-3">
+                        خلاصه وضعیت
                     </label>
 
                     <div class="relative">
@@ -239,6 +254,11 @@
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                                     d="M7 7h10M7 12h10M7 17h6" />
+                        <div class="absolute right-4 top-4 text-[#9295a3]">
+
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
                             </svg>
 
                         </div>
@@ -254,6 +274,16 @@
                     </div>
 
                     @error('interior_car')
+                        <textarea
+                            name="summry"
+                            id="summry"
+                            rows="4"
+                            placeholder="توضیح کوتاهی درباره این وضعیت وارد کنید..."
+                            class="w-full min-h-[120px] rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 py-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] resize-y focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">{{ old('summry') }}</textarea>
+
+                    </div>
+
+                    @error('summry')
                         <p class="text-xs text-red-500 mt-2">{{ $message }}</p>
                     @enderror
 
