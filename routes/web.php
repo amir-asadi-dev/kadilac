@@ -3,11 +3,10 @@
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
-use App\Http\Middleware\Check_roles;
+
 use App\Http\Middleware\CheckUser;
 use App\Http\Middleware\checkPermission_title;
-use App\Http\controllers\ProductController;
-use App\Http\controllers\CategoryController;
+
 use App\Http\controllers\UserController;
 use App\Http\controllers\BrandController;
 use App\Http\controllers\ModellController;
@@ -112,9 +111,6 @@ Route::group([
     Route::post('/brand/model', 'brnad_model')->name('brnad_model');
     Route::post('/year/model', 'year_model')->name('year_model');
     Route::post('/model-tip', 'model_tip')->name("model_tip");
-    // Route::post('/form/store', 'store')->name('store');/
-    Route::post('/brand/model', 'brnad_model')->name('brnad_model');
-    Route::post('/year/model', 'year_model')->name('year_model');
 });
 
 
