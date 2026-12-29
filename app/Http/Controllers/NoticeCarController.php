@@ -17,11 +17,12 @@ class NoticeCarController extends Controller
 {
     public function create(){
         $brnads = brand::all();
-        $car_colors = car_color::all();
         $body_status = body_status::all();
+        // dd($body_status);
+   
         $provinces  = province_cities::where('parent' , 0)->get();
         $cities  = province_cities::where('parent' , 1)->get();
-        return view("admin.notice_car.form" , ['brnads' => $brnads , 'provinces' => $provinces , 'cities' => $cities , 'car_colors' => $car_colors , 'body_status' => $body_status]);
+        return view("admin.notice_car.form" , ['brnads' => $brnads , 'provinces' => $provinces , 'cities' => $cities , 'body_status' => $body_status]);
         // return view("form");
         // return view("notice_car.create");
     }
@@ -90,7 +91,10 @@ class NoticeCarController extends Controller
         return view("admin.notice_car.index", ["notices"=>$notice]);
     }
     public function model_tip(Request $request){
-    $model = modell::find($request->id);
-    return response()->json($model ? $model->tip : []);
-}
+        $model = modell::find($request->id);
+        return response()->json($model ? $model->tip : []);
+    }
+    public function edit(notice_car $notice_car){
+        dd($notice_car);
+    }
 }
