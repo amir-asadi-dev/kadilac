@@ -32,7 +32,6 @@
 
         </div>
 
-
         {{-- جستجو و فیلتر --}}
         <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
@@ -257,10 +256,10 @@
 
                             @else
 
-                                <div class="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-[#e7e7eb] bg-white py-3 text-xs text-[#9295a3]">
+                                <a href = "{{route('Notice.edit' , ['notice_car' => $notice->id])}}" class="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-[#e7e7eb] bg-white py-3 text-xs text-[#9295a3]">
                                     <icon name="pencil" size="lg"/>
                                     ویرایش
-                                </div>
+                                </a>
 
                             @endif
 
@@ -279,10 +278,10 @@
 
                             @else
 
-                                <div class="flex flex-col items-center justify-center gap-1.5 rounded-lg bg-[#fff0f3] py-3 text-xs text-[#e4063c]">
+                                <a href = "#" class="flex flex-col items-center justify-center gap-1.5 rounded-lg bg-[#fff0f3] py-3 text-xs text-[#e4063c]">
                                     <icon name="trash-2" size="lg"/>
                                     حذف
-                                </div>
+                                </a>
 
                             @endif
 
