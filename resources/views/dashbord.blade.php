@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 
     <style>
-        #sidebar {
+        #dashboardSidebar {
             flex-shrink: 0;
             overflow-x: hidden;
         }
@@ -57,17 +57,19 @@
 </head>
 
 <body data-page="roles">
-    <div id="overlay" class="fixed inset-0 z-80 bg-navy/60 backdrop-blur-[2px] hidden lg:hidden"></div>
-    <aside id="sidebar" class="fixed inset-y-0 right-0 z-[80] w-72 max-w-[85vw] flex flex-col
-    bg-navy text-white translate-x-full lg:translate-x-0
+    <div id="dashboardOverlay" class="fixed inset-0 z-[2000] bg-navy/60 backdrop-blur-[2px] hidden lg:hidden">
+    </div>
+    <aside id="dashboardSidebar" class="fixed inset-y-0 right-0 z-[2001] w-72 max-w-[85vw]
+    flex flex-col bg-navy text-white
+    translate-x-full lg:translate-x-0
     transition-transform duration-300 shrink-0" aria-label="منوی اصلی">
 
         <!-- لوگو -->
-        <div class="flex items-center justify-center h-[72px] px-6 flex-none">
+        <div class="flex items-center justify-between h-[72px] px-6 flex-none">
             <a href="{{ route('home') }}" class="w-35 flex justify-center items-center" aria-label="kadilac">
                 <img src="{{ asset('assets/img/kadilac3.png') }}" alt="kadilac">
             </a>
-            <button id="closeBtn" type="button"
+            <button id="dashboardCloseBtn" type="button"
                 class="lg:hidden grid place-items-center w-10 h-10 rounded-xl hover:bg-white/10" aria-label="بستن منو">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M18 6 6 18"></path>
@@ -84,8 +86,8 @@
                 <li>
 
                     <a href="{{ route('User.profile') }}" class="flex items-center gap-3 h-12 px-4 rounded-xl text-sm font-semibold
-                        transition-colors hover:bg-[#e5173f] text-white
-                        {{ Route::is('User.profile') ? 'bg-brand' : '' }}">
+                            transition-colors hover:bg-[#e5173f] text-white
+                            {{ Route::is('User.profile') ? 'bg-brand' : '' }}">
 
                         <svg class="w-5 h-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
@@ -121,65 +123,66 @@
                 @endphp
 
                 @if($showRoleMenu)
-                        <li class="sidebar-dropdown">
+                    <li class="sidebar-dropdown">
 
-                            <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                    text-slate-200 hover:bg-white/10 transition-colors
-                    {{ $roleActive ? 'bg-white/10' : '' }}" aria-expanded="{{ $roleActive ? 'true' : 'false' }}">
+                        <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
+                                    text-slate-200 hover:bg-white/10 transition-colors
+                                    {{ $roleActive ? 'bg-white/10' : '' }}"
+                            aria-expanded="{{ $roleActive ? 'true' : 'false' }}">
 
-                                <span class="flex-1 text-right font-medium">نقش</span>
+                            <span class="flex-1 text-right font-medium">نقش</span>
 
-                                <svg class="dropdown-arrow w-4 h-4 flex-none transition-transform duration-300"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg class="dropdown-arrow w-4 h-4 flex-none transition-transform duration-300"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 
-                                    <path d="m6 9 6 6 6-6" />
+                                <path d="m6 9 6 6 6-6" />
 
-                                </svg>
+                            </svg>
 
-                            </button>
+                        </button>
 
-                            <div class="dropdown-content {{ $roleActive ? 'is-open' : '' }}">
+                        <div class="dropdown-content {{ $roleActive ? 'is-open' : '' }}">
 
-                                <ul class="mt-1 mr-6 space-y-1 border-r border-white/15 pr-3 text-sm text-slate-300">
+                            <ul class="mt-1 mr-6 space-y-1 border-r border-white/15 pr-3 text-sm text-slate-300">
 
-                                    @can('checkPermission_title', 'افزودن نقش')
+                                @can('checkPermission_title', 'افزودن نقش')
 
-                                        <li>
+                                    <li>
 
-                                            <a href="{{ route('Role.role') }}" class="block rounded-lg px-3 py-2 transition-colors
-                                        hover:bg-[#e5173f] hover:text-white
-                                        {{ Route::is('Role.role') ? 'bg-brand text-white' : '' }}">
+                                        <a href="{{ route('Role.role') }}" class="block rounded-lg px-3 py-2 transition-colors
+                                                                    hover:bg-[#e5173f] hover:text-white
+                                                                    {{ Route::is('Role.role') ? 'bg-brand text-white' : '' }}">
 
-                                                افزودن نقش
+                                            افزودن نقش
 
-                                            </a>
+                                        </a>
 
-                                        </li>
+                                    </li>
 
-                                    @endcan
+                                @endcan
 
 
-                                    @can('checkPermission_title', 'لیست نقش')
+                                @can('checkPermission_title', 'لیست نقش')
 
-                                        <li>
+                                    <li>
 
-                                            <a href="{{ route('Role.list') }}" class="block rounded-lg px-3 py-2 transition-colors
-                                        hover:bg-[#e5173f] hover:text-white
-                                        {{ Route::is('Role.list') ? 'bg-brand text-white' : '' }}">
+                                        <a href="{{ route('Role.list') }}" class="block rounded-lg px-3 py-2 transition-colors
+                                                                    hover:bg-[#e5173f] hover:text-white
+                                                                    {{ Route::is('Role.list') ? 'bg-brand text-white' : '' }}">
 
-                                                لیست نقش
+                                            لیست نقش
 
-                                            </a>
+                                        </a>
 
-                                        </li>
+                                    </li>
 
-                                    @endcan
+                                @endcan
 
-                                </ul>
+                            </ul>
 
-                            </div>
+                        </div>
 
-                        </li>
+                    </li>
 
                 @endif
 
@@ -209,8 +212,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $usersActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $usersActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $usersActive ? 'true' : 'false' }}">
 
 
@@ -232,8 +235,8 @@
                                     <li>
                                         <a href="{{ route('User.userCreate') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('User.userCreate') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('User.userCreate') ? 'bg-brand text-white' : '' }}">
                                             افزودن کاربر
                                         </a>
                                     </li>
@@ -243,8 +246,8 @@
                                     <li>
                                         <a href="{{ route('User.list') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('User.list') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('User.list') ? 'bg-brand text-white' : '' }}">
                                             لیست کاربران
                                         </a>
                                     </li>
@@ -283,8 +286,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $brandActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $brandActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $brandActive ? 'true' : 'false' }}">
 
 
@@ -306,8 +309,8 @@
                                     <li>
                                         <a href="{{ route('brand.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('brand.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('brand.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن برند
                                         </a>
                                     </li>
@@ -317,8 +320,8 @@
                                     <li>
                                         <a href="{{ route('brand.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('brand.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('brand.index') ? 'bg-brand text-white' : '' }}">
                                             لیست برند
                                         </a>
                                     </li>
@@ -357,8 +360,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $modelActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $modelActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $modelActive ? 'true' : 'false' }}">
 
 
@@ -380,8 +383,8 @@
                                     <li>
                                         <a href="{{ route('modell.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('modell.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('modell.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن مدل
                                         </a>
                                     </li>
@@ -391,8 +394,8 @@
                                     <li>
                                         <a href="{{ route('modell.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('modell.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('modell.index') ? 'bg-brand text-white' : '' }}">
                                             لیست مدل
                                         </a>
                                     </li>
@@ -431,8 +434,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $tipActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $tipActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $tipActive ? 'true' : 'false' }}">
 
 
@@ -454,8 +457,8 @@
                                     <li>
                                         <a href="{{ route('tip.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('tip.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('tip.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن تیپ
                                         </a>
                                     </li>
@@ -465,8 +468,8 @@
                                     <li>
                                         <a href="{{ route('tip.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('tip.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('tip.index') ? 'bg-brand text-white' : '' }}">
                                             لیست تیپ
                                         </a>
                                     </li>
@@ -505,8 +508,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $bodyTypeActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $bodyTypeActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $bodyTypeActive ? 'true' : 'false' }}">
 
 
@@ -528,8 +531,8 @@
                                     <li>
                                         <a href="{{ route('car_body_type.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('car_body_type.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('car_body_type.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن بدنه
                                         </a>
                                     </li>
@@ -539,8 +542,8 @@
                                     <li>
                                         <a href="{{ route('car_body_type.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('car_body_type.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('car_body_type.index') ? 'bg-brand text-white' : '' }}">
                                             لیست بدنه
                                         </a>
                                     </li>
@@ -579,8 +582,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $countryActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $countryActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $countryActive ? 'true' : 'false' }}">
 
 
@@ -602,8 +605,8 @@
                                     <li>
                                         <a href="{{ route('country_of_manufacture.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('country_of_manufacture.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('country_of_manufacture.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن کشور
                                         </a>
                                     </li>
@@ -613,8 +616,8 @@
                                     <li>
                                         <a href="{{ route('country_of_manufacture.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('country_of_manufacture.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('country_of_manufacture.index') ? 'bg-brand text-white' : '' }}">
                                             لیست کشورها
                                         </a>
                                     </li>
@@ -653,8 +656,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $bodyStatusActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $bodyStatusActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $bodyStatusActive ? 'true' : 'false' }}">
 
 
@@ -676,8 +679,8 @@
                                     <li>
                                         <a href="{{ route('body_status.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('body_status.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('body_status.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن وضعیت
                                         </a>
                                     </li>
@@ -687,8 +690,8 @@
                                     <li>
                                         <a href="{{ route('body_status.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('body_status.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('body_status.index') ? 'bg-brand text-white' : '' }}">
                                             لیست وضعیت
                                         </a>
                                     </li>
@@ -730,8 +733,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $engineActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $engineActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $engineActive ? 'true' : 'false' }}">
 
 
@@ -753,8 +756,8 @@
                                     <li>
                                         <a href="{{ route('engine_displacement.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('engine_displacement.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('engine_displacement.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن حجم موتور
                                         </a>
                                     </li>
@@ -764,8 +767,8 @@
                                     <li>
                                         <a href="{{ route('engine_displacement.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('engine_displacement.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('engine_displacement.index') ? 'bg-brand text-white' : '' }}">
                                             لیست حجم موتور
                                         </a>
                                     </li>
@@ -804,8 +807,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $yearActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $yearActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $yearActive ? 'true' : 'false' }}">
 
 
@@ -827,8 +830,8 @@
                                     <li>
                                         <a href="{{ route('year_of_manufacture.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('year_of_manufacture.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('year_of_manufacture.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن سال تولید
                                         </a>
                                     </li>
@@ -838,8 +841,8 @@
                                     <li>
                                         <a href="{{ route('year_of_manufacture.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('year_of_manufacture.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('year_of_manufacture.index') ? 'bg-brand text-white' : '' }}">
                                             لیست سال تولید
                                         </a>
                                     </li>
@@ -878,8 +881,8 @@
                     <li class="sidebar-dropdown">
 
                         <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                                            text-slate-200 hover:bg-white/10 transition-colors
-                                            {{ $companyActive ? 'bg-white/10' : '' }}"
+                                                            text-slate-200 hover:bg-white/10 transition-colors
+                                                            {{ $companyActive ? 'bg-white/10' : '' }}"
                             aria-expanded="{{ $companyActive ? 'true' : 'false' }}">
 
 
@@ -901,8 +904,8 @@
                                     <li>
                                         <a href="{{ route('company.create') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('company.create') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('company.create') ? 'bg-brand text-white' : '' }}">
                                             افزودن کمپانی
                                         </a>
                                     </li>
@@ -912,8 +915,8 @@
                                     <li>
                                         <a href="{{ route('company.index') }}"
                                             class="block rounded-lg px-3 py-2 transition-colors
-                                                                            hover:bg-[#e5173f] hover:text-white
-                                                                            {{ Route::is('company.index') ? 'bg-brand text-white' : '' }}">
+                                                                                                        hover:bg-[#e5173f] hover:text-white
+                                                                                                        {{ Route::is('company.index') ? 'bg-brand text-white' : '' }}">
                                             لیست کمپانی
                                         </a>
                                     </li>
@@ -939,8 +942,8 @@
                 <li class="sidebar-dropdown">
 
                     <button type="button" class="dropdown-trigger w-full flex items-center gap-3 rounded-lg px-4 py-3
-                        text-slate-200 hover:bg-white/10 transition-colors
-                        {{ $noticeActive ? 'bg-white/10' : '' }}"
+                            text-slate-200 hover:bg-white/10 transition-colors
+                            {{ $noticeActive ? 'bg-white/10' : '' }}"
                         aria-expanded="{{ $noticeActive ? 'true' : 'false' }}">
 
                         <svg class="w-5 h-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -969,7 +972,7 @@
                             <li>
 
                                 <a href="{{ route('Notice.create') }}" class="block rounded-lg px-3 py-2 hover:bg-[#e5173f] hover:text-white
-                                    {{ Route::is('Notice.create') ? 'bg-brand text-white' : '' }}">
+                                        {{ Route::is('Notice.create') ? 'bg-brand text-white' : '' }}">
 
                                     افزودن آگهی
 
@@ -980,7 +983,7 @@
                             <li>
 
                                 <a href="{{ route('Notice.index') }}" class="block rounded-lg px-3 py-2 hover:bg-[#e5173f] hover:text-white
-                                    {{ Route::is('Notice.index') ? 'bg-brand text-white' : '' }}">
+                                        {{ Route::is('Notice.index') ? 'bg-brand text-white' : '' }}">
 
                                     لیست آگهی
 
@@ -1003,7 +1006,7 @@
                 <li>
 
                     <a href="{{route("User.logOut", ["id" => Auth::user()->id])}}" class="flex items-center gap-3 h-12 px-4 rounded-xl text-sm font-semibold
-                        text-white/75 hover:bg-white/10 hover:text-white transition-colors">
+                            text-white/75 hover:bg-white/10 hover:text-white transition-colors">
 
                         <svg class="w-5 h-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
@@ -1027,7 +1030,7 @@
 
         <!-- فوتر سایدبار -->
         <div class="relative flex-none m-4 h-36 rounded-2xl overflow-hidden
-        bg-gradient-to-b from-navy-700 to-navy-800">
+            bg-gradient-to-b from-navy-700 to-navy-800">
 
             <img src="{{ asset('assets/img/car.svg') }}" alt="" class="absolute inset-x-0 bottom-8 mx-auto w-[85%]">
 

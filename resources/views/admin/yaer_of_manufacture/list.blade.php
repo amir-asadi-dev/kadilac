@@ -1,4 +1,4 @@
-```blade
+
 @extends("dashbord")
 
 @section("content2")
@@ -149,4 +149,3 @@
 </div>
 
 @endsection
-```

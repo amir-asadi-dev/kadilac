@@ -5,6 +5,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>kadilac</title>
 
@@ -15,6 +16,8 @@
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
     <script src="{{ asset('assets/js/jquery.js') }}"></script>
+    <link rel="stylesheet" href="{{asset("assets/css/homeStyle.css")}}">
+    <link rel="stylesheet" href="{{asset("assets/css/fontiran.css")}}">
 
     <style>
         * {
@@ -53,7 +56,6 @@
 </head>
 
 <body class="antialiased">
-
     <header>
         @include("header")
     </header>
@@ -71,7 +73,6 @@
     <script src="{{ asset('assets/js/jsWork.js') }}"></script>
 
     <script>
-
         document.addEventListener('DOMContentLoaded', function () {
 
             const menuBlock = document.getElementById('menuBlock');
@@ -83,8 +84,6 @@
         });
 
     </script>
-
-    <!-- QR Scanner -->
 
     <script>
 

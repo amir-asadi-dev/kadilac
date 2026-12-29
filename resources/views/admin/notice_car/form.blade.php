@@ -998,6 +998,8 @@ main > div > div::after {
                 <label for="" class="text-sm font-bold text-slate-700">رنگ بدنه</label>
                 <select name="car_color"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                 <option value="1">سبز</option>
+                 @foreach($car_colors as $color)
                   @foreach($body_status as $status)
                     @if($status->body_status)
                       <option value="{{$status->body_status}}">{{$status->body_status}}</option>
@@ -1011,6 +1013,7 @@ main > div > div::after {
                 <label for="" class="text-sm font-bold text-slate-700">رنگ داخل</label>
                 <select name="inside_color"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                  <option value="1">سبز</option>
                   @foreach($body_status as $color_car)
                     @if($color_car->color_car)
                       <option value="{{$color_car->color_car}}">{{$color_car->color_car}}</option>
@@ -1025,6 +1028,8 @@ main > div > div::after {
                 <label for="" class="text-sm font-bold text-slate-700">وضعیت بدنه</label>
                 <select name="body"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                  
+                  <option value="1">سبز</option>
                   @foreach($body_status as $interior_car)
                     @if($interior_car->interior_car)
                       <option value="{{$interior_car->interior_car}}">{{$interior_car->interior_car}}</option>
@@ -1043,6 +1048,7 @@ main > div > div::after {
                 <div class="relative">
                   <select name="province" id="province"
                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 appearance-none outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                    <option value="1">سبز</option>
                     @foreach ($provinces as $province)
                       <option value="{{ $province->id }}">
                         {{ $province->title }}
@@ -2285,7 +2291,7 @@ main > div > div::after {
         }
 
         $.ajax({
-          url: TYPES_URL,
+          url: "{{route('Notice.model_tip')}}",
           type: 'post',
           dataType: 'json',
           headers: { 'X-CSRF-TOKEN': "{{ csrf_token() }}" },

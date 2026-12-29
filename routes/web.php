@@ -111,8 +111,8 @@ Route::group([
     Route::post('/form/store', 'store')->name('store');
     Route::post('/brand/model', 'brnad_model')->name('brnad_model');
     Route::post('/year/model', 'year_model')->name('year_model');
-    Route::post('/model-tip', 'model_tip')->name("store");
-    Route::post('/form/store', 'store')->name('store');
+    Route::post('/model-tip', 'model_tip')->name("model_tip");
+    // Route::post('/form/store', 'store')->name('store');/
     Route::post('/brand/model', 'brnad_model')->name('brnad_model');
     Route::post('/year/model', 'year_model')->name('year_model');
 });
@@ -268,6 +268,7 @@ Route::group([
     Route::get("/logOut/{id}", "logOut")->name("logOut")->middleware(CheckUser::class);
     Route::get("/delete/{id}", "delete")->name("delete")->middleware([CheckUser::class, checkPermission_title::class . ":حذف کاربران"]);
     Route::get("/edite/{id}", "edite")->name("edite")->middleware([CheckUser::class, checkPermission_title::class . ":ویرایش کاربران"]);
+    Route::get("/single/{id}", "single")->name("single")->middleware([CheckUser::class, checkPermission_title::class . ":سینگل کاربران"]);
     Route::get("/editeProfile/{id}", "editeProfile")->name("editeProfile")->middleware([CheckUser::class]);
 });
 

@@ -184,47 +184,82 @@
 	}
 
 
+
+
 	function initShell() {
-		const sRoot = document.getElementById('sidebar-root');
-		const tRoot = document.getElementById('topbar-root');
-		const active = document.body.dataset.page;
-		if (sRoot) sRoot.outerHTML = buildSidebar(active);
-		if (tRoot) tRoot.outerHTML = buildTopbar();
-		const sidebar = document.getElementById('sidebar');
-		const overlay = document.getElementById('overlay');
+
+		// عناصر اختصاصی سایدبار داشبورد
+		const sidebar = document.getElementById('dashboardSidebar');
+		const overlay = document.getElementById('dashboardOverlay');
+		const closeBtn = document.getElementById('dashboardCloseBtn');
+
+		// دکمه منوی موبایل داخل header
 		const menuBtn = document.getElementById('menuBtn');
-		const closeBtn = document.getElementById('closeBtn');
 
-		if (!sidebar || !overlay || !menuBtn || !closeBtn) return;
-
-		function setDrawer(open) {
-			sidebar.classList.toggle('translate-x-full', !open);
-			overlay.classList.toggle('hidden', !open);
-			menuBtn.setAttribute('aria-expanded', String(open));
-			document.body.style.overflow = open ? 'hidden' : '';
+		// اگر صفحه داشبورد نبود، کاری انجام نده
+		if (!sidebar || !overlay || !menuBtn || !closeBtn) {
+			return;
 		}
 
-		menuBtn.addEventListener('click', () => {
+		// جلوگیری از اجرای منوی موبایل اصلی سایت در داشبورد
+		menuBtn.removeAttribute('onclick');
+
+		function setDrawer(open) {
+
+			sidebar.classList.toggle('translate-x-full', !open);
+
+			overlay.classList.toggle('hidden', !open);
+
+			menuBtn.setAttribute('aria-expanded', String(open));
+
+			document.body.style.overflow = open ? 'hidden' : '';
+
+		}
+
+		// باز و بسته کردن منو با دکمه هدر
+		menuBtn.addEventListener('click', function () {
+
 			const isOpen = !sidebar.classList.contains('translate-x-full');
+
 			setDrawer(!isOpen);
+
 		});
 
-		overlay.addEventListener('click', () => {
+		// بستن منو با ضربدر
+		closeBtn.addEventListener('click', function () {
+
 			setDrawer(false);
+
 		});
 
-		document.addEventListener('keydown', (e) => {
+		// بستن منو با کلیک روی فضای تاریک
+		overlay.addEventListener('click', function () {
+
+			setDrawer(false);
+
+		});
+
+		// بستن منو با Escape
+		document.addEventListener('keydown', function (e) {
+
 			if (e.key === 'Escape') {
 				setDrawer(false);
 			}
+
 		});
 
-		window.addEventListener('resize', () => {
+		// بستن منو هنگام رفتن به حالت دسکتاپ
+		window.addEventListener('resize', function () {
+
 			if (window.innerWidth >= 1024) {
 				setDrawer(false);
 			}
+
 		});
+
 	}
+
+
 
 	document.addEventListener('click', (e) => {
 		const a = e.target.closest('[data-soon]');
