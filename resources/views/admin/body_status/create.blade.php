@@ -3,6 +3,96 @@
 @section("content2")
 
 <div class="min-h-screen bg-[#f5f6fb] px-4 py-8 md:py-12">
+        @if(session("message"))
+
+            <div id="messageBox" class="fixed z-[999999] top-5 left-1/2
+                       w-[calc(100%-24px)] max-w-[400px]
+                       overflow-hidden rounded-2xl border border-emerald-200
+                       bg-white shadow-2xl">
+
+                <div class="flex items-center gap-3 p-4">
+
+                    <div
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                        </svg>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-extrabold text-emerald-800">
+                            عملیات موفق
+                        </p>
+
+                        <p class="mt-1 break-words text-sm leading-6 text-gray-600">
+                            {{ session("message") }}
+                        </p>
+                    </div>
+
+                    <button type="button" onclick="closeToast()"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition hover:bg-gray-100 hover:text-gray-700">
+                        ✕
+                    </button>
+
+                </div>
+
+                <div class="h-1 w-full bg-emerald-100">
+                    <div id="toastProgress" class="h-full w-full bg-emerald-500"></div>
+                </div>
+
+            </div>
+
+            <style>
+                #messageBox {
+                    transform: translateX(-50%);
+                    animation: toastEnter .4s ease forwards;
+                }
+
+                #messageBox.hide {
+                    animation: toastExit .4s ease forwards;
+                }
+
+                @keyframes toastEnter {
+                    from {
+                        opacity: 0;
+                        transform: translate(-50%, -15px);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
+                }
+
+                @keyframes toastExit {
+                    from {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
+
+                    to {
+                        opacity: 0;
+                        transform: translate(-50%, -15px);
+                    }
+                }
+
+                #toastProgress {
+                    transform-origin: right;
+                    animation: toastTimer 4s linear forwards;
+                }
+
+                @keyframes toastTimer {
+                    from {
+                        transform: scaleX(1);
+                    }
+
+                    to {
+                        transform: scaleX(0);
+                    }
+                }
+            </style>
+
+        @endif
 
     <main class="max-w-3xl mx-auto">
 
@@ -68,6 +158,7 @@
                 {{-- عنوان وضعیت --}}
                 <div>
 
+                    <label for="body_status" class="block text-sm font-bold text-[#263746] mb-3">
                     <label for="title" class="block text-sm font-bold text-[#263746] mb-3">
                         عنوان وضعیت
                         <span class="text-[#e4063c]">*</span>
@@ -86,6 +177,10 @@
 
                         <input
                             type="text"
+                            name="body_status"
+                            id="body_status"
+                            value="{{ old('body_status') }}"
+                            placeholder="مثلاً: بدون رنگ، دور رنگ، رنگ‌شدگی"
                             name="title"
                             id="title"
                             value="{{ old('title') }}"
@@ -95,11 +190,54 @@
 
                     </div>
 
+                    @error('body_status')
                     @error('title')
                         <p class="text-xs text-red-500 mt-2">{{ $message }}</p>
                     @enderror
 
                 </div>
+                {{-- عنوان وضعیت --}}
+
+                <div>
+
+                    <label for="color_car" class="block text-sm font-bold text-[#263746] mb-3">
+                        عنوان رنگ
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#9295a3]">
+
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    d="M7 7h10M7 12h10M7 17h6" />
+                            </svg>
+
+                        </div>
+
+                        <input
+                            type="text"
+                            name="color_car"
+                            id="color_car"
+                            value="{{ old('color_car') }}"
+                            placeholder="مثلاً:رنگ سفید،رنگ سیاه، رنگ‌شدگی"
+                            class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
+
+                    </div>
+
+                    @error('color_car')
+                        <p class="text-xs text-red-500 mt-2">{{ $message }}</p>
+                    @enderror
+
+                </div>
+                {{-- عنوان وضعیت --}}
+
+                <div>
+
+                    <label for="interior_car" class="block text-sm font-bold text-[#263746] mb-3">
+                        عنوان رنگ داخل
+                        <span class="text-[#e4063c]">*</span>
 
 
                 {{-- خلاصه وضعیت --}}
@@ -111,6 +249,11 @@
 
                     <div class="relative">
 
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#9295a3]">
+
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    d="M7 7h10M7 12h10M7 17h6" />
                         <div class="absolute right-4 top-4 text-[#9295a3]">
 
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -120,6 +263,17 @@
 
                         </div>
 
+                        <input
+                            type="text"
+                            name="interior_car"
+                            id="interior_car"
+                            value="{{ old('interior_car') }}"
+                            placeholder="مثلاً:رنگ داخل کرمی،رنگ داخل سیاه"
+                            class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
+
+                    </div>
+
+                    @error('interior_car')
                         <textarea
                             name="summry"
                             id="summry"
@@ -134,6 +288,9 @@
                     @enderror
 
                 </div>
+
+
+               
 
 
                 {{-- راهنمای فرم --}}
@@ -184,4 +341,18 @@
 
 </div>
 
+<script>
+     const messageBox = document.getElementById("messageBox");      
+    function closeToast() {          
+        if (!messageBox) return;          
+        messageBox.classList.add("hide");          
+        setTimeout(function () {              
+        messageBox.remove();          
+    }, 400);      
+}      
+if (messageBox) {          
+    setTimeout(function () {              
+        closeToast();         
+     }, 4000);      }     
+</script>
 @endsection

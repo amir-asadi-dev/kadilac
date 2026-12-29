@@ -102,6 +102,449 @@
     </style>
 
     <style type="text/tailwindcss">
+        
+/* =========================================
+   MOTORO - MODERN WIZARD DESIGN V2
+   No Header / No Footer
+
+:root {
+    --red: #e4063c;
+    --red-light: #fff0f4;
+    --dark: #171923;
+    --gray: #9295a3;
+    --bg: #f4f5f9;
+    --border: #eaebf0;
+}
+
+html, body {
+    min-height: 100%;
+    background: var(--bg) !important;
+    font-family: Tahoma, Arial, sans-serif !important;
+    color: var(--dark) !important;
+}
+
+/* حذف هدر و بنر */
+
+header,
+section[aria-label="معرفی"],
+footer {
+    display: none !important;
+}
+
+/* صفحه اصلی */
+
+main {
+    min-height: 100vh !important;
+    padding: 55px 16px 70px !important;
+    background:
+        radial-gradient(circle at 90% 5%, #ffe6ec 0, transparent 250px),
+        var(--bg) !important;
+}
+
+main > div {
+    max-width: 850px !important;
+    padding: 0 !important;
+    margin: auto !important;
+}
+
+/* کارت اصلی */
+
+main > div > div {
+    padding: 35px !important;
+    border: 1px solid #ececf1 !important;
+    border-radius: 24px !important;
+    background: #fff !important;
+    box-shadow: 0 15px 55px rgba(20,25,40,.07) !important;
+}
+
+/* عنوان فرم */
+
+main > div > div::before {
+    content: "ثبت آگهی خودرو";
+    display: block;
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+main > div > div::after {
+    content: "در چند مرحله ساده مشخصات خودروی خود را وارد کنید.";
+    display: block;
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* پنهان کردن Stepper قدیمی */
+
+#stepper {
+    display: none !important;
+}
+
+/* نوار مراحل */
+
+#panel {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 14px !important;
+    margin-bottom: 28px !important;
+    background: #f8f8fb !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 15px !important;
+    box-shadow: none !important;
+    scrollbar-width: none !important;
+}
+
+#panel::-webkit-scrollbar {
+    display: none !important;
+}
+
+#panel > div[id^="step-"],
+#panel > div#step-type {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 11px 15px !important;
+    min-height: 38px !important;
+    border-radius: 9px !important;
+    border: 1px solid #e9e9ef !important;
+    background: white !important;
+    color: #999ba8 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+}
+
+#panel > div[id^="step-"] > div,
+#panel > div#step-type > div {
+    display: none !important;
+}
+
+#panel > div[id^="step-"] span,
+#panel > div#step-type span {
+    color: inherit !important;
+    font-size: inherit !important;
+}
+
+#panel > div[id^="step-"].text-red-500,
+#panel > div#step-type.text-red-500 {
+    background: var(--red) !important;
+    color: white !important;
+    border-color: var(--red) !important;
+    box-shadow: 0 4px 12px #e4063c25 !important;
+}
+
+#panel > div[id^="line-"],
+#panel > div#line-t {
+    flex: 0 0 12px !important;
+    width: 12px !important;
+    height: 3px !important;
+    margin: auto 0 !important;
+    border-radius: 10px !important;
+    background: #dedfe6 !important;
+}
+
+#panel > div[id^="line-"].bg-\[\#0b0d1a\],
+#panel > div#line-t.bg-\[\#0b0d1a\] {
+    background: var(--red) !important;
+}
+
+/* فرم */
+
+#wizard {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-top: 0 !important;
+}
+
+#wizard > div:not(#actions) {
+    height: min(490px, 60vh) !important;
+    min-height: 270px !important;
+    padding: 10px 4px 20px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: white !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #efb8c5 transparent !important;
+}
+
+#wizard h3,
+#wizard h4 {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    color: var(--dark) !important;
+    margin-bottom: 15px !important;
+}
+
+#wizard label {
+    color: #292b36 !important;
+    font-size: 13px !important;
+}
+
+/* کارت انتخاب برند */
+
+#form_1 .brand-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#form_1 .brand-grid .brand-item {
+    min-height: 105px !important;
+    padding: 12px 5px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    background: white !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    transition: .2s ease !important;
+}
+
+#form_1 .brand-grid .brand-item img {
+    width: 48px !important;
+    height: 48px !important;
+    object-fit: contain !important;
+}
+
+#form_1 .brand-grid .brand-item:hover {
+    border-color: #f2a4b6 !important;
+    background: #fff8fa !important;
+    transform: translateY(-3px);
+}
+
+#form_1 .brand-grid .brand-item:has(input:checked) {
+    border: 2px solid var(--red) !important;
+    background: var(--red-light) !important;
+    color: var(--red) !important;
+}
+
+#form_1 .brand-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+#form_1 .brand-list .brand-item {
+    min-height: 60px !important;
+    padding: 8px 14px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    background: white !important;
+}
+
+#form_1 .brand-list .brand-item img {
+    width: 42px !important;
+    height: 42px !important;
+    object-fit: contain !important;
+}
+
+/* کارت های انتخاب */
+
+#form_2 label,
+#form_3 label,
+#form_4 label,
+#form_6 label,
+#form_type label {
+    min-height: 62px !important;
+    padding: 16px 18px !important;
+    margin-bottom: 10px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 13px !important;
+    background: #fff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.025) !important;
+    transition: .2s ease !important;
+}
+
+#form_2 label:hover,
+#form_3 label:hover,
+#form_4 label:hover,
+#form_6 label:hover,
+#form_type label:hover {
+    border-color: #f2a4b6 !important;
+    background: #fff8fa !important;
+}
+
+#form_2 label:has(input:checked),
+#form_3 label:has(input:checked),
+#form_4 label:has(input:checked),
+#form_6 label:has(input:checked),
+#form_type label:has(input:checked) {
+    border: 1.5px solid var(--red) !important;
+    background: var(--red-light) !important;
+    color: var(--red) !important;
+}
+
+/* فیلدها */
+
+#wizard input[type="radio"] {
+    accent-color: var(--red) !important;
+}
+
+#wizard input[type="text"],
+#wizard input[type="search"],
+#wizard select,
+#wizard textarea {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 15px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 11px !important;
+    background: #f8f8fa !important;
+    color: #252631 !important;
+    font-size: 13px !important;
+    outline: none !important;
+    transition: .2s ease !important;
+}
+
+#wizard input:focus,
+#wizard select:focus,
+#wizard textarea:focus {
+    border-color: var(--red) !important;
+    background: white !important;
+    box-shadow: 0 0 0 3px #e4063c12 !important;
+}
+
+#wizard textarea {
+    min-height: 145px !important;
+    line-height: 2 !important;
+}
+
+/* آپلود */
+
+#form_9 label {
+    border: 2px dashed #dedfe7 !important;
+    border-radius: 16px !important;
+    background: #fafafd !important;
+    transition: .2s ease !important;
+}
+
+#form_9 label:hover {
+    border-color: var(--red) !important;
+    background: var(--red-light) !important;
+}
+
+/* دکمه های پایین */
+
+#wizard #actions {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 10 !important;
+    min-height: 80px !important;
+    margin: 15px -35px -35px !important;
+    padding: 16px 35px !important;
+    border-top: 1px solid var(--border) !important;
+    border-radius: 0 0 24px 24px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 -5px 20px rgba(0,0,0,.03) !important;
+}
+
+#wizard #nextText {
+    min-width: 185px !important;
+    min-height: 49px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: var(--red) !important;
+    color: white !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 5px 15px #e4063c25 !important;
+    transition: .2s ease !important;
+}
+
+#wizard #nextText:hover {
+    background: #c90034 !important;
+    transform: translateY(-2px);
+}
+
+#wizard #back {
+    min-height: 47px !important;
+    padding: 12px 24px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    background: #f6f6f8 !important;
+    color: var(--dark) !important;
+}
+
+/* موبایل */
+
+@media(max-width: 768px) {
+
+    main {
+        padding: 20px 10px 45px !important;
+    }
+
+    main > div > div {
+        padding: 18px !important;
+        border-radius: 17px !important;
+    }
+
+    main > div > div::before {
+        font-size: 22px;
+    }
+
+    main > div > div::after {
+        font-size: 11px;
+        margin-bottom: 22px;
+    }
+
+    #panel {
+        padding: 10px !important;
+        margin-bottom: 20px !important;
+    }
+
+    #panel > div[id^="step-"],
+    #panel > div#step-type {
+        min-height: 34px !important;
+        padding: 9px 11px !important;
+        font-size: 10px !important;
+    }
+
+    #wizard > div:not(#actions) {
+        height: min(480px, 58vh) !important;
+        min-height: 250px !important;
+    }
+
+    #form_1 .brand-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    #form_1 .brand-grid .brand-item {
+        min-height: 90px !important;
+    }
+
+    #form_1 .brand-grid .brand-item img {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    #wizard #actions {
+        margin: 12px -18px -18px !important;
+        padding: 14px 18px !important;
+        border-radius: 0 0 17px 17px !important;
+    }
+
+    #wizard #nextText {
+        min-width: 140px !important;
+        font-size: 12px !important;
+    }
+
+    #wizard #back {
+        padding: 10px 15px !important;
+    }
+}
+
       @theme {
         --color-brand: #e4063c;
         --color-ink: #0d101c;
@@ -555,6 +998,10 @@
                 <label for="" class="text-sm font-bold text-slate-700">رنگ بدنه</label>
                 <select name="car_color"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                  @foreach($body_status as $status)
+                    @if($status->body_status)
+                      <option value="{{$status->body_status}}">{{$status->body_status}}</option>
+                    @endif
                   @foreach($car_colors as $color)
                     <option value="{{$color->color}}">{{$color->color}}</option>
                   @endforeach
@@ -564,6 +1011,10 @@
                 <label for="" class="text-sm font-bold text-slate-700">رنگ داخل</label>
                 <select name="inside_color"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                  @foreach($body_status as $color_car)
+                    @if($color_car->color_car)
+                      <option value="{{$color_car->color_car}}">{{$color_car->color_car}}</option>
+                    @endif
                   @foreach($car_colors as $color)
                     <option value="{{$color->color}}">{{$color->color}}</option>
                   @endforeach
@@ -574,6 +1025,10 @@
                 <label for="" class="text-sm font-bold text-slate-700">وضعیت بدنه</label>
                 <select name="body"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                  @foreach($body_status as $interior_car)
+                    @if($interior_car->interior_car)
+                      <option value="{{$interior_car->interior_car}}">{{$interior_car->interior_car}}</option>
+                    @endif  
                   @foreach($body_status as $body)
                     <option value="{{$body->title}}">{{$body->title}}</option>
                   @endforeach
@@ -703,6 +1158,37 @@
                   text-align: center;
                   font-size: 12px !important;
                 }
+
+                #form_1 .brand-list b {
+                  margin-inline-start: auto;
+                }
+
+                #form_1 .brand-grid .brand-item:has(input:checked) {
+                  border-color: #e4063c !important;
+                }
+
+                #form_1 .brand-item[hidden] {
+                  display: none !important;
+                }
+              </style>
+            </div>
+            <div id="actions"
+              class=" mt-7 flex items-center justify-between gap-3 border-t border-slate-100 pt-5 px-1 md:px-3">
+              <div id="back"
+                class="relative cursor-pointer select-none items-center gap-4 rounded-full border border-slate-300 bg-white px-7 py-3 text-xs font-bold text-slate-700 shadow-sm transition-all duration-300 hover:border-slate-500 hover:bg-slate-50 hover:shadow-md hidden">
+                <span id="backText">قبل</span><span aria-hidden="true">←</span>
+              </div>
+              <button type="button" id="nextText" onclick="stepp1()" type="submit"
+                class="relative flex min-w-40 select-none cursor-pointer items-center justify-center gap-6 rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-xl active:translate-y-0">
+                <span></span>بعد<span aria-hidden="true">←</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script>
+
 
                 #form_1 .brand-list b {
                   margin-inline-start: auto;
@@ -964,6 +1450,9 @@
           form2.classList.add('hidden')
         }
       }
+
+
+
 
 
 
@@ -1292,6 +1781,38 @@
           prices.children[1].remove()
         }
       }
+        }
+      }
+      function stepp9() {
+        nextText.type = "submit"
+      }
+
+      function usage(value = null) {
+        console.log("rere")
+        let usagee = document.getElementById('usagee')
+        if (usagee.children.length < 2 && value == null) {
+          usagee.innerHTML += `
+          <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+          <span>کارکرد خود را وارد کنید</span>
+          <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
+          </div>`
+        } else if (usagee.children.length == 2 && value != null) {
+          usagee.children[1].remove()
+        }
+      }
+      function price(value = null) {
+        console.log("rere")
+        let prices = document.getElementById('prices')
+        if (prices.children.length < 2 && value == null) {
+          prices.innerHTML += `
+          <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+          <span>کارکرد خود را وارد کنید</span>
+          <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "prices" id = "_carusage" placeholder = "قیمت...">
+          </div>`
+        } else if (prices.children.length == 2 && value != null) {
+          prices.children[1].remove()
+        }
+      }
 
 
       // ==========================================
@@ -1477,6 +1998,41 @@
         originalStepp7(value);
       };
 
+        originalStepp7(value);
+      };
+
+
+      // مرحله هشتم: توضیحات و آپلود عکس و ویدیو
+      stepp8 = function (value = null) {
+        originalStepp8(value);
+
+        // فقط هنگام رفتن به مرحله آپلود
+        if (value == null) {
+          const form9 = document.getElementById('form_9');
+
+          if (!form9) return;
+
+          form9.innerHTML = `
+              <div class="w-full flex flex-col gap-5">
+
+                  <div class="flex flex-col gap-2">
+                      <span class="text-sm font-bold text-slate-700">
+                          بارگذاری تصاویر خودرو
+                      </span>
+
+                      <label for="imageUpload"
+                          class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
+
+                          <svg class="size-9 text-brand" fill="none" stroke="currentColor"
+                              stroke-width="1.7" viewBox="0 0 24 24">
+                              <rect x="3" y="3" width="18" height="18" rx="3"/>
+                              <circle cx="8.5" cy="8.5" r="1.5"/>
+                              <path d="m21 15-5-5L5 21"/>
+                          </svg>
+
+                          <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
+                              انتخاب عکس
+                          </span>
 
       // مرحله هشتم: توضیحات و آپلود عکس و ویدیو
       stepp8 = function (value = null) {
