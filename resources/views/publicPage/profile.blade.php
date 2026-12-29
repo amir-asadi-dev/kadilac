@@ -1,272 +1,324 @@
 @extends("dashbord")
+
 @section("content2")
-    <div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 py-10 px-4">
-        <div class="max-w-4xl mx-auto space-y-6">
+    <div class="min-h-screen bg-[#f5f6fb] px-3 py-5 sm:px-5 sm:py-7 mb-20" dir="rtl">
+        <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-5 items-start">
 
-            {{-- ===== Profile Header Card ===== --}}
-            <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 overflow-hidden">
-                
-                {{-- Cover Banner --}}
-                <div class="h-32 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 relative">
-                    <div class="absolute inset-0 opacity-20"
-                        style="background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px); background-size: 40px 40px;">
+            {{-- کارت پروفایل --}}
+            <aside class="order-first space-y-5">
+
+                <div class="rounded-2xl bg-white border border-[#e7e7eb] shadow-sm p-5 sm:p-6 text-center">
+
+                    <div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto">
+
+                        @if (!$user->img)
+                            <img id="avatar" src="{{ asset('assets/img/user.jpg') }}" alt="تصویر پروفایل"
+                                class="w-full h-full rounded-full object-cover border-4 border-[#e4063c]/10 shadow-sm">
+                        @else
+                            <img id="avatar" src="{{ asset('storage/' . $user->img) }}" alt="تصویر پروفایل"
+                                class="w-full h-full rounded-full object-cover border-4 border-[#e4063c]/10 shadow-sm">
+                        @endif
+
+                        <input id="file" type="file" accept="image/*" class="hidden">
+                    </div>
+
+                    <h1 class="mt-5 text-xl sm:text-2xl font-extrabold text-[#0d101c]">
+                        {{ $user->name ?: 'کاربر' }}
+                        {{ $user->family }}
+                    </h1>
+
+                    <p class="text-sm text-[#9295a3] mt-2">
+                        پروفایل کاربری
+                    </p>
+
+                    <div class="mt-5 pt-5 border-t border-[#e7e7eb]">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-[#9295a3]">شماره موبایل</span>
+                            <span class="font-bold text-[#263746]" dir="ltr">
+                                {{ $user->phoneNumber ?: 'ثبت نشده' }}
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="rounded-2xl bg-white border border-[#e7e7eb] shadow-sm p-4">
+                    <div class="flex items-start gap-3 rounded-xl bg-[#e4063c]/5 p-4">
+                        <div class="w-9 h-9 shrink-0 rounded-xl bg-[#e4063c]/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-[#e4063c]" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 11v6m0-10v.01" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-[#263746]">نکته امنیتی</h3>
+                            <p class="text-xs text-[#9295a3] leading-6 mt-1">
+                                برای امنیت بیشتر حساب خود، اطلاعات کاربری و رمز عبورتان را به‌روز نگه دارید.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                {{-- Avatar & Basic Info --}}
-                <div class="px-6 md:px-8 pb-6">
-                    <div class="flex flex-col md:flex-row md:items-end gap-4 -mt-16">
-                        
-                        {{-- Avatar --}}
-                        <div class="relative">
-                            <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 
-                                        flex items-center justify-center text-white font-bold text-4xl
-                                        ring-4 ring-white shadow-xl">
-                                {{ mb_substr(auth()->user()->name ?? 'U', 0, 1) }}
+            </aside>
+
+            {{-- محتوای پروفایل --}}
+            <section class="rounded-2xl bg-white border border-[#e7e7eb] shadow-sm min-w-0 overflow-hidden">
+
+                {{-- تب ها --}}
+                <div role="tablist" class="grid grid-cols-3 border-b border-[#e7e7eb] px-1 sm:px-3">
+
+                    <button type="button" role="tab" data-tab="info" aria-selected="true"
+                        class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-2 px-2 py-4 text-xs sm:text-sm font-bold text-[#e4063c] border-b-[3px] border-[#e4063c] transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <circle cx="12" cy="7" r="4" />
+                            <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6Z" />
+                        </svg>
+                        اطلاعات شخصی
+                    </button>
+
+                    <button type="button" role="tab" data-tab="pass" aria-selected="false"
+                        class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-2 px-2 py-4 text-xs sm:text-sm font-bold text-[#9295a3] border-b-[3px] border-transparent transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <rect x="5" y="11" width="14" height="10" rx="2" />
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                        </svg>
+                        تغییر رمز عبور
+                    </button>
+
+                    <button type="button" role="tab" data-tab="notify" aria-selected="false"
+                        class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-2 px-2 py-4 text-xs sm:text-sm font-bold text-[#9295a3] border-b-[3px] border-transparent transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4Zm4 5h4" />
+                        </svg>
+                        اعلان‌ها
+                    </button>
+
+                </div>
+
+                <div class="p-4 sm:p-6 lg:p-8">
+
+                    {{-- اطلاعات شخصی --}}
+                    <div id="info" class="panel">
+
+                        <div class="mb-6">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-[#0d101c]">
+                                اطلاعات کاربری
+                            </h2>
+                            <p class="text-xs text-[#9295a3] mt-2">
+                                اطلاعات ثبت‌شده در حساب کاربری شما
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                            <div class="rounded-xl border border-[#e7e7eb] overflow-hidden">
+                                <label
+                                    class="block px-4 py-3 text-xs font-bold text-[#9295a3] bg-[#f7f8fc] border-b border-[#e7e7eb]">
+                                    نام
+                                </label>
+                                <div class="px-4 py-4 text-sm font-bold text-[#263746]">
+                                    {{ $user->name ?: 'ثبت نشده' }}
+                                </div>
                             </div>
-                            <button class="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-white 
-                                        flex items-center justify-center shadow-md
-                                        hover:bg-indigo-50 transition">
-                                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+
+                            <div class="rounded-xl border border-[#e7e7eb] overflow-hidden">
+                                <label
+                                    class="block px-4 py-3 text-xs font-bold text-[#9295a3] bg-[#f7f8fc] border-b border-[#e7e7eb]">
+                                    نام خانوادگی
+                                </label>
+                                <div class="px-4 py-4 text-sm font-bold text-[#263746]">
+                                    {{ $user->family ?: 'ثبت نشده' }}
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl border border-[#e7e7eb] overflow-hidden">
+                                <label
+                                    class="block px-4 py-3 text-xs font-bold text-[#9295a3] bg-[#f7f8fc] border-b border-[#e7e7eb]">
+                                    شماره موبایل
+                                </label>
+                                <div class="px-4 py-4 text-sm font-bold text-[#263746]" dir="ltr">
+                                    {{ $user->phoneNumber ?: 'ثبت نشده' }}
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl border border-[#e7e7eb] overflow-hidden">
+                                <label
+                                    class="block px-4 py-3 text-xs font-bold text-[#9295a3] bg-[#f7f8fc] border-b border-[#e7e7eb]">
+                                    ایمیل
+                                </label>
+                                <div class="px-4 py-4 text-sm font-bold text-[#263746]" dir="ltr">
+                                    {{ $user->email ?: 'ثبت نشده' }}
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl border border-[#e7e7eb] overflow-hidden">
+                                <label
+                                    class="block px-4 py-3 text-xs font-bold text-[#9295a3] bg-[#f7f8fc] border-b border-[#e7e7eb]">
+                                    کد ملی
+                                </label>
+                                <div class="px-4 py-4 text-sm font-bold text-[#263746]" dir="ltr">
+                                    {{ $user->nationalCode ?: 'ثبت نشده' }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-7">
+                            <a href="{{ route('User.editeProfile', ['id' => Auth::user()->id]) }}"
+                                class="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-xl bg-[#e4063c] hover:bg-[#c90034] text-white font-bold px-8 py-3.5 transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4Z" />
                                 </svg>
-                            </button>
+                                ویرایش پروفایل
+                            </a>
                         </div>
 
-                        {{-- Name & Email --}}
-                        <div class="flex-1 md:pb-2">
-                            <h1 class="text-2xl font-bold text-slate-800">
-                                {{ auth()->user()->name ?? 'نام کاربر' }}
-                                {{ auth()->user()->family ?? '' }}
-                            </h1>
-                            <p class="text-slate-500 text-sm mt-1 flex items-center gap-1">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                </svg>
-                                {{ auth()->user()->email ?? 'email@example.com' }}
+                    </div>
+
+                    {{-- تغییر رمز عبور --}}
+                    <div id="pass" class="panel hidden">
+
+                        <div class="mb-6">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-[#0d101c]">
+                                تغییر رمز عبور
+                            </h2>
+                            <p class="text-xs text-[#9295a3] mt-2">
+                                برای تغییر رمز عبور از بخش ویرایش پروفایل استفاده کنید.
                             </p>
                         </div>
 
-                        {{-- Edit Button --}}
-                        <a href="#"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
-                                bg-gradient-to-r from-indigo-600 to-purple-600
-                                text-white font-semibold text-sm
-                                shadow-lg shadow-indigo-300/50
-                                hover:from-indigo-700 hover:to-purple-700
-                                hover:-translate-y-0.5 active:translate-y-0
-                                transition-all duration-200 self-start md:self-auto">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-                            </svg>
-                            ویرایش پروفایل
-                        </a>
-                    </div>
-                </div>
-            </div>
+                        <div class="rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] p-4 sm:p-5">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 shrink-0 rounded-xl bg-[#e4063c]/10 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-[#e4063c]" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24" stroke-width="2">
+                                        <rect x="4" y="11" width="16" height="10" rx="2" />
+                                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm text-[#263746]">
+                                        رمز عبور خود را مدیریت کنید
+                                    </h3>
+                                    <p class="text-xs text-[#9295a3] leading-6 mt-2">
+                                        برای ثبت رمز جدید، وارد صفحه ویرایش پروفایل شوید و رمز عبور جدید را در قسمت مربوطه
+                                        وارد کنید.
+                                    </p>
+                                </div>
+                            </div>
 
-            {{-- ===== Stats Cards ===== --}}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                
-                {{-- Stat 1 --}}
-                <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/50 p-5 
-                            hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
+                            <a href="{{ route('User.editeProfile', ['id' => Auth::user()->id]) }}"
+                                class="inline-flex items-center justify-center gap-2 mt-5 w-full sm:w-auto rounded-xl bg-[#e4063c] hover:bg-[#c90034] text-white font-bold px-7 py-3 transition">
+                                ویرایش رمز عبور
+                            </a>
                         </div>
-                        <div>
-                            <p class="text-2xl font-bold text-slate-800">نقش کاربر</p>
-                            <p class="text-sm text-slate-500 mt-0.5">
-                                
+
+                    </div>
+
+                    {{-- تنظیمات اعلان --}}
+                    <div id="notify" class="panel hidden">
+
+                        <div class="mb-6">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-[#0d101c]">
+                                تنظیمات اعلان‌ها
+                            </h2>
+                            <p class="text-xs text-[#9295a3] mt-2">
+                                مدیریت اعلان‌های حساب کاربری
                             </p>
                         </div>
+
+                        <div class="rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 shrink-0 rounded-xl bg-[#e4063c]/10 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-[#e4063c]" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24" stroke-width="2">
+                                        <path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4Zm4 5h4" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm text-[#263746]">
+                                        تنظیمات اعلان هنوز فعال نشده است
+                                    </h3>
+                                    <p class="text-xs text-[#9295a3] leading-6 mt-2">
+                                        در حال حاضر تنظیمات اعلان ایمیلی و پیامکی در این صفحه ذخیره نمی‌شوند.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
+
+                    <p id="msg" role="status" class="mt-4 text-sm font-medium"></p>
+
                 </div>
+            </section>
 
-                {{-- Stat 2 --}}
-                <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/50 p-5 
-                            hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-slate-800">فعال</p>
-                            <p class="text-sm text-slate-500 mt-0.5">وضعیت حساب</p>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Stat 3 --}}
-                <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/50 p-5 
-                            hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-slate-800">تاریخ عضویت</p>
-                            <p class="text-sm text-slate-500 mt-0.5">
-                                {{ auth()->user()->created_at?->format('Y/m/d') ?? '---' }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {{-- ===== Personal Information ===== --}}
-            <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 p-6 md:p-8">
-                <div class="flex items-center gap-2 mb-6 pb-4 border-b border-slate-100">
-                    <div class="w-1 h-6 rounded-full bg-gradient-to-b from-indigo-600 to-purple-600"></div>
-                    <h2 class="text-lg font-bold text-slate-800">اطلاعات شخصی</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-                    {{-- Name --}}
-                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 hover:bg-indigo-50/50 transition">
-                        <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
-                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-500 font-medium">نام</p>
-                            <p class="text-sm font-semibold text-slate-800 mt-1">
-                                {{ auth()->user()->name ?? '---' }}
-                            </p>
-                        </div>
-                    </div>
-
-                    {{-- Family --}}
-                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 hover:bg-indigo-50/50 transition">
-                        <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
-                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-500 font-medium">نام خانوادگی</p>
-                            <p class="text-sm font-semibold text-slate-800 mt-1">
-                                {{ auth()->user()->family ?? '---' }}
-                            </p>
-                        </div>
-                    </div>
-
-                    {{-- Phone Number --}}
-                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 hover:bg-indigo-50/50 transition">
-                        <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
-                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-500 font-medium">شماره موبایل</p>
-                            <p class="text-sm font-semibold text-slate-800 mt-1" dir="ltr">
-                                {{ auth()->user()->phoneNumber ?? '---' }}
-                            </p>
-                        </div>
-                    </div>
-
-                    {{-- National Code --}}
-                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 hover:bg-indigo-50/50 transition">
-                        <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
-                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-500 font-medium">کد ملی</p>
-                            <p class="text-sm font-semibold text-slate-800 mt-1" dir="ltr">
-                                {{ auth()->user()->nationalCode ?? '---' }}
-                            </p>
-                        </div>
-                    </div>
-
-                    {{-- Email --}}
-                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 hover:bg-indigo-50/50 transition md:col-span-2">
-                        <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
-                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-xs text-slate-500 font-medium">ایمیل</p>
-                            <p class="text-sm font-semibold text-slate-800 mt-1" dir="ltr">
-                                {{ auth()->user()->email ?? '---' }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {{-- ===== Actions Section ===== --}}
-            <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 p-6 md:p-8">
-                <div class="flex items-center gap-2 mb-6 pb-4 border-b border-slate-100">
-                    <div class="w-1 h-6 rounded-full bg-gradient-to-b from-indigo-600 to-purple-600"></div>
-                    <h2 class="text-lg font-bold text-slate-800">عملیات</h2>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    
-                    {{-- Change Password --}}
-                    <a href="#"
-                    class="flex items-center gap-3 p-4 rounded-xl border-2 border-slate-200 
-                            hover:border-indigo-400 hover:bg-indigo-50/50
-                            transition-all duration-200 group">
-                        <div class="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center 
-                                    group-hover:bg-indigo-600 transition">
-                            <svg class="w-5 h-5 text-indigo-600 group-hover:text-white transition" 
-                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold text-slate-800">تغییر رمز عبور</p>
-                            <p class="text-xs text-slate-500 mt-0.5">رمز عبور خود را به‌روزرسانی کنید</p>
-                        </div>
-                    </a>
-
-                    {{-- Logout --}}
-                    <a href="{{ route('User.logOut', ['id' => auth()->user()->id]) }}"
-                    class="flex items-center gap-3 p-4 rounded-xl border-2 border-slate-200 
-                            hover:border-red-400 hover:bg-red-50/50
-                            transition-all duration-200 group">
-                        <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center 
-                                    group-hover:bg-red-600 transition">
-                            <svg class="w-5 h-5 text-red-600 group-hover:text-white transition" 
-                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold text-slate-800">خروج از حساب</p>
-                            <p class="text-xs text-slate-500 mt-0.5">از حساب کاربری خود خارج شوید</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-        </div>
+        </main>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const tabs = document.querySelectorAll('[data-tab]');
+            const panels = document.querySelectorAll('.panel');
+            const msg = document.getElementById('msg');
+
+            function clearMsg() {
+                msg.textContent = '';
+                msg.className = 'mt-4 text-sm font-medium';
+            }
+
+            tabs.forEach(button => {
+                button.addEventListener('click', function () {
+
+                    tabs.forEach(tab => {
+                        const selected = tab === button;
+
+                        tab.setAttribute('aria-selected', selected);
+
+                        tab.classList.toggle('text-[#e4063c]', selected);
+                        tab.classList.toggle('border-[#e4063c]', selected);
+
+                        tab.classList.toggle('text-[#9295a3]', !selected);
+                        tab.classList.toggle('border-transparent', !selected);
+                    });
+
+                    panels.forEach(panel => {
+                        panel.classList.toggle('hidden', panel.id !== button.dataset.tab);
+                    });
+
+                    clearMsg();
+                });
+            });
+
+            // پیش نمایش عکس پروفایل
+            const file = document.getElementById('file');
+
+            file.addEventListener('change', function (e) {
+
+                const selectedFile = e.target.files[0];
+
+                if (!selectedFile) return;
+
+                if (!selectedFile.type.startsWith('image/')) {
+                    e.target.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+                    document.getElementById('avatar').src = event.target.result;
+                };
+
+                reader.readAsDataURL(selectedFile);
+            });
+
+        });
+    </script>
 @endsection

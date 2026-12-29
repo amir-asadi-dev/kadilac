@@ -1,4 +1,4 @@
-<div id="popupQr"
+<!-- <div id="popupQr"
     class="fixed inset-0 z-[120] bg-[#101d3b]/70 backdrop-blur-sm flex justify-center items-center invisible opacity-0 transition-all duration-300">
     <div
         class="relative w-11/12 max-w-md min-h-64 bg-white rounded-2xl p-5 flex justify-center items-center scale-95 transition-all duration-300">
@@ -16,7 +16,7 @@
 </div>
 
 <footer dir="rtl"
-    class="mobile-bottom-nav fixed bottom-0 left-0 w-full z-[999]
+    class="mobile-bottom-nav fixed bottom-0 left-0 w-full z-60
            px-3 pb-[calc(10px+env(safe-area-inset-bottom))]
            pt-3 lg:hidden">
 
@@ -175,7 +175,7 @@
 </footer>
 
 
-<footer dir="rtl" class="hidden lg:block bg-[#101b35] text-white">
+<footer dir="rtl" class="hidden lg:block bg-[#101b35] text-white z-60">
     <div class="max-w-7xl mx-auto px-8 py-14">
         <div class="grid grid-cols-4 gap-10">
             {{-- معرفی رینسو --}}
@@ -244,4 +244,331 @@
             </span>
         </div>
     </div>
+</footer> -->
+
+
+
+<!-- QR Popup -->
+<div id="popupQr"
+    class="fixed inset-0 z-[120] bg-[#101b35]/75 backdrop-blur-md flex justify-center items-center invisible opacity-0 transition-all duration-300 p-4">
+
+    <div
+        class="relative w-full max-w-md min-h-[280px] bg-white rounded-[28px] p-5 flex justify-center items-center scale-95 transition-all duration-300 shadow-2xl">
+
+        <div id="loading"
+            class="absolute inset-0 bg-white rounded-[28px] flex justify-center items-center invisible opacity-0 z-10">
+        </div>
+
+        <button type="button"
+            onclick="scanQr('close')"
+            class="absolute top-4 right-4 size-10 bg-rose-50 text-[#e4063c] rounded-xl flex items-center justify-center z-20 hover:bg-[#e4063c] hover:text-white transition">
+
+            <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2" stroke-linecap="round" d="m18 6-12 12M6 6l12 12" />
+            </svg>
+
+        </button>
+
+        <div id="reader" class="w-full h-full"></div>
+
+    </div>
+</div>
+
+
+<!-- Mobile Bottom Navigation -->
+<footer dir="rtl"
+    class="mobile-bottom-nav fixed bottom-0 left-0 w-full z-[60]
+           px-3 pb-[calc(10px+env(safe-area-inset-bottom))]
+           pt-3 lg:hidden">
+
+    <div class="relative max-w-[520px] mx-auto">
+
+        <div
+            class="relative h-[72px] bg-white rounded-[25px]
+                   border border-slate-100
+                   shadow-[0_-5px_35px_rgba(20,32,51,0.13)]
+                   flex items-center justify-around px-2">
+
+            <!-- خانه -->
+            <a href="{{ route('home') }}"
+                id="homeIcon"
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5 rounded-2xl transition">
+
+                <svg viewBox="0 0 24 24"
+                    class="size-[23px]"
+                    fill="none"
+                    stroke="{{ Route::is('home') ? '#e4063c' : '#94A3B8' }}"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+
+                </svg>
+
+                <span class="text-[10px] font-bold {{ Route::is('home') ? 'text-[#e4063c]' : 'text-slate-400' }}">
+                    خانه
+                </span>
+
+            </a>
+
+
+            <!-- علاقه مندی -->
+            <div
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5 cursor-pointer rounded-2xl transition">
+
+                <svg viewBox="0 0 24 24"
+                    class="size-[23px]"
+                    fill="none"
+                    stroke="#94A3B8"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+
+                </svg>
+
+                <span class="text-[10px] font-medium text-slate-400">
+                    علاقه‌مندی
+                </span>
+
+            </div>
+
+
+            <!-- QR Scanner -->
+            <div
+                class="flex-1 h-[58px] flex justify-center items-center relative cursor-pointer"
+                onclick="scanQr('open')">
+
+                <div id="qrIcon"
+                    class="absolute -top-[28px] flex flex-col items-center gap-1.5">
+
+                    <div
+                        class="size-[56px] rounded-full
+                               bg-[#e4063c]
+                               border-[5px] border-white
+                               shadow-[0_5px_18px_rgba(228,6,60,0.30)]
+                               flex items-center justify-center
+                               transition-all duration-200">
+
+                        <svg viewBox="0 0 24 24"
+                            class="size-[23px]"
+                            fill="none"
+                            stroke="white"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="7" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <path d="M14 14h3v3h-3zM20 14v2M14 20h2M20 20v1" />
+
+                        </svg>
+
+                    </div>
+
+                    <span class="text-[10px] font-bold text-[#e4063c]">
+                        اسکنر
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- سفارشات -->
+            <div
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5 cursor-pointer relative rounded-2xl transition"
+                @if (Route::is('client.menu') && Auth::check() && isset($orders) && count($orders))
+                    onclick="orders('open')"
+                @endif
+                id="orderLink">
+
+                @if (Route::is('client.menu'))
+                    <span
+                        class="absolute top-2 right-1/2 translate-x-1/2 size-1.5 rounded-full bg-[#e4063c]
+                        {{ Auth::check() && isset($orders) && count($orders) ? 'scale-100' : 'scale-0' }}">
+                    </span>
+                @endif
+
+                <svg viewBox="0 0 24 24"
+                    class="size-[23px]"
+                    fill="none"
+                    stroke="#94A3B8"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M6 3h12v18l-2-1.5L12 21l-4-1.5L6 21z" />
+                    <path d="M9 8h6M9 12h6M9 16h3" />
+
+                </svg>
+
+                <span class="text-[10px] font-medium text-slate-400">
+                    سفارشات
+                </span>
+
+            </div>
+
+
+            <!-- داشبورد -->
+            <a href="{{ route('User.profile') }}"
+                id="userIcon"
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5 relative cursor-pointer rounded-2xl transition">
+
+                <svg viewBox="0 0 24 24"
+                    class="size-[23px]"
+                    fill="none"
+                    stroke="{{ Route::is('User.profile') ? '#e4063c' : '#94A3B8' }}"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <rect x="3" y="3" width="8" height="8" rx="1.5" />
+                    <rect x="13" y="3" width="8" height="5" rx="1.5" />
+                    <rect x="13" y="10" width="8" height="11" rx="1.5" />
+                    <rect x="3" y="13" width="8" height="8" rx="1.5" />
+
+                </svg>
+
+                <span class="text-[10px] font-medium {{ Route::is('User.profile') ? 'text-[#e4063c] font-bold' : 'text-slate-400' }}">
+                    داشبورد
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Desktop Footer -->
+<footer dir="rtl" class="hidden lg:block bg-[#101b35] text-white">
+
+    <div class="max-w-[1320px] mx-auto px-6 xl:px-10 py-14">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            <!-- Brand -->
+            <div>
+
+                <div class="flex items-center gap-3 mb-5">
+
+                    <div class="size-11 rounded-xl bg-[#e4063c] flex items-center justify-center">
+
+                        <svg class="size-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12h18M5 12l2-6h10l2 6M5 12l-2 5h18l-2-5" />
+                            <circle cx="7" cy="17" r="2" />
+                            <circle cx="17" cy="17" r="2" />
+                        </svg>
+
+                    </div>
+
+                    <h2 class="text-2xl font-black">
+                        KADILAC
+                    </h2>
+
+                </div>
+
+                <p class="text-sm leading-8 text-slate-300">
+                    کادیلاک، همراه شما در دنیای خودرو.
+                    بستری برای خرید و فروش خودرو و دسترسی آسان به قطعات موردنیاز.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div>
+
+                <h3 class="font-extrabold text-base mb-6">
+                    دسترسی سریع
+                </h3>
+
+                <ul class="space-y-4 text-sm text-slate-300">
+
+                    <li>
+                        <a href="{{ route('home') }}" class="hover:text-[#e4063c] transition">
+                            صفحه اصلی
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('User.profile') }}" class="hover:text-[#e4063c] transition">
+                            حساب کاربری
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Services -->
+            <div>
+
+                <h3 class="font-extrabold text-base mb-6">
+                    خدمات کادیلاک
+                </h3>
+
+                <ul class="space-y-4 text-sm text-slate-300">
+
+                    <li>خرید و فروش خودرو</li>
+                    <li>معرفی خودروها</li>
+                    <li>فروش قطعات خودرو</li>
+                    <li>ثبت آگهی خودرو</li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Contact -->
+            <div>
+
+                <h3 class="font-extrabold text-base mb-6">
+                    همراه کادیلاک باشید
+                </h3>
+
+                <p class="text-sm leading-8 text-slate-300">
+                    با کادیلاک، انتخاب خودرو و قطعات موردنیازت ساده‌تر از همیشه خواهد بود.
+                </p>
+
+                <div class="mt-5 flex items-center gap-2">
+
+                    <span class="size-2 rounded-full bg-[#e4063c]"></span>
+
+                    <span class="text-xs text-slate-400">
+                        همیشه همراه شما
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom -->
+        <div
+            class="border-t border-white/10 mt-12 pt-6
+                   flex flex-col sm:flex-row items-center justify-between gap-4
+                   text-xs text-slate-400">
+
+            <span>
+                © تمامی حقوق برای کادیلاک محفوظ است.
+            </span>
+
+            <span>
+                ساخته شده با ❤️ برای علاقه‌مندان خودرو
+            </span>
+
+        </div>
+
+    </div>
+
 </footer>

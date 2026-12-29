@@ -30,10 +30,10 @@ class YearOfManufactureController extends Controller
     }
     public function index(){
         $year_of_manufactures = year_of_manufacture::all();
-        return view('admin.year_of_manufacture.list' , ['year_of_manufactures' => $year_of_manufactures]);
+        return view('admin.yaer_of_manufacture.list' , ['year_of_manufactures' => $year_of_manufactures]);
     }
     public function edit(year_of_manufacture $year_of_manufacture){
-        return view('admin.year_of_manufacture.edit' , ['year_of_manufacture' => $year_of_manufacture]); 
+        return view('admin.yaer_of_manufacture.edit' , ['year_of_manufacture' => $year_of_manufacture]); 
     }
     public function update(Request $request){
         $year_of_manufacture = year_of_manufacture::find($request->id);

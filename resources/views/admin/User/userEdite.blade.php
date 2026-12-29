@@ -1,272 +1,668 @@
+
+
 @extends("dashbord")
 @section("content2")
 
-<div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 py-10 px-4">
-    <div class="max-w-3xl mx-auto">
+<style>
+    @keyframes toastEnter {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
 
-        {{-- ===== Header ===== --}}
-        <div class="mb-8 text-center">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl 
-                        bg-gradient-to-br from-amber-500 to-orange-600 mb-3 
-                        shadow-lg shadow-amber-300/50">
-                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-                </svg>
-            </div>
-            <h1 class="text-3xl font-bold text-slate-800 mb-2">ویرایش کاربر</h1>
-            <p class="text-slate-500 text-sm">
-                اطلاعات کاربر <span class="font-semibold text-indigo-600">{{ $user->name }} {{ $user->family }}</span> را ویرایش کنید
-            </p>
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes toastLeave {
+        from {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        to {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+    }
+
+    .toast-enter {
+        animation: toastEnter 0.45s ease-out forwards;
+    }
+
+    .toast-leave {
+        animation: toastLeave 0.45s ease-in forwards;
+    }
+</style>
+
+
+{{-- Toast --}}
+<div id="toastMessage"
+    class="hidden fixed top-5 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2
+    z-[999999] sm:w-[420px] rounded-xl border bg-white p-4 shadow-2xl">
+
+    <div class="flex items-center gap-3">
+
+        <div id="toastIcon"
+            class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center">
+
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="2.5" d="M5 13l4 4L19 7" />
+            </svg>
+
         </div>
 
-        {{-- ===== Success Message ===== --}}
-        @if (session('success'))
-            <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 
-                        text-emerald-700 text-sm flex items-center gap-2">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                {{ session('success') }}
-            </div>
-        @endif
+        <div class="flex-1 min-w-0">
+            <p id="toastTitle" class="font-bold text-sm"></p>
 
-        {{-- ===== Form Card ===== --}}
-        <form action="{{ route('User.update') }}" method="POST" enctype="multipart/form-data"
-              class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 p-6 md:p-8 space-y-6">
+            <p id="toastText" class="text-sm mt-1 text-slate-500 break-words"></p>
+        </div>
+
+        <button type="button" onclick="hideToast()"
+            class="text-slate-400 hover:text-slate-700 transition">
+
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+
+        </button>
+
+    </div>
+
+    {{-- Progress --}}
+    <div class="absolute bottom-0 right-0 left-0 h-1 overflow-hidden rounded-b-xl bg-slate-100">
+
+        <div id="toastProgress"
+            class="h-full w-full transition-all duration-[4000ms] ease-linear">
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="min-h-screen bg-[#f5f6fb] py-8 px-4" dir="rtl">
+
+    <div class="max-w-3xl mx-auto">
+
+        {{-- Header --}}
+        <div class="mb-7">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-12 h-12 rounded-2xl bg-[#e4063c]/10 flex items-center justify-center">
+
+                    <svg class="w-6 h-6 text-[#e4063c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h1 class="text-xl md:text-2xl font-bold text-[#0d101c]">
+                        ویرایش کاربر
+                    </h1>
+
+                    <p class="text-sm text-[#9295a3] mt-1">
+                        ویرایش اطلاعات حساب کاربری
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {{-- Breadcrumb --}}
+        <div class="flex flex-wrap items-center gap-2 text-sm text-[#9295a3] mb-5">
+
+            <span>داشبورد</span>
+            <span>/</span>
+            <span>مدیریت کاربران</span>
+            <span>/</span>
+            <span class="text-[#e4063c] font-bold">ویرایش کاربر</span>
+
+        </div>
+
+
+        {{-- Form Card --}}
+        <form action="{{ route('User.update') }}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="bg-white rounded-2xl border border-[#e7e7eb] shadow-sm overflow-hidden">
+
             @csrf
 
             <input type="hidden" name="id" value="{{ $user->id }}">
 
-            {{-- Image Upload --}}
-            <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-2">تصویر پروفایل</label>
-                <label class="flex flex-col items-center justify-center w-full h-40 
-                              border-2 border-dashed border-slate-300 rounded-xl 
-                              bg-slate-50 cursor-pointer transition-all duration-200
-                              hover:border-indigo-400 hover:bg-indigo-50/50 relative overflow-hidden">
 
-                    @if ($user->img)
-                        <img src="{{ asset('storage/' . $user->img) }}" alt="{{ $user->name }}"
-                             class="absolute inset-0 w-full h-full object-contain p-2">
-                        <div class="absolute inset-0 bg-black/0 hover:bg-black/40 
-                                    flex items-center justify-center opacity-0 hover:opacity-100 
-                                    transition-all duration-200">
-                            <span class="text-white font-semibold text-sm">تغییر تصویر</span>
-                        </div>
-                    @else
-                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
-                            <svg class="w-10 h-10 mb-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
-                            </svg>
-                            <p class="text-sm text-slate-500">
-                                <span class="font-semibold text-indigo-600">کلیک کنید</span> یا فایل را بکشید
-                            </p>
-                            <p class="text-xs text-slate-400 mt-1">PNG, JPG (حداکثر 2MB)</p>
-                        </div>
-                    @endif
+            {{-- Card Header --}}
+            <div class="px-5 md:px-7 py-5 border-b border-[#eeeeF2]">
 
-                    <input type="file" name="img" class="hidden">
-                </label>
-                @error('img')
-                    <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
-                @enderror
+                <h2 class="font-bold text-[#0d101c]">
+                    اطلاعات کاربر
+                </h2>
+
+                <p class="text-xs text-[#9295a3] mt-1">
+                    اطلاعات موردنظر را تغییر دهید و ذخیره کنید.
+                </p>
+
             </div>
 
-            {{-- Grid Fields --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                {{-- Name --}}
-                <div>
-                    <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">نام</label>
-                    <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}"
-                           placeholder="مثلاً: علی"
-                           class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 
-                                  bg-slate-50 text-slate-800 placeholder-slate-400
-                                  focus:outline-none focus:border-indigo-500 focus:bg-white 
-                                  focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
-                    @error('name')
-                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
-                    @enderror
-                </div>
+            <div class="p-5 md:p-7 space-y-6">
 
-                {{-- Family --}}
-                <div>
-                    <label for="family" class="block text-sm font-semibold text-slate-700 mb-2">نام خانوادگی</label>
-                    <input type="text" id="family" name="family" value="{{ old('family', $user->family) }}"
-                           placeholder="مثلاً: محمدی"
-                           class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 
-                                  bg-slate-50 text-slate-800 placeholder-slate-400
-                                  focus:outline-none focus:border-indigo-500 focus:bg-white 
-                                  focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
-                    @error('family')
-                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
-                    @enderror
-                </div>
 
-                {{-- Phone Number --}}
+                {{-- Profile Image --}}
                 <div>
-                    <label for="phoneNumber" class="block text-sm font-semibold text-slate-700 mb-2">
-                        شماره موبایل
+
+                    <label class="block text-sm font-semibold text-[#263746] mb-3">
+                        تصویر پروفایل
                     </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                            </svg>
-                        </span>
-                        <input type="tel" id="phoneNumber" name="phoneNumber" 
-                               value="{{ old('phoneNumber', $user->phoneNumber) }}"
-                               placeholder="09123456789" dir="ltr"
-                               class="w-full pr-11 pl-4 py-3 rounded-xl border-2 border-slate-200 
-                                      bg-slate-50 text-slate-800 placeholder-slate-400
-                                      focus:outline-none focus:border-indigo-500 focus:bg-white 
-                                      focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
-                    </div>
-                    @error('phoneNumber')
-                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
-                    @enderror
-                </div>
 
-                {{-- National Code --}}
-                <div>
-                    <label for="nationalCode" class="block text-sm font-semibold text-slate-700 mb-2">کد ملی</label>
-                    <input type="text" id="nationalCode" name="nationalCode" 
-                           value="{{ old('nationalCode', $user->nationalCode) }}"
-                           placeholder="xxxxxxxxxx" dir="ltr" maxlength="10"
-                           class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 
-                                  bg-slate-50 text-slate-800 placeholder-slate-400
-                                  focus:outline-none focus:border-indigo-500 focus:bg-white 
-                                  focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
-                    @error('nationalCode')
-                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
-                    @enderror
-                </div>
+                    <label class="relative flex flex-col items-center justify-center
+                        w-full h-44 rounded-2xl border-2 border-dashed
+                        border-[#e7e7eb] bg-[#fafafd] cursor-pointer
+                        hover:border-[#e4063c] hover:bg-[#fff8fa]
+                        transition-all overflow-hidden group">
 
-                {{-- Email --}}
-                <div class="md:col-span-2">
-                    <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">ایمیل</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                            </svg>
-                        </span>
-                        <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}"
-                               placeholder="example@email.com" dir="ltr"
-                               class="w-full pr-11 pl-4 py-3 rounded-xl border-2 border-slate-200 
-                                      bg-slate-50 text-slate-800 placeholder-slate-400
-                                      focus:outline-none focus:border-indigo-500 focus:bg-white 
-                                      focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
-                    </div>
-                    @error('email')
-                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
-                    @enderror
-                </div>
+                        @if ($user->img)
 
-                {{-- Password --}}
-                <div class="md:col-span-2">
-                    <label for="password" class="block text-sm font-semibold text-slate-700 mb-2">
-                        رمز عبور
-                        <span class="text-xs font-normal text-slate-400">(اختیاری)</span>
+                            <img src="{{ asset('storage/' . $user->img) }}"
+                                alt="{{ $user->name }}"
+                                class="absolute inset-0 w-full h-full object-contain p-3">
+
+                            <div class="absolute inset-0 bg-black/40 opacity-0
+                                group-hover:opacity-100 flex items-center
+                                justify-center transition-all">
+
+                                <span class="text-white text-sm font-semibold">
+                                    تغییر تصویر
+                                </span>
+
+                            </div>
+
+                        @else
+
+                            <div class="flex flex-col items-center">
+
+                                <div class="w-12 h-12 rounded-xl bg-[#e4063c]/10
+                                    flex items-center justify-center mb-3">
+
+                                    <svg class="w-6 h-6 text-[#e4063c]" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <p class="text-sm text-[#263746]">
+
+                                    <span class="font-bold text-[#e4063c]">
+                                        انتخاب تصویر
+                                    </span>
+
+                                    یا فایل را اینجا بکشید
+
+                                </p>
+
+                                <p class="text-xs text-[#9295a3] mt-2">
+                                    PNG و JPG - حداکثر 2MB
+                                </p>
+
+                            </div>
+
+                        @endif
+
+                        <input type="file" name="img"
+                            accept="image/png,image/jpeg" class="hidden">
+
                     </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                            </svg>
-                        </span>
-                        <input type="password" id="password" name="password" 
-                               placeholder="در صورت تمایل پر کنید" dir="ltr"
-                               class="w-full pr-11 pl-4 py-3 rounded-xl border-2 border-slate-200 
-                                      bg-slate-50 text-slate-800 placeholder-slate-400
-                                      focus:outline-none focus:border-indigo-500 focus:bg-white 
-                                      focus:ring-4 focus:ring-indigo-100 transition-all duration-200">
-                        {{-- Toggle Password Visibility --}}
-                        <button type="button" onclick="togglePassword('password', this)"
-                                class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 
-                                       hover:text-indigo-600 transition-colors">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                            </svg>
-                        </button>
-                    </div>
-                    <p class="text-xs text-slate-400 mt-1.5">
-                        اگر نمی‌خواهید رمز را تغییر دهید، این فیلد را خالی بگذارید.
-                    </p>
-                    @error('password')
-                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+
+                    @error('img')
+                        <p class="text-red-500 text-xs mt-2">{{ $message }}</p>
                     @enderror
+
                 </div>
 
-                {{-- Role --}}
-                <div class="md:col-span-2">
-                    <label for="role" class="block text-sm font-semibold text-slate-700 mb-2">نقش</label>
-                    <div class="relative">
-                        <select name="role" id="role"
-                                class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 
-                                       bg-slate-50 text-slate-800 appearance-none
-                                       focus:outline-none focus:border-indigo-500 focus:bg-white 
-                                       focus:ring-4 focus:ring-indigo-100 transition-all duration-200
-                                       cursor-pointer">
-                            @foreach ($roles as $role)
-                                <option value="{{ $role->id }}"
-                                    {{ old('role', $user->role_id) == $role->id ? 'selected' : '' }}>
-                                    {{ $role->title }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-slate-400">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
+
+                <div class="border-t border-[#eeeeF2]"></div>
+
+
+                {{-- Name and Family --}}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+
+                    {{-- Name --}}
+                    <div>
+
+                        <label for="name" class="block text-sm font-semibold text-[#263746] mb-2">
+                            نام
+                        </label>
+
+                        <input type="text" id="name" name="name"
+                            value="{{ old('name', $user->name) }}"
+                            placeholder="مثلاً: علی"
+                            class="w-full px-4 py-3 rounded-xl border border-[#e7e7eb]
+                            bg-[#f7f8fc] text-[#0d101c] text-sm
+                            placeholder:text-[#b2b4bf]
+                            outline-none focus:bg-white focus:border-[#e4063c]
+                            focus:ring-4 focus:ring-[#e4063c]/10 transition-all">
+
+                        @error('name')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
+
+                    </div>
+
+
+                    {{-- Family --}}
+                    <div>
+
+                        <label for="family" class="block text-sm font-semibold text-[#263746] mb-2">
+                            نام خانوادگی
+                        </label>
+
+                        <input type="text" id="family" name="family"
+                            value="{{ old('family', $user->family) }}"
+                            placeholder="مثلاً: محمدی"
+                            class="w-full px-4 py-3 rounded-xl border border-[#e7e7eb]
+                            bg-[#f7f8fc] text-[#0d101c] text-sm
+                            placeholder:text-[#b2b4bf]
+                            outline-none focus:bg-white focus:border-[#e4063c]
+                            focus:ring-4 focus:ring-[#e4063c]/10 transition-all">
+
+                        @error('family')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
+
+                    </div>
+
+
+                    {{-- Phone --}}
+                    <div>
+
+                        <label for="phoneNumber" class="block text-sm font-semibold text-[#263746] mb-2">
+                            شماره موبایل
+                        </label>
+
+                        <div class="relative">
+
+                            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-[#9295a3]">
+
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+
+                                </svg>
+
+                            </span>
+
+                            <input type="tel" id="phoneNumber" name="phoneNumber"
+                                value="{{ old('phoneNumber', $user->phoneNumber) }}"
+                                placeholder="09123456789" dir="ltr"
+                                class="w-full pr-11 pl-4 py-3 rounded-xl border border-[#e7e7eb]
+                                bg-[#f7f8fc] text-[#0d101c] text-sm
+                                placeholder:text-[#b2b4bf]
+                                outline-none focus:bg-white focus:border-[#e4063c]
+                                focus:ring-4 focus:ring-[#e4063c]/10 transition-all">
+
                         </div>
+
+                        @error('phoneNumber')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
+
                     </div>
-                    @error('role')
-                        <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
-                    @enderror
+
+
+                    {{-- National Code --}}
+                    <div>
+
+                        <label for="nationalCode" class="block text-sm font-semibold text-[#263746] mb-2">
+                            کد ملی
+                        </label>
+
+                        <input type="text" id="nationalCode" name="nationalCode"
+                            value="{{ old('nationalCode', $user->nationalCode) }}"
+                            placeholder="xxxxxxxxxx" dir="ltr" maxlength="10"
+                            class="w-full px-4 py-3 rounded-xl border border-[#e7e7eb]
+                            bg-[#f7f8fc] text-[#0d101c] text-sm
+                            placeholder:text-[#b2b4bf]
+                            outline-none focus:bg-white focus:border-[#e4063c]
+                            focus:ring-4 focus:ring-[#e4063c]/10 transition-all">
+
+                        @error('nationalCode')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
+
+                    </div>
+
+
+                    {{-- Email --}}
+                    <div class="md:col-span-2">
+
+                        <label for="email" class="block text-sm font-semibold text-[#263746] mb-2">
+                            ایمیل
+                        </label>
+
+                        <div class="relative">
+
+                            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-[#9295a3]">
+
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+
+                                </svg>
+
+                            </span>
+
+                            <input type="email" id="email" name="email"
+                                value="{{ old('email', $user->email) }}"
+                                placeholder="example@email.com" dir="ltr"
+                                class="w-full pr-11 pl-4 py-3 rounded-xl border border-[#e7e7eb]
+                                bg-[#f7f8fc] text-[#0d101c] text-sm
+                                placeholder:text-[#b2b4bf]
+                                outline-none focus:bg-white focus:border-[#e4063c]
+                                focus:ring-4 focus:ring-[#e4063c]/10 transition-all">
+
+                        </div>
+
+                        @error('email')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
+
+                    </div>
+
+
+                    {{-- Password --}}
+                    <div class="md:col-span-2">
+
+                        <label for="password" class="block text-sm font-semibold text-[#263746] mb-2">
+
+                            رمز عبور
+
+                            <span class="text-xs font-normal text-[#9295a3]">
+                                (اختیاری)
+                            </span>
+
+                        </label>
+
+                        <div class="relative">
+
+                            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-[#9295a3]">
+
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+
+                                </svg>
+
+                            </span>
+
+                            <input type="password" id="password" name="password"
+                                placeholder="در صورت تمایل پر کنید" dir="ltr"
+                                class="w-full pr-11 pl-12 py-3 rounded-xl border border-[#e7e7eb]
+                                bg-[#f7f8fc] text-[#0d101c] text-sm
+                                placeholder:text-[#b2b4bf]
+                                outline-none focus:bg-white focus:border-[#e4063c]
+                                focus:ring-4 focus:ring-[#e4063c]/10 transition-all">
+
+                            <button type="button"
+                                onclick="togglePassword('password', this)"
+                                class="absolute inset-y-0 left-0 flex items-center pl-3
+                                text-[#9295a3] hover:text-[#e4063c] transition-colors">
+
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                        <p class="text-xs text-[#9295a3] mt-2">
+                            اگر نمی‌خواهید رمز عبور تغییر کند، این فیلد را خالی بگذارید.
+                        </p>
+
+                        @error('password')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
+
+                    </div>
+
+
+                    {{-- Role --}}
+                    <div class="md:col-span-2">
+
+                        <label for="role" class="block text-sm font-semibold text-[#263746] mb-2">
+                            نقش کاربر
+                        </label>
+
+                        <div class="relative">
+
+                            <select name="role" id="role"
+                                class="w-full appearance-none px-4 py-3 rounded-xl
+                                border border-[#e7e7eb] bg-[#f7f8fc]
+                                text-[#0d101c] text-sm cursor-pointer
+                                outline-none focus:bg-white focus:border-[#e4063c]
+                                focus:ring-4 focus:ring-[#e4063c]/10 transition-all">
+
+                                @foreach ($roles as $role)
+
+                                    <option value="{{ $role->id }}"
+                                        {{ old('role', $user->role_id) == $role->id ? 'selected' : '' }}>
+
+                                        {{ $role->title }}
+
+                                    </option>
+
+                                @endforeach
+
+                            </select>
+
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-[#9295a3]">
+
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2" d="M19 9l-7 7-7-7"/>
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        @error('role')
+                            <p class="text-red-500 text-xs mt-1.5">{{ $message }}</p>
+                        @enderror
+
+                    </div>
+
                 </div>
+
+
+                {{-- Footer Buttons --}}
+                <div class="px-5 md:px-7 py-5 bg-[#fafafd] border-t border-[#eeeeF2]
+                    flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+
+                    <a href="{{ url()->previous() }}"
+                        class="w-full sm:w-auto px-7 py-3 rounded-xl border border-[#e7e7eb]
+                        bg-white text-[#263746] text-sm font-semibold text-center
+                        hover:bg-[#f5f6fb] transition-all">
+
+                        انصراف
+
+                    </a>
+
+                    <button type="submit"
+                        class="w-full sm:w-auto px-9 py-3 rounded-xl
+                        bg-[#e4063c] text-white text-sm font-bold
+                        hover:bg-[#c90034] shadow-lg shadow-[#e4063c]/20
+                        transition-all active:scale-[0.98]">
+
+                        ذخیره تغییرات
+
+                    </button>
+
+                </div>
+
             </div>
 
-            {{-- Submit Buttons --}}
-            <div class="flex flex-col-reverse md:flex-row md:justify-end gap-3 pt-4 border-t border-slate-100">
-                <a href="{{ url()->previous() }}"
-                   class="w-full md:w-auto md:px-6 py-3 rounded-xl 
-                          border-2 border-slate-200 text-slate-600 font-semibold text-center
-                          hover:bg-slate-50 hover:border-slate-300
-                          transition-all duration-200">
-                    انصراف
-                </a>
-                <button type="submit"
-                        class="w-full md:w-auto md:px-10 py-3 rounded-xl 
-                               bg-gradient-to-r from-amber-500 to-orange-600 
-                               text-white font-semibold shadow-lg shadow-amber-300/50
-                               hover:from-amber-600 hover:to-orange-700 
-                               hover:shadow-amber-400/60 hover:-translate-y-0.5
-                               active:translate-y-0 active:shadow-md
-                               transition-all duration-200">
-                    ذخیره تغییرات
-                </button>
-            </div>
         </form>
+
     </div>
+
 </div>
 
-{{-- Toggle Password Script --}}
+
 <script>
-    function togglePassword(fieldId, btn) {
-        const input = document.getElementById(fieldId);
-        input.type = input.type === 'password' ? 'text' : 'password';
-        btn.classList.toggle('text-indigo-600');
+
+    // Toast
+    let toastTimer;
+
+    let toast = document.getElementById("toastMessage");
+
+    let toastProgress = document.getElementById("toastProgress");
+
+    document.body.appendChild(toast);
+
+
+    function showToast(message, type = "error") {
+
+        let title = document.getElementById("toastTitle");
+
+        let text = document.getElementById("toastText");
+
+        let icon = document.getElementById("toastIcon");
+
+        clearTimeout(toastTimer);
+
+        toast.classList.remove("hidden", "toast-leave");
+
+        toast.classList.add("toast-enter");
+
+        text.innerText = message;
+
+
+        if (type === "success") {
+
+            title.innerText = "عملیات موفق";
+
+            toast.classList.remove("border-red-200");
+
+            toast.classList.add("border-emerald-200");
+
+            icon.className = "w-10 h-10 shrink-0 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center";
+
+            toastProgress.className = "h-full w-full bg-emerald-500 transition-all duration-[4000ms] ease-linear";
+
+        } else {
+
+            title.innerText = "خطا";
+
+            toast.classList.remove("border-emerald-200");
+
+            toast.classList.add("border-red-200");
+
+            icon.className = "w-10 h-10 shrink-0 rounded-full bg-red-100 text-red-600 flex items-center justify-center";
+
+            toastProgress.className = "h-full w-full bg-red-500 transition-all duration-[4000ms] ease-linear";
+
+        }
+
+
+        toastProgress.style.transition = "none";
+
+        toastProgress.style.width = "100%";
+
+
+        setTimeout(function () {
+
+            toastProgress.style.transition = "width 4s linear";
+
+            toastProgress.style.width = "0%";
+
+        }, 50);
+
+
+        toastTimer = setTimeout(hideToast, 4000);
+
     }
+
+
+    function hideToast() {
+
+        clearTimeout(toastTimer);
+
+        if (toast.classList.contains("hidden")) {
+            return;
+        }
+
+        toast.classList.remove("toast-enter");
+
+        toast.classList.add("toast-leave");
+
+        setTimeout(function () {
+
+            toast.classList.add("hidden");
+
+            toast.classList.remove("toast-leave");
+
+        }, 450);
+
+    }
+
+
+    // نمایش و مخفی کردن رمز عبور
+    function togglePassword(fieldId, btn) {
+
+        const input = document.getElementById(fieldId);
+
+        input.type = input.type === 'password' ? 'text' : 'password';
+
+        btn.classList.toggle('text-[#e4063c]');
+
+    }
+
+
+    // پیام موفقیت لاراول
+    @if(session('success'))
+
+        showToast(@json(session('success')), "success");
+
+    @endif
+
+
+    // پیام خطای اعتبارسنجی لاراول
+    @if($errors->any())
+
+        showToast(@json($errors->first()), "error");
+
+    @endif
+
 </script>
 
 @endsection

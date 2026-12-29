@@ -1,367 +1,330 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+@extends("dashbord")
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section("content2")
 
-    <script src="{{asset('assets/js/tailwind.js')}}"></script>
-    <script src="{{asset('assets/js/jquery.js')}}"></script>
+<div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-8 sm:px-6 lg:px-8">
 
-    <title>ثبت برند خودرو</title>
-</head>
+    <main class="mx-auto max-w-3xl">
 
-<body class="bg-[#f5f6fb] text-slate-800 min-h-screen">
+        {{-- عنوان صفحه --}}
+        <div class="mb-7">
+            <div class="flex items-center gap-4">
 
-    <main class="max-w-6xl mx-auto px-4 py-10">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#fff0f3] text-[#e4063c]">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                              d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/>
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                              d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
 
-        <!-- عنوان صفحه -->
-        <div class="mb-8 text-center">
-
-            <div class="w-20 h-20 rounded-full border-2 border-dashed border-slate-300 bg-white flex items-center justify-center mx-auto mb-4">
-
-                <svg class="w-10 h-10 text-[#d20b40]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                        d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z" />
-                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                        d="m9 12 2 2 4-4" />
-                </svg>
+                <div>
+                    <h1 class="text-xl font-extrabold text-[#0d101c] sm:text-2xl">
+                        ثبت برند خودرو
+                    </h1>
+                    <p class="mt-2 text-sm text-[#9295a3]">
+                        اطلاعات برند جدید خودرو را وارد کنید.
+                    </p>
+                </div>
 
             </div>
-
-            <h1 class="text-2xl font-black text-slate-900">
-                ثبت اطلاعات برند خودرو
-            </h1>
-
-            <p class="text-sm text-slate-500 mt-3">
-                لطفاً اطلاعات برند جدید خودرو را وارد کنید
-            </p>
-
         </div>
 
-
-        <!-- فرم اصلی -->
-        <form action="{{route('brand.store')}}"
-            class="bg-white rounded-[25px] border border-slate-100 shadow-sm p-5 md:p-8 flex flex-col gap-6"
-            method="post" enctype="multipart/form-data">
+        {{-- فرم اصلی --}}
+        <form action="{{ route('brand.store') }}"
+              method="post"
+              enctype="multipart/form-data"
+              class="overflow-hidden rounded-2xl border border-[#e7e7eb] bg-white shadow-sm">
 
             @csrf
 
+            <div class="space-y-7 p-5 sm:p-7">
 
-            <!-- عنوان فرم -->
-            <div class="border-b border-slate-100 pb-5">
-
-                <h2 class="text-xl font-black text-slate-900">
-                    اطلاعات برند خودرو
-                </h2>
-
-                <p class="text-sm text-slate-400 mt-2">
-                    مشخصات برند جدید را در فرم زیر وارد کنید.
-                </p>
-
-            </div>
-
-
-            <!-- نام برند -->
-            <div>
-
-                <label for="title" class="block text-sm font-bold mb-3">
-                    نام برند <span class="text-[#d20b40]">*</span>
-                </label>
-
-                <div class="relative">
-
-                    <input
-                        class="w-full h-14 rounded-xl border border-slate-200 bg-[#f7f8fc] px-12 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100"
-                        type="text"
-                        name="title"
-                        id="title"
-                        placeholder="نام برند خودرو را وارد کنید"
-                        required>
-
-                    <svg class="w-5 h-5 absolute right-4 top-4 text-slate-500"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                            d="M7 7h10M7 12h10M7 17h6" />
-
-                    </svg>
-
+                {{-- عنوان فرم --}}
+                <div class="border-b border-[#e7e7eb] pb-5">
+                    <h2 class="text-lg font-bold text-[#0d101c]">
+                        اطلاعات برند
+                    </h2>
+                    <p class="mt-2 text-xs text-[#9295a3]">
+                        موارد ستاره‌دار را حتماً تکمیل کنید.
+                    </p>
                 </div>
 
-            </div>
+                {{-- نام برند --}}
+                <div>
+                    <label for="title" class="mb-2 block text-sm font-bold text-[#263746]">
+                        نام برند
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
 
+                    <div class="relative">
+                        <input
+                            type="text"
+                            name="title"
+                            id="title"
+                            value="{{ old('title') }}"
+                            placeholder="نام برند خودرو را وارد کنید"
+                            required
+                            class="h-12 w-full rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] px-12 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-[#e4063c]/10">
 
-            <!-- توضیحات برند -->
-            <div>
+                        <svg class="absolute right-4 top-3.5 h-5 w-5 text-[#9295a3]"
+                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                  d="M7 7h10M7 12h10M7 17h6"/>
+                        </svg>
+                    </div>
 
-                <label for="description" class="block text-sm font-bold mb-3">
-                    توضیحات برند <span class="text-[#d20b40]">*</span>
-                </label>
+                    @error('title')
+                        <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                <div class="relative">
+                {{-- توضیحات --}}
+                <div>
+                    <label for="description" class="mb-2 block text-sm font-bold text-[#263746]">
+                        توضیحات برند
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
 
                     <textarea
-                        class="w-full min-h-[130px] rounded-xl border border-slate-200 bg-[#f7f8fc] p-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#d20b40] focus:bg-white focus:ring-4 focus:ring-red-100 resize-y"
                         name="description"
                         id="description"
-                        placeholder="توضیحات مربوط به برند خودرو را وارد کنید"></textarea>
+                        placeholder="توضیحات مربوط به برند خودرو را وارد کنید"
+                        class="min-h-[130px] w-full resize-y rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] p-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-[#e4063c]/10">{{ old('description') }}</textarea>
 
+                    @error('description')
+                        <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
-            </div>
+                {{-- آپلود تصویر --}}
+                <div>
+                    <label class="mb-2 block text-sm font-bold text-[#263746]">
+                        تصویر برند
+                        <span class="text-[#e4063c]">*</span>
+                    </label>
 
+                    <label for="file"
+                           class="relative flex min-h-[190px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-[#e7e7eb] bg-[#f7f8fc] transition hover:border-[#e4063c] hover:bg-[#fff8fa]">
 
-            <!-- آپلود عکس -->
-            <div>
+                        <div id="upload_content" class="flex flex-col items-center px-4 py-7 text-center">
 
-                <label class="block text-sm font-bold mb-3">
-                    تصویر برند <span class="text-[#d20b40]">*</span>
-                </label>
+                            <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm">
+                                <svg class="h-7 w-7 text-[#e4063c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                          d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+                                </svg>
+                            </div>
 
-                <label for="file"
-                    class="relative flex flex-col items-center justify-center w-full min-h-[180px] rounded-xl border-2 border-dashed border-slate-200 bg-[#f7f8fc] hover:border-[#d20b40] hover:bg-red-50/30 transition duration-300 cursor-pointer overflow-hidden">
+                            <p class="text-sm font-bold text-[#263746]">
+                                برای انتخاب تصویر کلیک کنید
+                            </p>
 
-                    <!-- آیکون آپلود -->
-                    <div id="upload_content" class="flex flex-col items-center py-7">
+                            <p class="mt-2 text-xs text-[#9295a3]">
+                                یا تصویر را اینجا رها کنید
+                            </p>
 
-                        <div class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center mb-4">
-
-                            <svg class="w-7 h-7 text-[#d20b40]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                    d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
-
-                            </svg>
+                            <p class="mt-2 text-[11px] text-[#a5a7b1]">
+                                فرمت‌های مجاز: JPG ، PNG ، WEBP
+                            </p>
 
                         </div>
 
-                        <p class="text-sm font-bold text-slate-700">
-                            برای انتخاب عکس کلیک کنید
-                        </p>
+                        <img id="image_preview"
+                             class="my-4 hidden h-32 w-32 rounded-xl object-contain"
+                             alt="پیش نمایش تصویر برند">
 
-                        <p class="text-xs text-slate-400 mt-2">
-                            یا تصویر خود را اینجا رها کنید
-                        </p>
+                        <span id="image_name"
+                              class="mb-4 hidden text-xs text-[#9295a3]"></span>
 
-                    </div>
+                        <input
+                            type="file"
+                            name="file"
+                            id="file"
+                            accept="image/*"
+                            class="hidden"
+                            required>
+                    </label>
 
-
-                    <!-- پیش نمایش عکس -->
-                    <img id="image_preview"
-                        class="hidden w-32 h-32 object-contain rounded-xl my-4"
-                        alt="پیش نمایش تصویر برند">
-
-                    <span id="image_name" class="hidden text-sm text-slate-500 mb-4"></span>
-
-                    <input
-                        type="file"
-                        name="file"
-                        id="file"
-                        accept="image/*"
-                        class="hidden"
-                        required>
-
-                </label>
-
-            </div>
-
-
-            <!-- وضعیت ها -->
-            <div class="space-y-5">
-
-
-                <!-- فعال بودن -->
-                <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-5">
-
-                    <div>
-
-                        <label class="block text-sm font-bold">
-                            فعال شود <span class="text-[#d20b40]">*</span>
-                        </label>
-
-                        <p class="text-xs text-slate-400 mt-2">
-                            برند در سایت فعال باشد.
-                        </p>
-
-                    </div>
-
-                    <input type="hidden" name="is_active" id="is_active" value="0">
-
-                    <button type="button"
-                        data-switch="is_active"
-                        aria-pressed="false"
-                        class="relative w-12 h-7 rounded-full bg-slate-300 transition-all duration-300 shrink-0">
-
-                        <span class="absolute right-1 top-1 w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
-
-                    </button>
-
+                    @error('file')
+                        <p class="mt-2 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
+                {{-- تنظیمات برند --}}
+                <div class="rounded-xl border border-[#e7e7eb] bg-[#fafafd] p-4 sm:p-5">
 
-                <!-- نمایش در صفحه اول -->
-                <div class="flex items-center justify-between gap-4 pb-2">
+                    <h3 class="mb-5 text-sm font-bold text-[#0d101c]">
+                        تنظیمات نمایش برند
+                    </h3>
 
-                    <div>
+                    <div class="space-y-5">
 
-                        <label class="block text-sm font-bold">
-                            در صفحه اول دیده شود <span class="text-[#d20b40]">*</span>
-                        </label>
+                        {{-- فعال بودن --}}
+                        <div class="flex items-center justify-between gap-4 border-b border-[#e7e7eb] pb-5">
 
-                        <p class="text-xs text-slate-400 mt-2">
-                            این برند در صفحه اصلی سایت نمایش داده شود.
-                        </p>
+                            <div>
+                                <p class="text-sm font-bold text-[#263746]">
+                                    فعال بودن برند
+                                </p>
+                                <p class="mt-2 text-xs text-[#9295a3]">
+                                    برند در سایت فعال باشد.
+                                </p>
+                            </div>
+
+                            <input type="hidden" name="is_active" id="is_active" value="0">
+
+                            <button type="button"
+                                    data-switch="is_active"
+                                    aria-pressed="false"
+                                    class="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition-all duration-300">
+
+                                <span class="absolute right-1 top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
+
+                            </button>
+                        </div>
+
+                        {{-- نمایش صفحه اول --}}
+                        <div class="flex items-center justify-between gap-4">
+
+                            <div>
+                                <p class="text-sm font-bold text-[#263746]">
+                                    نمایش در صفحه اول
+                                </p>
+                                <p class="mt-2 text-xs text-[#9295a3]">
+                                    برند در صفحه اصلی سایت نمایش داده شود.
+                                </p>
+                            </div>
+
+                            <input type="hidden" name="show_in_home" id="show_in_home" value="0">
+
+                            <button type="button"
+                                    data-switch="show_in_home"
+                                    aria-pressed="false"
+                                    class="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition-all duration-300">
+
+                                <span class="absolute right-1 top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
+
+                            </button>
+                        </div>
 
                     </div>
-
-                    <input type="hidden" name="show_in_home" id="show_in_home" value="0">
-
-                    <button type="button"
-                        data-switch="show_in_home"
-                        aria-pressed="false"
-                        class="relative w-12 h-7 rounded-full bg-slate-300 transition-all duration-300 shrink-0">
-
-                        <span class="absolute right-1 top-1 w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-300"></span>
-
-                    </button>
-
                 </div>
 
             </div>
 
+            {{-- دکمه ثبت --}}
+            <div class="border-t border-[#e7e7eb] bg-[#fafafd] p-5 sm:px-7">
 
-            <!-- دکمه ثبت -->
-            <button type="submit"
-                class="w-full h-14 rounded-xl bg-gradient-to-l from-[#d9003b] to-[#ed174f] text-white font-bold text-base shadow-lg shadow-red-100 transition duration-300 hover:shadow-red-200 hover:-translate-y-1 active:scale-[0.99] flex items-center justify-center gap-3">
+                <button type="submit"
+                        class="flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#e4063c] text-sm font-bold text-white shadow-sm shadow-red-100 transition hover:-translate-y-0.5 hover:bg-[#c90034] active:scale-[0.99]">
 
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                              d="m5 12 4 4L19 6"/>
+                    </svg>
 
-                    <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        d="m5 12 4 4L19 6" />
+                    ثبت برند خودرو
 
-                </svg>
+                </button>
 
-                ثبت برند خودرو
-
-            </button>
-
+            </div>
 
         </form>
 
     </main>
 
+</div>
 
-    <!-- JavaScript -->
-    <script>
+{{-- JavaScript --}}
+<script>
+    // عملکرد سوییچ ها
+    const switches = document.querySelectorAll('[data-switch]');
 
-        // =========================
-        // عملکرد سوییچ ها
-        // =========================
+    switches.forEach((switchBtn) => {
 
-        const switches = document.querySelectorAll('[data-switch]');
+        switchBtn.addEventListener('click', () => {
 
-        switches.forEach((switchBtn) => {
+            const inputId = switchBtn.dataset.switch;
+            const input = document.getElementById(inputId);
 
-            switchBtn.addEventListener('click', () => {
+            const isActive = input.value === '1';
 
-                const inputId = switchBtn.dataset.switch;
+            input.value = isActive ? '0' : '1';
 
-                const input = document.getElementById(inputId);
+            const circle = switchBtn.querySelector('span');
 
-                const isActive = input.value === '1';
+            if (input.value === '1') {
 
-                input.value = isActive ? '0' : '1';
+                switchBtn.classList.remove('bg-slate-300');
+                switchBtn.classList.add('bg-[#e4063c]');
 
-                const circle = switchBtn.querySelector('span');
+                circle.classList.remove('right-1');
+                circle.classList.add('right-6');
 
-                if (input.value === '1') {
+                switchBtn.setAttribute('aria-pressed', 'true');
 
-                    switchBtn.classList.remove('bg-slate-300');
-                    switchBtn.classList.add('bg-[#d20b40]');
+            } else {
 
-                    circle.classList.remove('right-1');
-                    circle.classList.add('right-6');
+                switchBtn.classList.remove('bg-[#e4063c]');
+                switchBtn.classList.add('bg-slate-300');
 
-                    switchBtn.setAttribute('aria-pressed', 'true');
+                circle.classList.remove('right-6');
+                circle.classList.add('right-1');
 
-                } else {
-
-                    switchBtn.classList.remove('bg-[#d20b40]');
-                    switchBtn.classList.add('bg-slate-300');
-
-                    circle.classList.remove('right-6');
-                    circle.classList.add('right-1');
-
-                    switchBtn.setAttribute('aria-pressed', 'false');
-
-                }
-
-            });
-
-        });
-
-
-        // =========================
-        // پیش نمایش عکس
-        // =========================
-
-        const fileInput = document.getElementById('file');
-
-        const imagePreview = document.getElementById('image_preview');
-
-        const imageName = document.getElementById('image_name');
-
-        const uploadContent = document.getElementById('upload_content');
-
-
-        fileInput.addEventListener('change', () => {
-
-            const file = fileInput.files[0];
-
-            if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-
-                alert('لطفاً یک فایل تصویری انتخاب کنید.');
-
-                fileInput.value = '';
-
-                imagePreview.src = '';
-
-                imagePreview.classList.add('hidden');
-
-                imageName.classList.add('hidden');
-
-                uploadContent.classList.remove('hidden');
-
-                return;
+                switchBtn.setAttribute('aria-pressed', 'false');
 
             }
 
-            const reader = new FileReader();
-
-            reader.onload = (event) => {
-
-                imagePreview.src = event.target.result;
-
-                imagePreview.classList.remove('hidden');
-
-                imageName.textContent = file.name;
-
-                imageName.classList.remove('hidden');
-
-                uploadContent.classList.add('hidden');
-
-            };
-
-            reader.readAsDataURL(file);
-
         });
 
+    });
 
-    </script>
 
-</body>
-</html>
+    // پیش نمایش تصویر
+    const fileInput = document.getElementById('file');
+    const imagePreview = document.getElementById('image_preview');
+    const imageName = document.getElementById('image_name');
+    const uploadContent = document.getElementById('upload_content');
+
+    fileInput.addEventListener('change', () => {
+
+        const file = fileInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+
+            alert('لطفاً یک فایل تصویری انتخاب کنید.');
+
+            fileInput.value = '';
+            imagePreview.src = '';
+            imagePreview.classList.add('hidden');
+            imageName.classList.add('hidden');
+            uploadContent.classList.remove('hidden');
+
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = (event) => {
+
+            imagePreview.src = event.target.result;
+            imagePreview.classList.remove('hidden');
+
+            imageName.textContent = file.name;
+            imageName.classList.remove('hidden');
+
+            uploadContent.classList.add('hidden');
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+</script>
+
+@endsection
