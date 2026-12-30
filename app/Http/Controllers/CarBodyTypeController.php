@@ -25,10 +25,11 @@ class CarBodyTypeController extends Controller
             'show_in_home' => $request->show_in_home,
             'img_body' => $img_name
         ]);
+        return redirect()->back()->with("message", "با موفقیت ایجاد شد");
     }
     public function delete(car_body_type $car_body_type){
         $car_body_type->delete();
-        return to_route('car_body_type.index');
+        return redirect()->back()->with("message", "با موفقیت حذف شد");
     }
     public function index(){
         $car_body_types = car_body_type::all();
@@ -49,5 +50,6 @@ class CarBodyTypeController extends Controller
         $car_body_type->is_active = $request->is_active;
         $car_body_type->show_in_home = $request->show_in_home;
         $car_body_type->save();
+        return redirect()->back()->with("message", "با موفقیت آپدیت شد");
     }
 }

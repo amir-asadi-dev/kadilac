@@ -13,6 +13,18 @@ return new class extends Migration
     {
         Schema::create('notice_cars', function (Blueprint $table) {
             $table->id();
+            $table->string('brand');
+            $table->string('user_id');
+            $table->string('model');
+            $table->string('year');
+            $table->string('use_car');
+            $table->string('color_car');
+            $table->string('body_status');
+            $table->string('price');
+            $table->string('province');
+            $table->string('city');
+            $table->string('description')->nullable();
+            $table->string('type')->nullable();
             $table->timestamps();
         });
     }

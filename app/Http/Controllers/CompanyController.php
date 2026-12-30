@@ -25,10 +25,11 @@ class CompanyController extends Controller
             'show_in_home' => $request->show_in_home,
             'img_company' => $img_name
         ]);
-        dd($request->all());
+        return redirect()->back()->with("message", "با موفقیت ایجاد شد");
     }
     public function delete(company $company){
         $company->delete();
+        return redirect()->back()->with("message", "با موفقیت حذف شد");
     }
     public function index(){
         $companys = company::all();
@@ -50,5 +51,6 @@ class CompanyController extends Controller
         $company->is_active = $request->is_active;
         $company->show_in_home = $request->show_in_home;
         $company->save();
+        return redirect()->back()->with("message", "با موفقیت آپدیت شد");
     }
 }

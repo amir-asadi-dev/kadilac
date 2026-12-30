@@ -15,7 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('description')->nullable();
-            $table->string('img_body');
+            $table->string('img_country');
+            $table->string('is_active')->nullable();
+            $table->string('show_in_home')->nullable();
             $table->timestamps();
         });
     }

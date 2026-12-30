@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('car_body_types', function (Blueprint $table) {
             $table->id();
             $table->string('title');
+            $table->string('is_active')->nullable();
+            $table->string('show_in_home')->nullable();
             $table->timestamps();
         });
     }

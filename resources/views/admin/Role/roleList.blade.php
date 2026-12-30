@@ -1,7 +1,6 @@
 @extends("dashbord")
 
 @section("content2")
-
     <style>
         @keyframes toastEnter {
             from {
@@ -36,10 +35,8 @@
         }
     </style>
 
-
     {{-- Toast Message --}}
     @if(session("message"))
-
         <div id="toastMessage" class="fixed top-5 left-3 right-3 sm:left-1/2 sm:right-auto
                 sm:-translate-x-1/2 sm:w-[420px] z-[9999]
                 rounded-2xl bg-emerald-600 text-white
@@ -99,9 +96,7 @@
             </div>
 
         </div>
-
     @endif
-
 
     <div class="min-h-screen w-full bg-[#f5f6fb] px-3 py-6 sm:px-5 sm:py-8 pb-28 lg:pb-8" dir="rtl">
 
@@ -435,7 +430,6 @@
 
     </div>
 
-
     <script>
 
         // Toast Message
@@ -528,5 +522,4 @@
         });
 
     </script>
-
 @endsection

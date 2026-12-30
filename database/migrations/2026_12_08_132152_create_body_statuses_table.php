@@ -14,7 +14,9 @@ return new class extends Migration
         Schema::create('body_statuses', function (Blueprint $table) {
             $table->id();
             $table->string('title');
+            $table->string('color_car')->nullable();
             $table->string('summry')->nullable();
+            $table->string('interior_car')->nullable();
             $table->timestamps();
         });
     }
