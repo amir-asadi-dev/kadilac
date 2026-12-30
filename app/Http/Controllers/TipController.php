@@ -20,10 +20,12 @@ class TipController extends Controller
             'tip' => $request->tip,
             'model_id' => $request->model_id
         ]);
+        return redirect()->back()->with("message", "با موفقیت ایجاد شد");
     }
     public function delete(tip $tip){
     //    dd($tip->model->tip);
        $tip->delete();
+       return redirect()->back()->with("message", "با موفقیت حذف شد");
     }
     public function index(){
         $tips = tip::all();
@@ -38,6 +40,7 @@ class TipController extends Controller
         $tip->tip = $request->tip;
         $tip->model_id = $request->model_id;
         $tip->save();
+        return redirect()->back()->with("message", "با موفقیت آپدیت شد");
     }
     //  public function showmodels(Request $request)
     // {

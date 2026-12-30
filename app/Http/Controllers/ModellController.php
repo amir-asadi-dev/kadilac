@@ -19,10 +19,11 @@ class modellController extends Controller
             'title' => $request->title,
             'brand_id' => $request->brand_id
         ]);
+        return redirect()->back()->with("message", "با موفقیت ایجاد شد");
     }
     public function delete(modell $modell){
-        dd($modell->tip);
         $modell->delete();
+        return redirect()->back()->with("message", "با موفقیت حذف شد");
     }
     public function index(){
         $modells = modell::all();
@@ -37,6 +38,7 @@ class modellController extends Controller
         $modell->title = $request->title;
         $modell->brand_id = $request->brand_id;
         $modell->save();
+        return redirect()->back()->with("message", "با موفقیت آپدیت شد");
     }
      public function showmodels(Request $request)
     {

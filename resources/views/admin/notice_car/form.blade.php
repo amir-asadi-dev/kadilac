@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>موتورو | ثبت درخواست خرید خودرو</title>
     <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-Variable-font-face.css">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script> -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script> -->
     <script src="{{asset('assets/js/tailwind.js')}}"></script>
     <script src="{{asset('assets/js/jquery.js')}}"></script>
     <!-- تنها CSS سفارشی پروژه: رنگ برند و فونت -->
@@ -103,11 +103,11 @@
 
     <style type="text/tailwindcss">
       @theme {
-        --color-brand: #e4063c;
-        --color-ink: #0d101c;
-        --font-sans: "Vazirmatn", Tahoma, sans-serif;
-      }
-    </style>
+            --color-brand: #e4063c;
+            --color-ink: #0d101c;
+            --font-sans: "Vazirmatn", Tahoma, sans-serif;
+          }
+      </style>
 
     <style id="visual-style-only">
       /* بازطراحی ظاهری فرم؛ بدون تغییر ساختار، بک‌اند یا JavaScript */
@@ -768,11 +768,11 @@
         const loaderStyle = document.createElement('style');
         loaderStyle.id = 'step-button-loader-style';
         loaderStyle.textContent = `
-          @keyframes stepButtonSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-        `;
+              @keyframes stepButtonSpin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+              }
+            `;
         document.head.appendChild(loaderStyle);
       }
 
@@ -797,20 +797,20 @@
           loader.className = 'step-button-loader';
           loader.setAttribute('aria-hidden', 'true');
           loader.style.cssText = `
-            position: absolute;
-            width: 21px;
-            height: 21px;
-            left: 50%;
-            top: 50%;
-            margin-left: -10.5px;
-            margin-top: -10.5px;
-            border: 3px solid currentColor;
-            border-top-color: transparent;
-            border-radius: 50%;
-            animation: stepButtonSpin 0.7s linear infinite;
-            z-index: 20;
-            pointer-events: none;
-          `;
+                position: absolute;
+                width: 21px;
+                height: 21px;
+                left: 50%;
+                top: 50%;
+                margin-left: -10.5px;
+                margin-top: -10.5px;
+                border: 3px solid currentColor;
+                border-top-color: transparent;
+                border-radius: 50%;
+                animation: stepButtonSpin 0.7s linear infinite;
+                z-index: 20;
+                pointer-events: none;
+              `;
           button.appendChild(loader);
         });
 
@@ -929,14 +929,14 @@
                 data.forEach(el => {
                   // console.log(el.title)
                   divform2.innerHTML += `
-                        <label class = "w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-                        <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
-                        <input type = "radio" name = "model" class = "check1 accent-[#e4063c] size-4 cursor-pointer" value = "${el.id}">
-                        <span>${el.title}</span>
-                        </div>
-                        <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
-                        </label>
-                        `
+                            <label class = "w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+                            <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+                            <input type = "radio" name = "model" class = "check1 accent-[#e4063c] size-4 cursor-pointer" value = "${el.id}">
+                            <span>${el.title}</span>
+                            </div>
+                            <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
+                            </label>
+                            `
                 });
                 wizard.prepend(divform2)
               }
@@ -1010,14 +1010,14 @@
                 form2.classList.add('hidden')
                 data.forEach(el => {
                   divform3.innerHTML += `
-                        <label class = "w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-                        <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
-                        <input type = "radio" name = "year" class = "check2 accent-[#e4063c] size-4 cursor-pointer" value = "${el.year}">
-                        <span>${el.year}</span>
-                        </div>
-                        <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
-                        </label>
-                        `
+                            <label class = "w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+                            <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+                            <input type = "radio" name = "year" class = "check2 accent-[#e4063c] size-4 cursor-pointer" value = "${el.year}">
+                            <span>${el.year}</span>
+                            </div>
+                            <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
+                            </label>
+                            `
                 });
                 wizard.prepend(divform3)
               }
@@ -1061,17 +1061,17 @@
           divform4.setAttribute('id', 'form_4')
           divform4.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
           divform4.innerHTML = `
-            <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-              <input onclick = "usage('call_usage')" type = "radio" class = "check4" name = "use_car" value = "صفر">
-              <span>صفر</span>
-            </label>
-            <div id = "usagee" class = "w-full flex flex-col items-center gap-3">
-            <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-            <input onclick = "usage()" type = "radio" class = "check4" name = "use_car">
-            <span>کارکرد</span>
-            </label>
-            </div>
-            `
+                <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+                  <input onclick = "usage('call_usage')" type = "radio" class = "check4" name = "use_car" value = "صفر">
+                  <span>صفر</span>
+                </label>
+                <div id = "usagee" class = "w-full flex flex-col items-center gap-3">
+                <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+                <input onclick = "usage()" type = "radio" class = "check4" name = "use_car">
+                <span>کارکرد</span>
+                </label>
+                </div>
+                `
           nextText.disabled = false
           nextText.innerHTML = icon_next
           backText.disabled = false
@@ -1141,17 +1141,17 @@
           divform6.setAttribute('id', 'form_6')
           divform6.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
           divform6.innerHTML = `
-          <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-            <input onclick = "price('car_price')" type = "radio" class = "check5" name = "prices" value = "توافقی">
-            <span>توافقی</span>
-          </label>
-          <div id = "prices" class = "w-full flex flex-col items-center gap-3">
-          <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-          <input onclick = "price()" type = "radio" class = "check5" name = "prices">
-          <span>قیمت</span>
-          </label>
-          </div>
-          `
+              <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+                <input onclick = "price('car_price')" type = "radio" class = "check5" name = "prices" value = "توافقی">
+                <span>توافقی</span>
+              </label>
+              <div id = "prices" class = "w-full flex flex-col items-center gap-3">
+              <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+              <input onclick = "price()" type = "radio" class = "check5" name = "prices">
+              <span>قیمت</span>
+              </label>
+              </div>
+              `
           nextText.disabled = false
           nextText.innerHTML = icon_next
           backText.disabled = false
@@ -1207,13 +1207,13 @@
           divform8.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
           divform8.innerHTML = `
 
-          <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
-            <span>توضیحات تکمیلی را بنویسید</span>
-             <span>(اختیاری)</span>
-           </div>
-           <textarea name="description" cols = "7" rows = "5" class="w-full min-h-40 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10" placeholder = "توضیحات..."></textarea>
+              <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+                <span>توضیحات تکمیلی را بنویسید</span>
+                 <span>(اختیاری)</span>
+               </div>
+               <textarea name="description" cols = "7" rows = "5" class="w-full min-h-40 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10" placeholder = "توضیحات..."></textarea>
 
-          `
+              `
           wizard.prepend(divform8)
           back.setAttribute('onclick', 'stepp7(back)')
           nextText.setAttribute('onclick', 'stepp8()')
@@ -1242,15 +1242,15 @@
           divform9.classList = `w-full flex flex-col items-center justify-between  rounded-[10px] p-2 gap-3`
           divform9.innerHTML = `
 
-          <div class = "flex flex-wrap items-center gap-2 text-sm font-bold text-slate-700">
-          <span>تصاویر یا ویدیو را بارگذاری کنید</span>
-          <span>(اختیاری)</span>
-          </div>
-          <div class = "flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-          <input accept="image/*" class = "w-full sm:w-48 min-h-40 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40 file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" type = "file" name = "img[]" multiple placeholder = "افزودن عکس">
-          <input accept="video/*" class = "w-full sm:w-48 min-h-40 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40 file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" type = "file" name = "video[]" multiple placeholder = "افزون ویدیو">
-          </div>
-          `
+              <div class = "flex flex-wrap items-center gap-2 text-sm font-bold text-slate-700">
+              <span>تصاویر یا ویدیو را بارگذاری کنید</span>
+              <span>(اختیاری)</span>
+              </div>
+              <div class = "flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+              <input accept="image/*" class = "w-full sm:w-48 min-h-40 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40 file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" type = "file" name = "img[]" multiple placeholder = "افزودن عکس">
+              <input accept="video/*" class = "w-full sm:w-48 min-h-40 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40 file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" type = "file" name = "video[]" multiple placeholder = "افزون ویدیو">
+              </div>
+              `
           wizard.prepend(divform9)
           back.setAttribute('onclick', 'stepp8(back)')
           nextText.setAttribute('onclick', 'stepp9()')
@@ -1271,10 +1271,10 @@
         let usagee = document.getElementById('usagee')
         if (usagee.children.length < 2 && value == null) {
           usagee.innerHTML += `
-          <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
-          <span>کارکرد خود را وارد کنید</span>
-          <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
-          </div>`
+              <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+              <span>کارکرد خود را وارد کنید</span>
+              <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
+              </div>`
         } else if (usagee.children.length == 2 && value != null) {
           usagee.children[1].remove()
         }
@@ -1284,10 +1284,10 @@
         let prices = document.getElementById('prices')
         if (prices.children.length < 2 && value == null) {
           prices.innerHTML += `
-          <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
-          <span>کارکرد خود را وارد کنید</span>
-          <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "prices" id = "_carusage" placeholder = "قیمت...">
-          </div>`
+              <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+              <span>کارکرد خود را وارد کنید</span>
+              <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "prices" id = "_carusage" placeholder = "قیمت...">
+              </div>`
         } else if (prices.children.length == 2 && value != null) {
           prices.children[1].remove()
         }
@@ -1489,82 +1489,82 @@
           if (!form9) return;
 
           form9.innerHTML = `
-              <div class="w-full flex flex-col gap-5">
+                  <div class="w-full flex flex-col gap-5">
 
-                  <div class="flex flex-col gap-2">
-                      <span class="text-sm font-bold text-slate-700">
-                          بارگذاری تصاویر خودرو
-                      </span>
-
-                      <label for="imageUpload"
-                          class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
-
-                          <svg class="size-9 text-brand" fill="none" stroke="currentColor"
-                              stroke-width="1.7" viewBox="0 0 24 24">
-                              <rect x="3" y="3" width="18" height="18" rx="3"/>
-                              <circle cx="8.5" cy="8.5" r="1.5"/>
-                              <path d="m21 15-5-5L5 21"/>
-                          </svg>
-
-                          <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
-                              انتخاب عکس
+                      <div class="flex flex-col gap-2">
+                          <span class="text-sm font-bold text-slate-700">
+                              بارگذاری تصاویر خودرو
                           </span>
 
-                          <span id="imageFileName" class="text-xs text-slate-500">
-                              هنوز عکسی انتخاب نشده است
-                          </span>
-                      </label>
+                          <label for="imageUpload"
+                              class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
 
-                      <input
-                          id="imageUpload"
-                          accept="image/*"
-                          class="hidden"
-                          type="file"
-                          name="img[]"
-                          multiple
-                      >
+                              <svg class="size-9 text-brand" fill="none" stroke="currentColor"
+                                  stroke-width="1.7" viewBox="0 0 24 24">
+                                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                                  <path d="m21 15-5-5L5 21"/>
+                              </svg>
+
+                              <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
+                                  انتخاب عکس
+                              </span>
+
+                              <span id="imageFileName" class="text-xs text-slate-500">
+                                  هنوز عکسی انتخاب نشده است
+                              </span>
+                          </label>
+
+                          <input
+                              id="imageUpload"
+                              accept="image/*"
+                              class="hidden"
+                              type="file"
+                              name="img[]"
+                              multiple
+                          >
+                      </div>
+
+
+                      <div class="flex flex-col gap-2">
+                          <span class="text-sm font-bold text-slate-700">
+                              بارگذاری ویدیوی خودرو
+                          </span>
+
+                          <label for="videoUpload"
+                              class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
+
+                              <svg class="size-9 text-brand" fill="none" stroke="currentColor"
+                                  stroke-width="1.7" viewBox="0 0 24 24">
+                                  <rect x="3" y="5" width="18" height="14" rx="3"/>
+                                  <path d="m10 9 5 3-5 3z"/>
+                              </svg>
+
+                              <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
+                                  انتخاب ویدیو
+                              </span>
+
+                              <span id="videoFileName" class="text-xs text-slate-500">
+                                  هنوز ویدیویی انتخاب نشده است
+                              </span>
+                          </label>
+
+                          <input
+                              id="videoUpload"
+                              accept="video/*"
+                              class="hidden"
+                              type="file"
+                              name="video[]"
+                              multiple
+                          >
+                      </div>
+
+                      <p class="text-xs text-slate-400">
+                          بارگذاری عکس و ویدیو اختیاری است.
+                      </p>
+
                   </div>
-
-
-                  <div class="flex flex-col gap-2">
-                      <span class="text-sm font-bold text-slate-700">
-                          بارگذاری ویدیوی خودرو
-                      </span>
-
-                      <label for="videoUpload"
-                          class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
-
-                          <svg class="size-9 text-brand" fill="none" stroke="currentColor"
-                              stroke-width="1.7" viewBox="0 0 24 24">
-                              <rect x="3" y="5" width="18" height="14" rx="3"/>
-                              <path d="m10 9 5 3-5 3z"/>
-                          </svg>
-
-                          <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
-                              انتخاب ویدیو
-                          </span>
-
-                          <span id="videoFileName" class="text-xs text-slate-500">
-                              هنوز ویدیویی انتخاب نشده است
-                          </span>
-                      </label>
-
-                      <input
-                          id="videoUpload"
-                          accept="video/*"
-                          class="hidden"
-                          type="file"
-                          name="video[]"
-                          multiple
-                      >
-                  </div>
-
-                  <p class="text-xs text-slate-400">
-                      بارگذاری عکس و ویدیو اختیاری است.
-                  </p>
-
-              </div>
-          `;
+              `;
 
           // نمایش تعداد فایل‌های انتخاب‌شده
           const imageUpload = document.getElementById('imageUpload');
@@ -1603,9 +1603,22 @@
       const YEAR_URL = "{{ route('Notice.year_model') }}";
 
       // تیپ انتخاب‌شده همراه درخواست سال ساخت هم ارسال می‌شود (اگر بک‌اند نخواهد، نادیده می‌گیرد)
+      // $.ajaxPrefilter(function (options) {
+      //   if (selectedType && options.url === YEAR_URL) {
+      //     options.data = (options.data ? options.data + '&' : '') + 'type_id=' + encodeURIComponent(selectedType);
+      //   }
+      // });
+
       $.ajaxPrefilter(function (options) {
         if (selectedType && options.url === YEAR_URL) {
-          options.data = (options.data ? options.data + '&' : '') + 'type_id=' + encodeURIComponent(selectedType);
+
+          if (typeof options.data === 'object' && options.data !== null) {
+            options.data.type_id = selectedType;
+          } else {
+            options.data = (options.data ? options.data + '&' : '') +
+              'type_id=' + encodeURIComponent(selectedType);
+          }
+
         }
       });
 
@@ -1650,12 +1663,12 @@
           const label = document.createElement('label');
           label.className = 'w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50';
           label.innerHTML = `
-              <div class="flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
-                  <input type="radio" name="type" class="check-type accent-[#e4063c] size-4 cursor-pointer">
-                  <span></span>
-              </div>
-              <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
-          `;
+                  <div class="flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
+                      <input type="radio" name="type" class="check-type accent-[#e4063c] size-4 cursor-pointer">
+                      <span></span>
+                  </div>
+                  <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
+              `;
           label.querySelector('input').value = t.id;
           label.querySelector('span').textContent = t.tip;
           formType.appendChild(label);

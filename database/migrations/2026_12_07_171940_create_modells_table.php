@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('brand_id');
+            $table->string('is_active');
+            $table->string('show_in_home');
             $table->timestamps();
         });
     }

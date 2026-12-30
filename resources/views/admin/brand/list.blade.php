@@ -4,14 +4,14 @@
 
     <div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-6 sm\:px-6 lg\:px-8">
 
-        
+
         {{-- پیام موفقیت --}}
         @if(session("message"))
 
             <div id="messageBox" class="fixed z-[999999] top-5 left-1/2
-                       w-[calc(100%-24px)] max-w-[400px]
-                       overflow-hidden rounded-2xl border border-emerald-200
-                       bg-white shadow-2xl">
+                               w-[calc(100%-24px)] max-w-[400px]
+                               overflow-hidden rounded-2xl border border-emerald-200
+                               bg-white shadow-2xl">
 
                 <div class="flex items-center gap-3 p-4">
 
@@ -312,19 +312,20 @@
                                         <div class="flex items-center justify-center gap-2">
 
                                             <!-- {{-- مشاهده --}}
-                                            <button type="button" onclick="showBrand(this)" data-title="{{ $brand->title }}"
-                                                data-description="{{ $brand->description }}"
-                                                data-image="{{ $brand->img_path ? asset('/storage/brands/' . $brand->img_path) : '' }}"
-                                                data-active="{{ $brand->is_active == '1' ? 'فعال' : 'غیرفعال' }}"
-                                                data-home="{{ $brand->show_in_home == '1' ? 'نمایش داده می‌شود' : 'نمایش داده نمی‌شود' }}"
-                                                >
+                                                    <button type="button" onclick="showBrand(this)" data-title="{{ $brand->title }}"
+                                                        data-description="{{ $brand->description }}"
+                                                        data-image="{{ $brand->img_path ? asset('/storage/brands/' . $brand->img_path) : '' }}"
+                                                        data-active="{{ $brand->is_active == '1' ? 'فعال' : 'غیرفعال' }}"
+                                                        data-home="{{ $brand->show_in_home == '1' ? 'نمایش داده می‌شود' : 'نمایش داده نمی‌شود' }}"
+                                                        >
 
-                                                مشاهده
+                                                        مشاهده
 
-                                            </button> -->
+                                                    </button> -->
 
 
-                                            <a href="{{route("brand.single", $brand->id)}}" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 transition hover:bg-blue-100">
+                                            <a href="{{route("brand.single", $brand->id)}}"
+                                                class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 transition hover:bg-blue-100">
                                                 مشاهده
                                             </a>
 
@@ -498,10 +499,99 @@
 
     {{-- اسکریپت‌ها --}}
 
-    
-    <script>      
-    بستن پیام موفقیت     const messageBox = document.getElementById("messageBox");      function closeToast() {          if (!messageBox) return;          messageBox.classList.add("hide");          setTimeout(function () {              messageBox.remove();          }, 400);      }      if (messageBox) {          setTimeout(function () {              closeToast();          }, 4000);      }       // نمایش اطلاعات برند     function showBrand(button) {          document.getElementById("modalTitle").textContent =             button.dataset.title || "";          document.getElementById("modalDescription").textContent =             button.dataset.description || "توضیحاتی ثبت نشده است.";          document.getElementById("modalActive").textContent =             button.dataset.active || "";          document.getElementById("modalHome").textContent =             button.dataset.home || "";           // تصویر برند         const image = document.getElementById("modalImage");         const noImage = document.getElementById("modalNoImage");          if (button.dataset.image) {              image.src = button.dataset.image;              image.classList.remove("hidden");             noImage.classList.add("hidden");          } else {              image.classList.add("hidden");             noImage.classList.remove("hidden");             noImage.classList.add("flex");          }           // باز کردن پنجره         const modal = document.getElementById("brandModal");          modal.classList.remove("hidden");         modal.classList.add("flex");          document.body.style.overflow = "hidden";      }       // بستن پنجره اطلاعات برند     function closeBrand() {          const modal = document.getElementById("brandModal");          modal.classList.add("hidden");         modal.classList.remove("flex");          document.body.style.overflow = "";      }       // بستن پنجره با کلید Escape     document.addEventListener("keydown", function(event) {          if (event.key === "Escape") {              closeBrand();          }      });  \
-    </script>
-    <script>      // بستن پیام موفقیت     const messageBox = document.getElementById("messageBox");      function closeToast() {          if (!messageBox) return;          messageBox.classList.add("hide");          setTimeout(function () {              messageBox.remove();          }, 400);      }      if (messageBox) {          setTimeout(function () {              closeToast();          }, 4000);      }       // نمایش اطلاعات برند     function showBrand(button) {          document.getElementById("modalTitle").textContent =             button.dataset.title || "";          document.getElementById("modalDescription").textContent =             button.dataset.description || "توضیحاتی ثبت نشده است.";          document.getElementById("modalActive").textContent =             button.dataset.active || "";          document.getElementById("modalHome").textContent =             button.dataset.home || "";           // تصویر برند         const image = document.getElementById("modalImage");         const noImage = document.getElementById("modalNoImage");          if (button.dataset.image) {              image.src = button.dataset.image;              image.classList.remove("hidden");             noImage.classList.add("hidden");          } else {              image.classList.add("hidden");             noImage.classList.remove("hidden");             noImage.classList.add("flex");          }           // باز کردن پنجره         const modal = document.getElementById("brandModal");          modal.classList.remove("hidden");         modal.classList.add("flex");          document.body.style.overflow = "hidden";      }       // بستن پنجره اطلاعات برند     function closeBrand() {          const modal = document.getElementById("brandModal");          modal.classList.add("hidden");         modal.classList.remove("flex");          document.body.style.overflow = "";      }       // بستن پنجره با کلید Escape     document.addEventListener("keydown", function(event) {          if (event.key === "Escape") {              closeBrand();          }      });  \</script>
+
+    <script>
+    // بستن پیام موفقیت
+    const messageBox = document.getElementById("messageBox");
+
+    function closeToast() {
+
+        if (!messageBox) return;
+
+        messageBox.classList.add("hide");
+
+        setTimeout(function () {
+            messageBox.remove();
+        }, 400);
+
+    }
+
+    // بستن خودکار بعد از 4 ثانیه
+    if (messageBox) {
+
+        setTimeout(function () {
+            closeToast();
+        }, 4000);
+
+    }
+
+
+    // نمایش اطلاعات برند
+    function showBrand(button) {
+
+        document.getElementById("modalTitle").textContent =
+            button.dataset.title || "";
+
+        document.getElementById("modalDescription").textContent =
+            button.dataset.description || "توضیحاتی ثبت نشده است.";
+
+        document.getElementById("modalActive").textContent =
+            button.dataset.active || "";
+
+        document.getElementById("modalHome").textContent =
+            button.dataset.home || "";
+
+        const image = document.getElementById("modalImage");
+        const noImage = document.getElementById("modalNoImage");
+
+        if (button.dataset.image) {
+
+            image.src = button.dataset.image;
+            image.classList.remove("hidden");
+
+            noImage.classList.add("hidden");
+            noImage.classList.remove("flex");
+
+        } else {
+
+            image.classList.add("hidden");
+            noImage.classList.remove("hidden");
+            noImage.classList.add("flex");
+
+        }
+
+        const modal = document.getElementById("brandModal");
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    // بستن پنجره اطلاعات برند
+    function closeBrand() {
+
+        const modal = document.getElementById("brandModal");
+
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    // بستن پنجره با کلید Escape
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeBrand();
+        }
+
+    });
+
+</script>
 
 @endsection

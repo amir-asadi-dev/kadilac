@@ -24,10 +24,11 @@ class CountryOfManufactureController extends Controller
             'description' => $request->description,
             'img_country' => $img_name
         ]);
-        dd($request->all());
+        return redirect()->back()->with("message", "با موفقیت ایجاد شد");
     }
     public function delete(country_of_manufacture $country_of_manufacture){
         $country_of_manufacture->delete();
+        return redirect()->back()->with("message", "با موفقیت حذف شد");
     }
     public function index(){
         $country_of_manufactures = country_of_manufacture::all();
@@ -49,5 +50,6 @@ class CountryOfManufactureController extends Controller
         $country_of_manufacture->is_active = $request->is_active;
         $country_of_manufacture->show_in_home = $request->show_in_home;
         $country_of_manufacture->save();
+        return redirect()->back()->with("message", "با موفقیت آپدیت شد");
     }
 }

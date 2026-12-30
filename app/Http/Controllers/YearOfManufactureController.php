@@ -24,9 +24,11 @@ class YearOfManufactureController extends Controller
             'year_id' => $year->id,
             'model_id' => $request->model_id
         ]);
+        return redirect()->back()->with("message", "با موفقیت ایجاد شد");
     }
     public function delete(year_of_manufacture $year_of_manufacture){
         $year_of_manufacture->delete();
+        return redirect()->back()->with("message", "با موفقیت حذف شد");
     }
     public function index(){
         $year_of_manufactures = year_of_manufacture::all();
@@ -39,5 +41,6 @@ class YearOfManufactureController extends Controller
         $year_of_manufacture = year_of_manufacture::find($request->id);
         $year_of_manufacture->year = $request->year;
         $year_of_manufacture->save();
+        return redirect()->back()->with("message", "با موفقیت آپدیت شد");
     }
 }

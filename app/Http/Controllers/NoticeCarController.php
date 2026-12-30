@@ -20,13 +20,10 @@ class NoticeCarController extends Controller
     {
         $brnads = brand::all();
         $body_status = body_status::all();
-        // dd($body_status);
         $car_colors = car_color::all();
         $provinces = province_cities::where('parent', 0)->get();
         $cities = province_cities::where('parent', 1)->get();
         return view("admin.notice_car.form", ['brnads' => $brnads, 'provinces' => $provinces, 'cities' => $cities, 'body_status' => $body_status, "car_colors" => $car_colors]);
-        // return view("form");
-        // return view("notice_car.create");
     }
     public function store(Request $request)
     {
@@ -69,6 +66,7 @@ class NoticeCarController extends Controller
                 ]);
             }
         }
+        return redirect()->back()->with("message", "با موفقیت ایجاد شد");
     }
     public function brnad_model(Request $request)
     {

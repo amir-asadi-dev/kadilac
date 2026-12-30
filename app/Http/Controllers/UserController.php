@@ -265,8 +265,6 @@ class UserController extends Controller
         $user = User::find(Auth::user()->id);
         return view("publicPage.profile", ["user" => $user]);
     }
-    
-    
     public function logincon()
     {
         return view("ErrorePage.logincon");
@@ -314,5 +312,8 @@ class UserController extends Controller
         $user->password = $request->password ? Hash::make($request->password) : $user->password;
         $user->save();
         return to_route("User.profile");
+    }
+    public function single(User $id){
+        return view("admin.User.single", ["user"=>$id]);
     }
 }

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('engine_displacements', function (Blueprint $table) {
             $table->id();
             $table->string('title');
+            $table->string('summry');
             $table->timestamps();
         });
     }
