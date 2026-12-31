@@ -2,7 +2,7 @@
 
 @section("content2")
 
-    <div class="min-h-screen bg-[#f7f8fc] px-3 py-7 sm:px-6 lg:px-8" dir="rtl">
+    <div class="min-h-screen bg-[#f7f8fc] px-3 py-7 sm:px-6 lg:px-8 mb-30 lg:mb-0" dir="rtl">
 
 {{-- استایل پیام --}}
 <style>
