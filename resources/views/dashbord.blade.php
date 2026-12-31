@@ -11,8 +11,8 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="{{ asset('assets/js/tailwind.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.js') }}"></script>
 
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 

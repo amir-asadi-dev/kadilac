@@ -21,4 +21,7 @@ class notice_car extends Model
         'city',
         'description'
     ];
+    public function media(){
+        return $this->hasMany(media::class , 'notice_id');
+    }
 }

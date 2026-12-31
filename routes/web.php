@@ -120,6 +120,10 @@ Route::group([
     Route::post('/model-tip', 'model_tip')->name("model_tip");
     Route::get('/edit/{notice_car}' , 'edit')->name('edit');
     Route::post('/update', 'update')->name("update");
+
+    Route::delete('/media/delete/{notice_car_id}/{media_id}', 'destroyMedia')
+    ->middleware(CheckUser::class)
+    ->name('media.delete');
 });
 
 

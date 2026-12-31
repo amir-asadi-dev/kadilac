@@ -526,96 +526,7 @@
   </head>
 
   <body class="bg-[#f4f5f9] font-sans text-ink antialiased selection:bg-brand/20">
- @if(session("message"))
-
-            <div id="messageBox" class="fixed z-[999999] top-5 left-1/2
-                       w-[calc(100%-24px)] max-w-[400px]
-                       overflow-hidden rounded-2xl border border-emerald-200
-                       bg-white shadow-2xl">
-
-                <div class="flex items-center gap-3 p-4">
-
-                    <div
-                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
-                        </svg>
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-                        <p class="text-sm font-extrabold text-emerald-800">
-                            عملیات موفق
-                        </p>
-
-                        <p class="mt-1 break-words text-sm leading-6 text-gray-600">
-                            {{ session("message") }}
-                        </p>
-                    </div>
-
-                    <button type="button" onclick="closeToast()"
-                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition hover:bg-gray-100 hover:text-gray-700">
-                        ✕
-                    </button>
-
-                </div>
-
-                <div class="h-1 w-full bg-emerald-100">
-                    <div id="toastProgress" class="h-full w-full bg-emerald-500"></div>
-                </div>
-
-            </div>
-
-            <style>
-                #messageBox {
-                    transform: translateX(-50%);
-                    animation: toastEnter .4s ease forwards;
-                }
-
-                #messageBox.hide {
-                    animation: toastExit .4s ease forwards;
-                }
-
-                @keyframes toastEnter {
-                    from {
-                        opacity: 0;
-                        transform: translate(-50%, -15px);
-                    }
-
-                    to {
-                        opacity: 1;
-                        transform: translate(-50%, 0);
-                    }
-                }
-
-                @keyframes toastExit {
-                    from {
-                        opacity: 1;
-                        transform: translate(-50%, 0);
-                    }
-
-                    to {
-                        opacity: 0;
-                        transform: translate(-50%, -15px);
-                    }
-                }
-
-                #toastProgress {
-                    transform-origin: right;
-                    animation: toastTimer 4s linear forwards;
-                }
-
-                @keyframes toastTimer {
-                    from {
-                        transform: scaleX(1);
-                    }
-
-                    to {
-                        transform: scaleX(0);
-                    }
-                }
-            </style>
-
-        @endif
+ 
     <!-- نسخه فرم مستقل؛ بدون هدر و تصویر معرفی -->
     <!-- فرم چندمرحله‌ای -->
     <main class="relative bg-linear-to-b from-[#0b0d1a] via-[#f7f8fc] via-[130px] to-[#f7f8fc] pb-16">
@@ -693,7 +604,7 @@
             <div id="form_5" class="hidden flex flex-col gap-5 rounded-2xl border border-slate-100 bg-white p-4 md:p-6">
               <div class="flex flex-col gap-2">
                 <label for="" class="text-sm font-bold text-slate-700">رنگ بدنه</label>
-                <select name="car_color"
+                <select name="body"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
                   @foreach($body_status as $body)
                     @if($body->body_status)
@@ -704,7 +615,7 @@
               </div>
               <div class="flex flex-col gap-2">
                 <label for="" class="text-sm font-bold text-slate-700">رنگ داخل</label>
-                <select name="inside_color"
+                <select name="car_color"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
                   @foreach($body_status as $color)
                     @if($color->color_car)
@@ -716,7 +627,7 @@
               </div>
               <div class="flex flex-col gap-2">
                 <label for="" class="text-sm font-bold text-slate-700">وضعیت بدنه</label>
-                <select name="body"
+                <select name="inside_color"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
                   @foreach($body_status as $interior_car)
                     @if($interior_car->interior_car)
@@ -791,7 +702,7 @@
                 @foreach($popular as $brand)
                   <label class="brand-item ">
                     <input  type="radio" name="brand" class="check sr-only" value="{{$brand->id}}">
-                    @if($brand->img_path)<img src="{{ asset('storage/brand/' . $brand->img_path) }}" alt="">@endif
+                    @if($brand->img_path)<img src="{{ asset('/storage/brands/' . $brand->img_path) }}" alt="">@endif
                     <span>{{$brand->title}}</span>
                   </label>
                 @endforeach

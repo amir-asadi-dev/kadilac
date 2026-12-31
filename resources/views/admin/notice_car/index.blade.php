@@ -3,7 +3,97 @@
 @section("content2")
 
 <div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-6 sm:px-6 lg:px-8">
+@if(session("message"))
 
+            <div id="messageBox" class="fixed z-[999999] top-5 left-1/2
+                       w-[calc(100%-24px)] max-w-[400px]
+                       overflow-hidden rounded-2xl border border-emerald-200
+                       bg-white shadow-2xl">
+
+                <div class="flex items-center gap-3 p-4">
+
+                    <div
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                        </svg>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-extrabold text-emerald-800">
+                            عملیات موفق
+                        </p>
+
+                        <p class="mt-1 break-words text-sm leading-6 text-gray-600">
+                            {{ session("message") }}
+                        </p>
+                    </div>
+
+                    <button type="button" onclick="closeToast()"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition hover:bg-gray-100 hover:text-gray-700">
+                        ✕
+                    </button>
+
+                </div>
+
+                <div class="h-1 w-full bg-emerald-100">
+                    <div id="toastProgress" class="h-full w-full bg-emerald-500"></div>
+                </div>
+
+            </div>
+
+            <style>
+                #messageBox {
+                    transform: translateX(-50%);
+                    animation: toastEnter .4s ease forwards;
+                }
+
+                #messageBox.hide {
+                    animation: toastExit .4s ease forwards;
+                }
+
+                @keyframes toastEnter {
+                    from {
+                        opacity: 0;
+                        transform: translate(-50%, -15px);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
+                }
+
+                @keyframes toastExit {
+                    from {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
+
+                    to {
+                        opacity: 0;
+                        transform: translate(-50%, -15px);
+                    }
+                }
+
+                #toastProgress {
+                    transform-origin: right;
+                    animation: toastTimer 4s linear forwards;
+                }
+
+                @keyframes toastTimer {
+                    from {
+                        transform: scaleX(1);
+                    }
+
+                    to {
+                        transform: scaleX(0);
+                    }
+                }
+            </style>
+
+        @endif
+        
     <div class="mx-auto max-w-7xl">
 
         {{-- عنوان صفحه --}}
@@ -94,12 +184,15 @@
                     {{-- تصویر خودرو --}}
                     <div class="group relative aspect-[16/9] overflow-hidden bg-[#f0f0f0]">
 
-                        @if(!empty($notice->img))
+                        @if(!empty($notice->media))
+                            @foreach($notice->media as $media)
+                                @if($media->is_main == "1")
+                                    <img src="{{ asset('/storage/notice_img/' . $media->path) }}"
+                                     alt="{{ $carName }}"
+                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
 
-                            <img src="{{ asset('storage/' . $notice->img) }}"
-                                 alt="{{ $carName }}"
-                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-
+                                @endif
+                            @endforeach
                         @else
 
                             <div class="flex h-full w-full flex-col items-center justify-center gap-2 text-[#9295a3]">
@@ -156,7 +249,8 @@
                                 <circle cx="12" cy="11" r="2.5" stroke-width="2"/>
                             </svg>
 
-                            {{ $notice->city->title ?? 'شهر ثبت نشده' }}
+                            {{ $notice->city }}
+                            {{ $notice->province }}
 
                         </div>
 
@@ -181,7 +275,7 @@
                             <div>
                                 <p class="text-[11px] text-[#9295a3]">رنگ</p>
                                 <p class="mt-1 truncate text-xs font-bold text-[#263746]">
-                                    {{ $notice->car_color ?? '---' }}
+                                    {{ $notice->color_car ?? '---' }}
                                 </p>
                             </div>
 
@@ -197,9 +291,9 @@
                                 </p>
 
                                 <p class="truncate text-base font-black text-[#0d101c]">
-                                    {{ $notice->prices ?: 'توافقی' }}
+                                    {{$notice->price}}
 
-                                    @if(is_numeric($notice->prices ?? null))
+                                    @if(is_numeric($notice->price ?? null))
                                         <span class="text-xs font-normal text-[#9295a3]">تومان</span>
                                     @endif
                                 </p>
@@ -347,6 +441,23 @@
 
 
 <script>
+
+     const messageBox = document.getElementById("messageBox");
+           function closeToast() {
+         if (!messageBox) return;
+            messageBox.classList.add("hide");
+            setTimeout(function () {
+                messageBox.remove();
+                                                      
+            }, 400);      
+        }
+    if (messageBox) {
+    setTimeout(function () {
+    closeToast();
+                                              
+                     }, 4000);      
+        }  
+
     document.addEventListener('DOMContentLoaded', function () {
 
         const tabs = document.querySelectorAll('.notice-tab');

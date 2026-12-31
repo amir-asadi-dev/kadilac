@@ -689,28 +689,29 @@
               <span>تصاویر و ویدیو</span>
             </div>
           </div>
-          <form id="wizard" action="{{route('Notice.store')}}" method="post" class="mt-6" enctype='multipart/form-data'>
+          <form id="wizard" action="{{route('Notice.update')}}" method="post" class="mt-6" enctype='multipart/form-data'>
             @csrf
+            <input type="hidden" name="id" value = "{{$notice_car->id}}">
             <div id="form_5" class="hidden flex flex-col gap-5 rounded-2xl border border-slate-100 bg-white p-4 md:p-6">
               <div class="flex flex-col gap-2">
-                <label for="" class="text-sm font-bold text-slate-700">رنگ بدنه</label>
+                <label for="" class="text-sm font-bold text-slate-700">وضعیت بدنه</label>
                 <select name="car_color"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
-                  @foreach($body_status as $body)
                   <option value="{{$notice_car->body_status}}">{{$notice_car->body_status}}</option>
-                    @if($body->body_status)
+                  @foreach($body_status as $body)
+                    @if($body->body_status && $body->body_status != $notice_car->body_status)
                       <option value="{{$body->body_status}}">{{$body->body_status}}</option>
                     @endif
                   @endforeach
                 </select>
               </div>
               <div class="flex flex-col gap-2">
-                <label for="" class="text-sm font-bold text-slate-700">رنگ داخل</label>
+                <label for="" class="text-sm font-bold text-slate-700">رنگ بدنه</label>
                 <select name="inside_color"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
                   <option value="{{$notice_car->color_car}}">{{$notice_car->color_car}}</option>
                   @foreach($body_status as $color)
-                    @if($color->color_car)
+                    @if($color->color_car && $color->color_car != $notice_car->color_car)
                     <option value="{{$color->color_car}}">{{$color->color_car}}</option>
                     @endif
                   @endforeach
@@ -718,15 +719,15 @@
 
               </div>
               <div class="flex flex-col gap-2">
-                <label for="" class="text-sm font-bold text-slate-700">وضعیت بدنه</label>
+                <label for="" class="text-sm font-bold text-slate-700">رنگ داخل بدنه</label>
                 <select name="body"
                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
                   <option value="{{$notice_car->interior_car}}">{{$notice_car->interior_car}}</option>
                   @foreach($body_status as $interior_car)
-                    @if($interior_car->interior_car)
+                    @if($interior_car->interior_car && $interior_car->interior_car != $notice_car->interior_car)
                       <option value="{{$interior_car->interior_car}}">{{$interior_car->interior_car}}</option>
                     @endif
-                  @endforeach
+                  @endforeach 
                 </select>
               </div>
             </div>
@@ -738,10 +739,13 @@
                 <div class="relative">
                   <select name="province" id="province"
                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 appearance-none outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 cursor-pointer">
+                    <option value="{{$provice_edit->id}}">{{$provice_edit->title}}</option>
                     @foreach ($provinces as $province)
-                      <option value="{{ $province->id }}">
-                        {{ $province->title }}
-                      </option>
+                      @if($province->title != $provice_edit->tite)
+                        <option value="{{ $province->id }}">
+                          {{ $province->title }}
+                        </option>
+                      @endif
                     @endforeach
                   </select>
                   <div class="absolute left-3 top-3.5 pointer-events-none text-gray-500">
@@ -757,11 +761,13 @@
                 <div class="relative">
                   <select name="city" id="city"
                     class="w-full bg-gray-100 border-none rounded-lg p-3 appearance-none focus:ring-2 focus:ring-(--bg-dark-green) focus:ring-(--bg-dark-green) outline-none cursor-pointer">
-                    <option disabled>یک شهر انتخاب کنید</option>
+                    <option value="{{$city_edit->id}}">{{$city_edit->title}}</option>
                     @foreach ($cities as $city)
-                      <option value="{{ $city->id }}">
-                        {{ $city->title }}
-                      </option>
+                      @if($city_edit->id != $city->id)
+                        <option value="{{ $city->id }}">
+                          {{ $city->title }}
+                        </option>
+                      @endif 
                     @endforeach
                   </select>
                   <div class="absolute left-3 top-3.5 pointer-events-none text-gray-500">
@@ -793,7 +799,7 @@
 
               <div class="brand-grid">
                 @foreach($popular as $brand)
-                  <label class="brand-item border ">
+                  <label class="brand-item">
                     <input @if($brand->id == $notice_car->brand) checked @endif type="radio" name="brand" class="check sr-only" value="{{$brand->id}}">
                     @if($brand->img_path)<img src="{{ asset('storage/brand/' . $brand->img_path) }}" alt="">@endif
                     <span>{{$brand->title}}</span>
@@ -897,7 +903,8 @@
               }       
         }      
 
-      let notice_car = "{{$notive_car}}"
+      let notice_car = @json($notice_car);
+      let mediass = @json($medias);
       const province = document.getElementById('province');
       const city = document.getElementById('city');
       const form7 = document.getElementById('form_7');
@@ -1095,7 +1102,7 @@
                   divform2.innerHTML += `
                         <label class = "w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50">
                         <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
-                        <input @if() type = "radio" name = "model" class = "check1 accent-[#e4063c] size-4 cursor-pointer" value = "${el.id}">
+                        <input ${el.id == notice_car.model ? 'checked' : ''} type = "radio" name = "model" class = "check1 accent-[#e4063c] size-4 cursor-pointer" value = "${el.id}">
                         <span>${el.title}</span>
                         </div>
                         <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
@@ -1106,9 +1113,6 @@
               }
             }
           })
-        } else {
-          // alert("برند خود را انتخاب کنید")
-          // return
         }
         back.classList.toggle('hidden')
         back.classList.toggle('flex')
@@ -1176,7 +1180,7 @@
                   divform3.innerHTML += `
                         <label class = "w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50">
                         <div class = "flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
-                        <input type = "radio" name = "year" class = "check2 accent-[#e4063c] size-4 cursor-pointer" value = "${el.year}">
+                        <input ${el.year == notice_car.year ? 'checked' : ''} type = "radio" name = "year" class = "check2 accent-[#e4063c] size-4 cursor-pointer" value = "${el.year}">
                         <span>${el.year}</span>
                         </div>
                         <svg class = "size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
@@ -1225,17 +1229,19 @@
           divform4.setAttribute('id', 'form_4')
           divform4.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
           divform4.innerHTML = `
-            <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-              <input onclick = "usage('call_usage')" type = "radio" class = "check4" name = "use_car" value = "صفر">
+            <label class = "w-full  flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
+              <input ${notice_car.use_car == "صفر" ? 'checked' : ''} onclick = "usage('call_usage')" type = "radio" class = "check4" name = "use_car" value = "صفر">
               <span>صفر</span>
             </label>
             <div id = "usagee" class = "w-full flex flex-col items-center gap-3">
             <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-            <input onclick = "usage()" type = "radio" class = "check4" name = "use_car">
+            <input ${notice_car.use_car != "صفر" ? 'checked' : ''} onclick = "usage()" type = "radio" class = "check4" name = "use_car">
             <span>کارکرد</span>
             </label>
             </div>
             `
+   
+            
           nextText.disabled = false
           nextText.innerHTML = icon_next
           backText.disabled = false
@@ -1243,6 +1249,15 @@
           wizard.prepend(divform4)
           back.setAttribute('onclick', 'stepp3(back)')
           nextText.setAttribute('onclick', 'stepp4()')
+          if (notice_car.use_car != "صفر") {
+            let usagee = document.getElementById('usagee')
+            console.log(usagee)
+                usagee.innerHTML +=`
+                  <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+                  <span>کارکرد خود را وارد کنید</span>
+                  <input required value = ${notice_car.use_car} class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
+                  </div>`
+            }
         } else {
           let form4 = document.getElementById('form_4')
           form3.classList.remove('hidden')
@@ -1306,12 +1321,12 @@
           divform6.classList = `w-full flex flex-col items-center  rounded-[10px] p-2 gap-3`
           divform6.innerHTML = `
           <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-            <input onclick = "price('car_price')" type = "radio" class = "check5" name = "prices" value = "توافقی">
+            <input ${notice_car.price == "توافقی" ? 'checked' : ''} onclick = "price('car_price')" type = "radio" class = "check5" name = "prices" value = "توافقی">
             <span>توافقی</span>
           </label>
           <div id = "prices" class = "w-full flex flex-col items-center gap-3">
           <label class = "w-full flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-rose-50">
-          <input onclick = "price()" type = "radio" class = "check5" name = "prices">
+          <input ${notice_car.price != "توافقی" ? 'checked' : ''} onclick = "price()" type = "radio" class = "check5" name = "prices">
           <span>قیمت</span>
           </label>
           </div>
@@ -1323,6 +1338,15 @@
           wizard.prepend(divform6)
           back.setAttribute('onclick', 'stepp5(back)')
           nextText.setAttribute('onclick', 'stepp6()')
+           if (notice_car.price != "توافقی") {
+              console.log(notice_car.price)
+              let prices = document.getElementById('prices')
+              prices.innerHTML += `
+              <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
+              <span>کارکرد خود را وارد کنید</span>
+              <input value = ${notice_car.price} class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
+              </div>`
+            }
         } else {
           let form6 = document.getElementById('form_6')
           form5.classList.remove('hidden')
@@ -1375,7 +1399,9 @@
             <span>توضیحات تکمیلی را بنویسید</span>
              <span>(اختیاری)</span>
            </div>
-           <textarea name="description" cols = "7" rows = "5" class="w-full min-h-40 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10" placeholder = "توضیحات..."></textarea>
+           <textare name="description" cols = "7" rows = "5" class="w-full min-h-40 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700 outline-none transition duration-300 hover:border-slate-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10" placeholder = "توضیحات...">
+            ${notice_car.description ?? ''}
+            </textarea>
 
           `
           wizard.prepend(divform8)
@@ -1392,52 +1418,235 @@
 
       }
       function stepp8(value = null) {
-        console.log("7")
-        let form8 = document.getElementById('form_8')
-        line8.classList.toggle('bg-gray-300')
-        line8.classList.toggle('bg-[#0b0d1a]')
-        step9.children[0].classList.toggle('bg-white')
-        step9.children[0].classList.toggle('bg-red-500')
-        step9.classList.toggle('text-red-500')
-        if (value == null) {
-          form8.classList.add('hidden')
-          divform9 = document.createElement('div')
-          divform9.setAttribute('id', 'form_9')
-          divform9.classList = `w-full flex flex-col items-center justify-between  rounded-[10px] p-2 gap-3`
-          divform9.innerHTML = `
+        let form8 = document.getElementById('form_8');
 
-          <div class = "flex flex-wrap items-center gap-2 text-sm font-bold text-slate-700">
-          <span>تصاویر یا ویدیو را بارگذاری کنید</span>
-          <span>(اختیاری)</span>
-          </div>
-          <div class = "flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-          <input accept="image/*" class = "w-full sm:w-48 min-h-40 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40 file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" type = "file" name = "img[]" multiple placeholder = "افزودن عکس">
-          <input accept="video/*" class = "w-full sm:w-48 min-h-40 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40 file:ml-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" type = "file" name = "video[]" multiple placeholder = "افزون ویدیو">
-          </div>
-          `
-          wizard.prepend(divform9)
-          back.setAttribute('onclick', 'stepp8(back)')
-          nextText.setAttribute('onclick', 'stepp9()')
+        line8.classList.toggle('bg-gray-300');
+        line8.classList.toggle('bg-[#0b0d1a]');
+        step9.children[0].classList.toggle('bg-white');
+        step9.children[0].classList.toggle('bg-red-500');
+        step9.classList.toggle('text-red-500');
+
+        if (value == null) {
+          form8.classList.add('hidden');
+
+          // جلوگیری از ایجاد دوباره عناصر در صورت ورود مجدد به مرحله
+          const oldForm9 = document.getElementById('form_9');
+          const oldGallery = document.getElementById('mediaGalleryBox');
+          if (oldForm9) oldForm9.remove();
+          if (oldGallery) oldGallery.remove();
+
+          const divform9 = document.createElement('div');
+          divform9.id = 'form_9';
+          divform9.className = 'w-full flex flex-col items-center justify-between rounded-2xl p-4 gap-5 bg-white';
+          divform9.innerHTML = '<div class="w-full flex flex-col gap-5"></div>';
+          wizard.prepend(divform9);
+
+          // رسانه‌های قبلی
+          if (Array.isArray(mediass) && mediass.length > 0) {
+            const mediaBox = document.createElement('div');
+            mediaBox.id = 'mediaGalleryBox';
+            mediaBox.className = 'w-full flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm';
+            mediaBox.innerHTML = `
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-800">رسانه‌های فعلی خودرو</h3>
+                  <p class="mt-1 text-xs text-slate-400">فایل‌های ثبت‌شده قبلی</p>
+                </div>
+                <span class="shrink-0 rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-brand">${mediass.length} فایل</span>
+              </div>
+              <div id="mediaGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            `;
+
+            const gallery = mediaBox.querySelector('#mediaGallery');
+
+            mediass.forEach(media => {
+              if (!media || !media.path || !media.id) return;
+
+              const path = `{{ asset('storage/notice_img/') }}/${media.path}`;
+              const isVideo = /\.(mp4|webm|ogg|mov|m4v)$/i.test(String(media.path).split('?')[0]);
+
+              const item = document.createElement('div');
+              item.dataset.mediaId = media.id;
+              item.className = 'group relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 aspect-square shadow-sm';
+
+              if (isVideo) {
+                const video = document.createElement('video');
+                let input_video = document.createElement('input')
+                input_video.name = "video_old[]"
+                input_video.type = "hidden"
+                input_video.value = path
+              
+                video.src = path;
+                video.controls = true;
+                video.preload = 'metadata';
+                video.name = "video"
+                video.className = 'w-full h-full object-cover';
+                item.appendChild(video);
+                item.appendChild(input_video);
+              } else {
+                const img = document.createElement('img');
+                let input_img = document.createElement('input')
+                input_img.name = "img_old[]"
+                input_img.type = "hidden"
+                input_img.value = path
+                img.src = path;
+                img.name = "img"
+                img.alt = 'تصویر خودرو';
+                img.loading = 'lazy';
+                img.className = 'w-full h-full object-cover';
+                item.appendChild(img);
+                item.appendChild(input_img);
+              }
+
+              const deleteBtn = document.createElement('button');
+              deleteBtn.type = 'button';
+              deleteBtn.className = 'media-delete-btn absolute inset-0 m-auto z-10 flex h-11 w-11 items-center justify-center rounded-full bg-red-600/95 text-3xl font-bold leading-none text-white shadow-lg transition duration-200 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 disabled:cursor-wait disabled:opacity-60';
+              deleteBtn.setAttribute('aria-label', 'حذف رسانه');
+              deleteBtn.title = 'حذف رسانه';
+              deleteBtn.innerHTML = '&times;';
+              item.appendChild(deleteBtn);
+
+              gallery.appendChild(item);
+            });
+
+            // گالری بالای فرم آپلود قرار می‌گیرد
+            wizard.prepend(mediaBox);
+          }
+
+          back.setAttribute('onclick', 'stepp8(back)');
+          nextText.setAttribute('onclick', 'stepp9()');
         } else {
-          let form9 = document.getElementById('form_9')
-          form8.classList.remove('hidden')
-          form9.classList.add('hidden')
-          back.setAttribute('onclick', 'stepp7(back)')
-          nextText.setAttribute('onclick', 'stepp8()')
+          const form9 = document.getElementById('form_9');
+          const mediaGallery = document.getElementById('mediaGalleryBox');
+          form8.classList.remove('hidden');
+          if (form9) form9.classList.add('hidden');
+          if (mediaGallery) mediaGallery.classList.add('hidden');
+          back.setAttribute('onclick', 'stepp7(back)');
+          nextText.setAttribute('onclick', 'stepp8()');
         }
       }
       function stepp9() {
         nextText.type = "submit"
       }
+      // آدرس حذف رسانه؛ این Route باید در web.php با نام Notice.media.delete تعریف شده باشد.
+      const deleteMediaUrlTemplate = @json(route('Notice.media.delete', [
+        'notice_car_id' => $notice_car->id,
+        'media_id' => '__MEDIA_ID__'
+      ]));
+
+      // نمایش پیام بدون رفرش صفحه
+      let mediaToastTimer = null;
+
+      function showMediaToast(message, type = 'success') {
+        let toast = document.getElementById('mediaAjaxToast');
+
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'mediaAjaxToast';
+          toast.className = 'fixed left-1/2 top-5 z-[999999] w-[calc(100%-24px)] max-w-[400px] -translate-x-1/2 rounded-2xl border bg-white p-4 text-sm font-bold shadow-2xl transition-all duration-300';
+          document.body.appendChild(toast);
+        }
+
+        toast.classList.remove('border-emerald-200', 'text-emerald-700', 'border-red-200', 'text-red-700');
+        toast.classList.add(
+          type === 'success' ? 'border-emerald-200' : 'border-red-200',
+          type === 'success' ? 'text-emerald-700' : 'text-red-700'
+        );
+
+        toast.textContent = message;
+        toast.style.opacity = '1';
+        toast.style.transform = 'translate(-50%, 0)';
+
+        clearTimeout(mediaToastTimer);
+        mediaToastTimer = setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translate(-50%, -12px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      }
+
+      // حذف رسانه با AJAX و بدون رفرش صفحه
+      document.addEventListener('click', async function (event) {
+        const deleteBtn = event.target.closest('.media-delete-btn');
+        if (!deleteBtn) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const item = deleteBtn.closest('[data-media-id]');
+        const gallery = document.getElementById('mediaGallery');
+        const mediaBox = document.getElementById('mediaGalleryBox');
+
+        if (!item || !gallery || !mediaBox) return;
+
+        const mediaId = item.dataset.mediaId;
+
+        if (!confirm('از حذف این عکس یا ویدیو مطمئنی؟')) return;
+
+        const originalButtonContent = deleteBtn.innerHTML;
+        deleteBtn.disabled = true;
+        deleteBtn.innerHTML = '<span class="text-sm">...</span>';
+
+        try {
+          const csrfToken = document.querySelector('input[name="_token"]')?.value;
+
+          if (!csrfToken) {
+            throw new Error('توکن امنیتی صفحه پیدا نشد؛ صفحه را دوباره بارگذاری کن.');
+          }
+
+          const response = await fetch(
+            deleteMediaUrlTemplate.replace('__MEDIA_ID__', encodeURIComponent(mediaId)),
+            {
+              method: 'DELETE',
+              headers: {
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+              }
+            }
+          );
+
+          let result = {};
+          try {
+            result = await response.json();
+          } catch (jsonError) {
+            throw new Error('پاسخ سرور قابل خواندن نیست. مسیر حذف و کنترلر را بررسی کن.');
+          }
+
+          if (!response.ok || result.success !== true) {
+            throw new Error(result.message || 'حذف رسانه انجام نشد.');
+          }
+
+          // فقط همان کارت از صفحه حذف می‌شود
+          item.remove();
+
+          mediass = mediass.filter(media => String(media.id) !== String(mediaId));
+
+          const countBox = mediaBox.querySelector('span.shrink-0');
+          if (countBox) {
+            countBox.textContent = `${mediass.length} فایل`;
+          }
+
+          if (gallery.children.length === 0) {
+            mediaBox.remove();
+          }
+
+          showMediaToast(result.message || 'رسانه با موفقیت حذف شد.', 'success');
+
+        } catch (error) {
+          deleteBtn.disabled = false;
+          deleteBtn.innerHTML = originalButtonContent;
+          showMediaToast(error.message || 'در حذف رسانه خطایی رخ داد.', 'error');
+        }
+      });
 
       function usage(value = null) {
-        console.log("rere")
         let usagee = document.getElementById('usagee')
         if (usagee.children.length < 2 && value == null) {
           usagee.innerHTML += `
           <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
           <span>کارکرد خود را وارد کنید</span>
-          <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
+          <input class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "use_car" id = "_carusage" placeholder = "کارکرد...">
           </div>`
         } else if (usagee.children.length == 2 && value != null) {
           usagee.children[1].remove()
@@ -1450,7 +1659,7 @@
           prices.innerHTML += `
           <div class = "w-full flex flex-col gap-2 rounded-xl bg-slate-50 p-4">
           <span>کارکرد خود را وارد کنید</span>
-          <input required class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "prices" id = "_carusage" placeholder = "قیمت...">
+          <input class = "w-full max-w-xs h-11 px-4 bg-white border border-slate-200 rounded-xl outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" type = "text" name = "prices" id = "_carusage" placeholder = "قیمت...">
           </div>`
         } else if (prices.children.length == 2 && value != null) {
           prices.children[1].remove()
@@ -1477,19 +1686,19 @@
       }
 
       // وضعیت بدنه و رنگ‌ها
-      document.querySelectorAll('#form_5 select').forEach((select, index) => {
-        const titles = [
-          'رنگ بدنه را انتخاب کنید',
-          'رنگ داخل را انتخاب کنید',
-          'وضعیت بدنه را انتخاب کنید'
-        ];
+      // document.querySelectorAll('#form_5 select').forEach((select, index) => {
+      //   const titles = [
+      //     'رنگ بدنه را انتخاب کنید',
+      //     'رنگ داخل را انتخاب کنید',
+      //     'وضعیت بدنه را انتخاب کنید'
+      //   ];
 
-        addSelectPlaceholder(select, titles[index]);
-      });
+      //   addSelectPlaceholder(select, titles[index]);
+      // });
 
       // استان و شهر
-      addSelectPlaceholder(province, 'استان را انتخاب کنید');
-      addSelectPlaceholder(city, 'شهر را انتخاب کنید');
+      // addSelectPlaceholder(province, 'استان را انتخاب کنید');
+      // addSelectPlaceholder(city, 'شهر را انتخاب کنید');
 
 
       // تابع بررسی انتخاب رادیو
@@ -1646,116 +1855,60 @@
       stepp8 = function (value = null) {
         originalStepp8(value);
 
-        // فقط هنگام رفتن به مرحله آپلود
         if (value == null) {
           const form9 = document.getElementById('form_9');
-
           if (!form9) return;
 
           form9.innerHTML = `
-              <div class="w-full flex flex-col gap-5">
-
-                  <div class="flex flex-col gap-2">
-                      <span class="text-sm font-bold text-slate-700">
-                          بارگذاری تصاویر خودرو
-                      </span>
-
-                      <label for="imageUpload"
-                          class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
-
-                          <svg class="size-9 text-brand" fill="none" stroke="currentColor"
-                              stroke-width="1.7" viewBox="0 0 24 24">
-                              <rect x="3" y="3" width="18" height="18" rx="3"/>
-                              <circle cx="8.5" cy="8.5" r="1.5"/>
-                              <path d="m21 15-5-5L5 21"/>
-                          </svg>
-
-                          <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
-                              انتخاب عکس
-                          </span>
-
-                          <span id="imageFileName" class="text-xs text-slate-500">
-                              هنوز عکسی انتخاب نشده است
-                          </span>
-                      </label>
-
-                      <input
-                          id="imageUpload"
-                          accept="image/*"
-                          class="hidden"
-                          type="file"
-                          name="img[]"
-                          multiple
-                      >
-                  </div>
-
-
-                  <div class="flex flex-col gap-2">
-                      <span class="text-sm font-bold text-slate-700">
-                          بارگذاری ویدیوی خودرو
-                      </span>
-
-                      <label for="videoUpload"
-                          class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
-
-                          <svg class="size-9 text-brand" fill="none" stroke="currentColor"
-                              stroke-width="1.7" viewBox="0 0 24 24">
-                              <rect x="3" y="5" width="18" height="14" rx="3"/>
-                              <path d="m10 9 5 3-5 3z"/>
-                          </svg>
-
-                          <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">
-                              انتخاب ویدیو
-                          </span>
-
-                          <span id="videoFileName" class="text-xs text-slate-500">
-                              هنوز ویدیویی انتخاب نشده است
-                          </span>
-                      </label>
-
-                      <input
-                          id="videoUpload"
-                          accept="video/*"
-                          class="hidden"
-                          type="file"
-                          name="video[]"
-                          multiple
-                      >
-                  </div>
-
-                  <p class="text-xs text-slate-400">
-                      بارگذاری عکس و ویدیو اختیاری است.
-                  </p>
-
+            <div class="w-full flex flex-col gap-5">
+              <div class="flex flex-col gap-2">
+                <span class="text-sm font-bold text-slate-700">بارگذاری تصاویر خودرو</span>
+                <label for="imageUpload" class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
+                  <svg class="size-9 text-brand" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                  </svg>
+                  <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">انتخاب عکس</span>
+                  <span id="imageFileName" class="text-xs text-slate-500">هنوز عکسی انتخاب نشده است</span>
+                </label>
+                <input id="imageUpload" accept="image/*" class="hidden" type="file" name="img[]" multiple>
               </div>
+
+              <div class="flex flex-col gap-2">
+                <span class="text-sm font-bold text-slate-700">بارگذاری ویدیوی خودرو</span>
+                <label for="videoUpload" class="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-slate-600 transition duration-300 hover:border-brand hover:bg-rose-50/40">
+                  <svg class="size-9 text-brand" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>
+                  </svg>
+                  <span class="rounded-lg bg-brand px-5 py-2 text-xs font-bold text-white">انتخاب ویدیو</span>
+                  <span id="videoFileName" class="text-xs text-slate-500">هنوز ویدیویی انتخاب نشده است</span>
+                </label>
+                <input id="videoUpload" accept="video/*" class="hidden" type="file" name="video[]" multiple>
+              </div>
+
+              <p class="text-xs text-slate-400">بارگذاری عکس و ویدیو اختیاری است.</p>
+            </div>
           `;
 
-          // نمایش تعداد فایل‌های انتخاب‌شده
           const imageUpload = document.getElementById('imageUpload');
           const videoUpload = document.getElementById('videoUpload');
-
           const imageFileName = document.getElementById('imageFileName');
           const videoFileName = document.getElementById('videoFileName');
 
-          imageUpload.addEventListener('change', function () {
-            const count = this.files.length;
+          if (imageUpload && imageFileName) {
+            imageUpload.addEventListener('change', function () {
+              const count = this.files.length;
+              imageFileName.textContent = count ? `${count} عکس انتخاب شد` : 'هنوز عکسی انتخاب نشده است';
+            });
+          }
 
-            imageFileName.textContent = count
-              ? `${count} عکس انتخاب شد`
-              : 'هنوز عکسی انتخاب نشده است';
-          });
-
-          videoUpload.addEventListener('change', function () {
-            const count = this.files.length;
-
-            videoFileName.textContent = count
-              ? `${count} ویدیو انتخاب شد`
-              : 'هنوز ویدیویی انتخاب نشده است';
-          });
+          if (videoUpload && videoFileName) {
+            videoUpload.addEventListener('change', function () {
+              const count = this.files.length;
+              videoFileName.textContent = count ? `${count} ویدیو انتخاب شد` : 'هنوز ویدیویی انتخاب نشده است';
+            });
+          }
         }
       };
-
-
 
 
       // ==========================================
@@ -1815,7 +1968,7 @@
           label.className = 'w-full flex gap-3 items-center border border-slate-200 bg-white rounded-xl p-4 justify-between shadow-sm transition-all duration-300 hover:border-brand/50 hover:bg-rose-50/30 hover:shadow-md cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-rose-50';
           label.innerHTML = `
               <div class="flex flex-wrap gap-2 items-center text-sm font-bold text-slate-700">
-                  <input type="radio" name="type" class="check-type accent-[#e4063c] size-4 cursor-pointer">
+                  <input ${t.id == notice_car.type ? 'checked' : ''} type="radio" name="type" class="check-type accent-[#e4063c] size-4 cursor-pointer">
                   <span></span>
               </div>
               <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M47 239c-9.4 9.4-9.4 24.6 0 33.9L207 433c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97.9 256 241 113c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L47 239z"/></svg>
