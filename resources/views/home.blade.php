@@ -17,6 +17,7 @@
 
     <script src="{{ asset('assets/js/jquery.js') }}"></script>
     <link rel="stylesheet" href="{{asset("assets/css/homeStyle.css")}}">
+    <link rel="stylesheet" href="{{asset("assets/css/homeStyle2.css")}}">
     <link rel="stylesheet" href="{{asset("assets/css/fontiran.css")}}">
 
     <style>

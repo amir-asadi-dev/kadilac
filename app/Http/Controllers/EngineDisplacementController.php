@@ -15,9 +15,11 @@ class EngineDisplacementController extends Controller
             'title' => $request->title,
             'summry' => $request->summry
         ]);
+        return redirect()->back()->with("message", "با موفقیت ایجاد شد");
     }
     public function delete(engine_displacement $engine_displacement){
         $engine_displacement->delete();
+        return redirect()->back()->with("message", "با موفقیت حذف شد");
     }
     public function index(){
         $engine_displacements = engine_displacement::all();
@@ -31,5 +33,6 @@ class EngineDisplacementController extends Controller
         $engine_displacement->title = $request->title;
         $engine_displacement->summry = $request->summry;
         $engine_displacement->save();
+        return redirect()->back()->with("message", "با موفقیت آپدیت شد");
     }
 }

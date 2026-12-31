@@ -1,46 +1,100 @@
+
 @extends("dashbord")
 
 @section("content2")
 
-<div class="min-h-screen bg-[#f5f6fb] px-4 py-8 md:py-12">
-        @if(session("message"))
+<div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-8 md:py-12 mb-30 lg:mb-0">
 
-            <div id="messageBox" class="fixed z-[999999] top-5 left-1/2
-                       w-[calc(100%-24px)] max-w-[400px]
-                       overflow-hidden rounded-2xl border border-emerald-200
-                       bg-white shadow-2xl">
+    {{-- استایل پیام --}}
+    <style>
+        @keyframes toastEnter {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
 
-                <div class="flex items-center gap-3 p-4">
+        @keyframes toastLeave {
+            from {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+            to {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+        }
 
-                    <div
-                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
-                        </svg>
-                    </div>
+        .toast-enter {
+            animation: toastEnter .4s ease forwards;
+        }
 
-                    <div class="min-w-0 flex-1">
-                        <p class="text-sm font-extrabold text-emerald-800">
-                            عملیات موفق
-                        </p>
+        .toast-leave {
+            animation: toastLeave .4s ease forwards;
+            pointer-events: none;
+        }
+    </style>
 
-                        <p class="mt-1 break-words text-sm leading-6 text-gray-600">
-                            {{ session("message") }}
-                        </p>
-                    </div>
+    {{-- نمایش پیام --}}
+    @if(session("message"))
 
-                    <button type="button" onclick="closeToast()"
-                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition hover:bg-gray-100 hover:text-gray-700">
-                        ✕
-                    </button>
+        <div id="toastMessage"
+             class="fixed top-3 sm:top-5 left-1/2 lg:left-[calc(50%+144px)]
+                    z-[999999] w-[calc(100%-24px)] sm:w-[calc(100%-40px)]
+                    max-w-[420px] -translate-x-1/2 overflow-hidden
+                    rounded-xl sm:rounded-2xl border border-emerald-100
+                    bg-white shadow-lg shadow-gray-900/10 toast-enter">
+
+            <div class="flex items-center gap-3 p-3 sm:p-4">
+
+                <div class="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0
+                            items-center justify-center rounded-xl
+                            bg-emerald-50 text-emerald-600">
+
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6"
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
 
                 </div>
 
-                <div class="h-1 w-full bg-emerald-100">
-                    <div id="toastProgress" class="h-full w-full bg-emerald-500"></div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-xs sm:text-sm font-bold leading-6 break-words text-gray-800">
+                        {{ session("message") }}
+                    </p>
                 </div>
+
+                <button type="button"
+                        onclick="closeToast()"
+                        aria-label="بستن پیام"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center
+                               rounded-lg text-gray-400 transition
+                               hover:bg-gray-100 hover:text-gray-700">
+
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+
+                </button>
 
             </div>
+
+            <div class="h-1.5 w-full bg-emerald-100">
+                <div id="toastProgress"
+                     class="h-full w-full bg-emerald-500 transition-all duration-[4000ms] ease-linear">
+                </div>
+            </div>
+
+        </div>
+
+    @endif
 
             <style>
                 #messageBox {
@@ -98,13 +152,21 @@
         {{-- عنوان صفحه --}}
         <div class="text-center mb-8">
 
-            <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-red-100 bg-white shadow-sm flex items-center justify-center mx-auto mb-4">
+            <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl
+                        border border-red-100 bg-white shadow-sm
+                        flex items-center justify-center mx-auto mb-4">
 
-                <svg class="w-9 h-9 text-[#e4063c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                        d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-                    <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                        d="M9 3h6v4H9zM9 12h6M9 16h4" />
+                <svg class="w-9 h-9 text-[#e4063c]"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                    <path stroke-width="1.8" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+
+                    <path stroke-width="1.8" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M9 3h6v4H9zM9 12h6M9 16h4"/>
+
                 </svg>
 
             </div>
@@ -124,7 +186,8 @@
         <form action="{{ route('body_status.store') }}"
               method="POST"
               enctype="multipart/form-data"
-              class="bg-white rounded-2xl md:rounded-[25px] border border-[#e7e7eb] shadow-sm overflow-hidden">
+              class="bg-white rounded-2xl md:rounded-[25px]
+                     border border-[#e7e7eb] shadow-sm overflow-hidden">
 
             @csrf
 
@@ -160,15 +223,20 @@
                     <label for="body_status" class="block text-sm font-bold text-[#263746] mb-3">
                         عنوان وضعیت
                         <span class="text-[#e4063c]">*</span>
+
                     </label>
 
                     <div class="relative">
 
                         <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#9295a3]">
 
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                    d="M7 7h10M7 12h10M7 17h6" />
+                            <svg class="w-5 h-5" fill="none"
+                                 stroke="currentColor" viewBox="0 0 24 24">
+
+                                <path stroke-width="1.8" stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M7 7h10M7 12h10M7 17h6"/>
+
                             </svg>
 
                         </div>
@@ -194,15 +262,20 @@
                     <label for="color_car" class="block text-sm font-bold text-[#263746] mb-3">
                          رنگ خودرد
                         <span class="text-[#e4063c]">*</span>
+
                     </label>
 
                     <div class="relative">
 
                         <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#9295a3]">
 
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                    d="M7 7h10M7 12h10M7 17h6" />
+                            <svg class="w-5 h-5" fill="none"
+                                 stroke="currentColor" viewBox="0 0 24 24">
+
+                                <path stroke-width="1.8" stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M7 7h10M7 12h10M7 17h6"/>
+
                             </svg>
 
                         </div>
@@ -259,25 +332,53 @@
                 </div>
 
 
-               
+                {{-- خلاصه وضعیت --}}
+                <div>
+
+                    <label for="summry"
+                           class="block text-sm font-bold text-[#263746] mb-3">
+
+                        خلاصه وضعیت
+
+                    </label>
+
+                    <textarea name="summry"
+                              id="summry"
+                              rows="4"
+                              placeholder="توضیح کوتاهی درباره این وضعیت وارد کنید..."
+                              class="w-full min-h-[120px] rounded-xl border border-[#e7e7eb]
+                                     bg-[#f7f8fc] px-4 py-4 text-sm text-[#0d101c]
+                                     outline-none transition placeholder:text-[#a5a7b1]
+                                     resize-y focus:border-[#e4063c] focus:bg-white
+                                     focus:ring-4 focus:ring-red-50">{{ old('summry') }}</textarea>
+
+                    @error('summry')
+                        <p class="text-xs text-red-500 mt-2">{{ $message }}</p>
+                    @enderror
+
+                </div>
+
+
+                {{-- راهنمای فرم --}}
+                <div class="flex items-start gap-3 rounded-xl
+                            bg-red-50/70 border border-red-100 p-4">
 
                 {{-- راهنمای فرم --}}
                 <div class="flex items-start gap-3 rounded-xl bg-red-50/70 border border-red-100 p-4">
 
-                    <svg class="w-5 h-5 text-[#e4063c] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 18h.01M12 14a3 3 0 1 0-3-3" />
-                        <circle cx="12" cy="12" r="9" stroke-width="1.8" />
                     </svg>
 
                     <div>
+
                         <p class="text-xs font-bold text-[#263746]">
                             راهنمای ثبت اطلاعات
                         </p>
 
                         <p class="text-xs text-[#9295a3] leading-6 mt-1">
-                            عنوان وضعیت را واضح و کوتاه وارد کنید تا هنگام ثبت مشخصات خودرو، انتخاب آن برای کاربران آسان باشد.
+                            عنوان وضعیت را واضح و کوتاه وارد کنید تا هنگام ثبت مشخصات خودرو،
+                            انتخاب آن برای کاربران آسان باشد.
                         </p>
+
                     </div>
 
                 </div>
@@ -286,13 +387,21 @@
                 {{-- دکمه ثبت --}}
                 <div class="pt-2">
 
-                    <button
-                        type="submit"
-                        class="w-full h-12 md:h-14 rounded-xl bg-[#e4063c] hover:bg-[#c90034] text-white font-bold text-sm md:text-base shadow-lg shadow-red-100 transition duration-300 hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-3">
+                    <button type="submit"
+                            class="w-full h-12 md:h-14 rounded-xl bg-[#e4063c]
+                                   hover:bg-[#c90034] text-white font-bold text-sm
+                                   md:text-base shadow-lg shadow-red-100
+                                   transition duration-300 hover:-translate-y-0.5
+                                   active:scale-[0.99] flex items-center
+                                   justify-center gap-3">
 
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                d="m5 12 4 4L19 6" />
+                        <svg class="w-5 h-5" fill="none"
+                             stroke="currentColor" viewBox="0 0 24 24">
+
+                            <path stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="m5 12 4 4L19 6"/>
+
                         </svg>
 
                         ثبت وضعیت بدنه

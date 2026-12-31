@@ -48,9 +48,6 @@ class NoticeCarController extends Controller
         $provinces = province_cities::where('parent', 0)->get();
         $cities = province_cities::where('parent', 1)->get();
         return view("admin.notice_car.form", ['brnads' => $brnads, 'provinces' => $provinces, 'cities' => $cities, 'body_status' => $body_status, "car_colors" => $car_colors]);
-       
-        // return view("form");
-        // return view("notice_car.create");
     }
     public function store(Request $request)
     {

@@ -224,7 +224,7 @@
                         type="text"
                         inputmode="numeric"
                         autocomplete="one-time-code"
-                        maxlength="6"
+                        maxlength="4"
                         dir="ltr"
                         placeholder="کد تأیید"
                         enterkeyhint="go"
@@ -704,7 +704,7 @@
             }
 
 
-            if (!/^\d{6}$/.test(verificationCode)) {
+            if (!/^\d{4}$/.test(verificationCode)) {
 
                 showToast('error', 'کد تأیید باید ۶ رقم باشد.');
 

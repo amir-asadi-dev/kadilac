@@ -4,14 +4,14 @@
 
     <div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-6 sm\:px-6 lg\:px-8">
 
-        
+
         {{-- پیام موفقیت --}}
         @if(session("message"))
 
             <div id="messageBox" class="fixed z-[999999] top-5 left-1/2
-                       w-[calc(100%-24px)] max-w-[400px]
-                       overflow-hidden rounded-2xl border border-emerald-200
-                       bg-white shadow-2xl">
+                               w-[calc(100%-24px)] max-w-[400px]
+                               overflow-hidden rounded-2xl border border-emerald-200
+                               bg-white shadow-2xl">
 
                 <div class="flex items-center gap-3 p-4">
 
@@ -312,19 +312,20 @@
                                         <div class="flex items-center justify-center gap-2">
 
                                             <!-- {{-- مشاهده --}}
-                                            <button type="button" onclick="showBrand(this)" data-title="{{ $brand->title }}"
-                                                data-description="{{ $brand->description }}"
-                                                data-image="{{ $brand->img_path ? asset('/storage/brands/' . $brand->img_path) : '' }}"
-                                                data-active="{{ $brand->is_active == '1' ? 'فعال' : 'غیرفعال' }}"
-                                                data-home="{{ $brand->show_in_home == '1' ? 'نمایش داده می‌شود' : 'نمایش داده نمی‌شود' }}"
-                                                >
+                                                    <button type="button" onclick="showBrand(this)" data-title="{{ $brand->title }}"
+                                                        data-description="{{ $brand->description }}"
+                                                        data-image="{{ $brand->img_path ? asset('/storage/brands/' . $brand->img_path) : '' }}"
+                                                        data-active="{{ $brand->is_active == '1' ? 'فعال' : 'غیرفعال' }}"
+                                                        data-home="{{ $brand->show_in_home == '1' ? 'نمایش داده می‌شود' : 'نمایش داده نمی‌شود' }}"
+                                                        >
 
-                                                مشاهده
+                                                        مشاهده
 
-                                            </button> -->
+                                                    </button> -->
 
 
-                                            <a href="{{route("brand.single", $brand->id)}}" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 transition hover:bg-blue-100">
+                                            <a href="{{route("brand.single", $brand->id)}}"
+                                                class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 transition hover:bg-blue-100">
                                                 مشاهده
                                             </a>
 

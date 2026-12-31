@@ -78,7 +78,7 @@ class RoleController extends Controller
 
         }
         return redirect()
-            ->route('Role.list')
+            ->back()
             ->with('message', 'نقش با موفقیت ویرایش شد.');
     }
 
@@ -87,6 +87,6 @@ class RoleController extends Controller
         $x = role_permission::where("role_id", $id->id)->first();
         $x->delete();
         $id->delete();
-        return redirect()->route('Role.list')->with('message', 'نقش با موفقیت حذف شد.');
+        return redirect()->back()->with('message', 'نقش با موفقیت حذف شد.');
     }
 }

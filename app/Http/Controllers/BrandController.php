@@ -27,21 +27,21 @@ class BrandController extends Controller
             'show_in_home' => $request->show_in_home
         ]);
         // dd($request->title);
-        return to_route("brand.index")->with("message", "برند جدید با موفقیت ثبت شد.");
+        return redirect()->back()->with("message", "برند جدید با موفقیت ثبت شد.");
     }
     public function delete(brand $brand)
     {
         $brand->delete();
-        return to_route("brand.index")->with("message", "برند با موفقیت حذف شد.");
+        return redirect()->back()->with("message", "برند با موفقیت حذف شد.");
     }
     public function index()
     {
         $brands = brand::all();
         return view('admin.brand.list', ['brands' => $brands]);
     }
-    public function edit(brand $brand)
+    public function edit(brand $id)
     {
-        return view('admin.brand.edit', ['brand' => $brand]);
+        return view('admin.brand.edit', ['brand' => $id]);
     }
     public function update(Request $request)
     {
@@ -57,7 +57,7 @@ class BrandController extends Controller
         $brand->is_active = $request->is_active;
         $brand->show_in_home = $request->show_in_home;
         $brand->save();
-        return to_route("brand.index")->with("message", "اطلاعات برند با موفقیت به‌روزرسانی شد.");
+        return redirect()->back()->with("message", "اطلاعات برند با موفقیت به‌روزرسانی شد.");
     }
     public function single(brand $id){
         return view("admin.brand.single", ["brand"=>$id]);
