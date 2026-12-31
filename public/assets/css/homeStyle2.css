@@ -1,0 +1,44 @@
+:root{
+    --color-red-lithe:#E8143C;
+    --color-pink-dark:#ED4565;
+}
+*{
+    font-family: "Vazirmatn";
+}
+.shdivcc{
+    box-shadow: 0 0 6px -2px gray;
+}
+.card-car{
+    border-radius: 0px 0px 25px 25px;
+}
+.shadow-ttt{
+    box-shadow: 0px 0px 13px -5px;
+}
+.scroll-style{
+    scrollbar-width: none;
+}
+/* @media only screen and (max-width: 1820px) {
+    .baner-hero{
+        height: 300px;
+    }
+    .boooo{
+        height: 300px;
+    }
+} */
+@media only screen and (max-width: 920px) {
+    .nalll{
+        visibility: hidden;
+    }
+    .malll{
+        display: block;
+    }
+    .gooool{
+        margin-top: 12px;
+    }
+    .vooooo{
+        display: none;
+    }
+    .foooo{
+        width: full;
+    }
+}

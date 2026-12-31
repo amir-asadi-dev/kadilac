@@ -3,7 +3,7 @@
 
 @section("content2")
 
-<main dir="rtl" class="min-h-screen bg-slate-50 px-4 py-8 md:px-8">
+<main dir="rtl" class="min-h-screen bg-slate-50 px-4 py-8 md:px-8 mb-30 lg:mb-0">
 
 
 {{-- استایل پیام --}}
