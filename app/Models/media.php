@@ -9,6 +9,7 @@ class media extends Model
     protected $fillable = [
         'path',
         'notice_id',
+        'is_main',
         'type'
     ];
 }

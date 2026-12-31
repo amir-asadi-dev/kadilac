@@ -96,7 +96,57 @@
 
     @endif
 
+            <style>
+                #messageBox {
+                    transform: translateX(-50%);
+                    animation: toastEnter .4s ease forwards;
+                }
 
+                #messageBox.hide {
+                    animation: toastExit .4s ease forwards;
+                }
+
+                @keyframes toastEnter {
+                    from {
+                        opacity: 0;
+                        transform: translate(-50%, -15px);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
+                }
+
+                @keyframes toastExit {
+                    from {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
+
+                    to {
+                        opacity: 0;
+                        transform: translate(-50%, -15px);
+                    }
+                }
+
+                #toastProgress {
+                    transform-origin: right;
+                    animation: toastTimer 4s linear forwards;
+                }
+
+                @keyframes toastTimer {
+                    from {
+                        transform: scaleX(1);
+                    }
+
+                    to {
+                        transform: scaleX(0);
+                    }
+                }
+            </style>
+
+        @endif
     <main class="max-w-3xl mx-auto">
 
         {{-- عنوان صفحه --}}
@@ -170,9 +220,7 @@
                 {{-- عنوان وضعیت --}}
                 <div>
 
-                    <label for="body_status"
-                           class="block text-sm font-bold text-[#263746] mb-3">
-
+                    <label for="body_status" class="block text-sm font-bold text-[#263746] mb-3">
                         عنوان وضعیت
                         <span class="text-[#e4063c]">*</span>
 
@@ -193,16 +241,14 @@
 
                         </div>
 
-                        <input type="text"
-                               name="body_status"
-                               id="body_status"
-                               value="{{ old('body_status') }}"
-                               placeholder="مثلاً: بدون رنگ، دور رنگ، رنگ‌شدگی"
-                               required
-                               class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb]
-                                      bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c]
-                                      outline-none transition placeholder:text-[#a5a7b1]
-                                      focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
+                        <input
+                            type="text"
+                            name="body_status"
+                            id="body_status"
+                            value="{{ old('body_status') }}"
+                            placeholder="مثلاً: بدون رنگ، دور رنگ، رنگ‌شدگی"
+                            required
+                            class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
 
                     </div>
 
@@ -211,15 +257,10 @@
                     @enderror
 
                 </div>
-
-
-                {{-- عنوان رنگ --}}
                 <div>
 
-                    <label for="color_car"
-                           class="block text-sm font-bold text-[#263746] mb-3">
-
-                        عنوان رنگ
+                    <label for="color_car" class="block text-sm font-bold text-[#263746] mb-3">
+                         رنگ خودرد
                         <span class="text-[#e4063c]">*</span>
 
                     </label>
@@ -239,15 +280,14 @@
 
                         </div>
 
-                        <input type="text"
-                               name="color_car"
-                               id="color_car"
-                               value="{{ old('color_car') }}"
-                               placeholder="مثلاً: رنگ سفید، رنگ سیاه"
-                               class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb]
-                                      bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c]
-                                      outline-none transition placeholder:text-[#a5a7b1]
-                                      focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
+                        <input
+                            type="text"
+                            name="color_car"
+                            id="color_car"
+                            value="{{ old('color_car') }}"
+                            placeholder="مثلاً:رنگ سیاه یا سفید"
+                            required
+                            class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
 
                     </div>
 
@@ -256,42 +296,32 @@
                     @enderror
 
                 </div>
-
-
-                {{-- عنوان رنگ داخل --}}
                 <div>
 
-                    <label for="interior_car"
-                           class="block text-sm font-bold text-[#263746] mb-3">
-
-                        عنوان رنگ داخل
-
+                    <label for="interior_car" class="block text-sm font-bold text-[#263746] mb-3">
+                         رنگ داخلی خودرو
+                        <span class="text-[#e4063c]">*</span>
                     </label>
 
                     <div class="relative">
 
                         <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#9295a3]">
 
-                            <svg class="w-5 h-5" fill="none"
-                                 stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-width="1.8" stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      d="M7 7h10M7 12h10M7 17h6"/>
-
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    d="M7 7h10M7 12h10M7 17h6" />
                             </svg>
 
                         </div>
 
-                        <input type="text"
-                               name="interior_car"
-                               id="interior_car"
-                               value="{{ old('interior_car') }}"
-                               placeholder="مثلاً: رنگ داخل کرمی، رنگ داخل سیاه"
-                               class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb]
-                                      bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c]
-                                      outline-none transition placeholder:text-[#a5a7b1]
-                                      focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
+                        <input
+                            type="text"
+                            name="interior_car"
+                            id="interior_car"
+                            value="{{ old('interior_car') }}"
+                            placeholder="مثلاً:رنگ کرمی یا سیاه"
+                            required
+                            class="w-full h-12 md:h-14 rounded-xl border border-[#e7e7eb] bg-[#f7f8fc] pr-12 pl-4 text-sm text-[#0d101c] outline-none transition placeholder:text-[#a5a7b1] focus:border-[#e4063c] focus:bg-white focus:ring-4 focus:ring-red-50">
 
                     </div>
 
@@ -333,14 +363,8 @@
                 <div class="flex items-start gap-3 rounded-xl
                             bg-red-50/70 border border-red-100 p-4">
 
-                    <svg class="w-5 h-5 text-[#e4063c] shrink-0 mt-0.5"
-                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                        <path stroke-width="1.8" stroke-linecap="round"
-                              stroke-linejoin="round"
-                              d="M12 18h.01M12 14a3 3 0 1 0-3-3"/>
-
-                        <circle cx="12" cy="12" r="9" stroke-width="1.8"/>
+                {{-- راهنمای فرم --}}
+                <div class="flex items-start gap-3 rounded-xl bg-red-50/70 border border-red-100 p-4">
 
                     </svg>
 
@@ -391,56 +415,23 @@
         </form>
 
     </main>
-
+ <script>      
+     const messageBox = document.getElementById("messageBox");      
+     function closeToast() { 
+        if (!messageBox)
+            return;          
+            messageBox.classList.add("hide");
+            setTimeout(function () {
+            messageBox.remove();
+             }, 400);
+        }     
+        if (messageBox) {          
+            setTimeout(function () {
+            closeToast();          
+        }, 4000);      
+    }      
+     // نمایش اطلاعات برند     function showBrand(button) {          document.getElementById("modalTitle").textContent =             button.dataset.title || "";          document.getElementById("modalDescription").textContent =             button.dataset.description || "توضیحاتی ثبت نشده است.";          document.getElementById("modalActive").textContent =             button.dataset.active || "";          document.getElementById("modalHome").textContent =             button.dataset.home || "";           // تصویر برند         const image = document.getElementById("modalImage");         const noImage = document.getElementById("modalNoImage");          if (button.dataset.image) {              image.src = button.dataset.image;              image.classList.remove("hidden");             noImage.classList.add("hidden");          } else {              image.classList.add("hidden");             noImage.classList.remove("hidden");             noImage.classList.add("flex");          }           // باز کردن پنجره         const modal = document.getElementById("brandModal");          modal.classList.remove("hidden");         modal.classList.add("flex");          document.body.style.overflow = "hidden";      }       // بستن پنجره اطلاعات برند     function closeBrand() {          const modal = document.getElementById("brandModal");          modal.classList.add("hidden");         modal.classList.remove("flex");          document.body.style.overflow = "";      }       // بستن پنجره با کلید Escape     document.addEventListener("keydown", function(event) {          if (event.key === "Escape") {              closeBrand();          }      });  \
+    </script>
 </div>
-
-
-{{-- جاوااسکریپت پیام --}}
-<script>
-
-    document.addEventListener("DOMContentLoaded", function () {
-
-        const toast = document.getElementById("toastMessage");
-
-        if (!toast) return;
-
-        const progress = document.getElementById("toastProgress");
-
-        setTimeout(function () {
-
-            if (progress) {
-                progress.style.width = "0%";
-            }
-
-        }, 50);
-
-        setTimeout(function () {
-
-            closeToast();
-
-        }, 4000);
-
-    });
-
-
-    function closeToast() {
-
-        const toast = document.getElementById("toastMessage");
-
-        if (!toast || toast.classList.contains("toast-leave")) return;
-
-        toast.classList.remove("toast-enter");
-
-        toast.classList.add("toast-leave");
-
-        setTimeout(function () {
-
-            toast.remove();
-
-        }, 400);
-
-    }
-
-</script>
 
 @endsection

@@ -3,192 +3,97 @@
 
 @section("content2")
 
-<div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-8 mb-25 lg:mb-6 sm:px-6 lg:px-8">
+<div dir="rtl" class="min-h-screen bg-[#f5f6fb] px-4 py-8 sm:px-6 lg:px-8">
+ @if(session("message"))
 
-    
-{{-- استایل پیام --}}
-<style>
-    @keyframes toastEnter {
-        from {
-            opacity: 0;
-            transform: translate(-50%, -20px);
-        }
-        to {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
-    }
+            <div id="messageBox" class="fixed z-[999999] top-5 left-1/2
+                       w-[calc(100%-24px)] max-w-[400px]
+                       overflow-hidden rounded-2xl border border-emerald-200
+                       bg-white shadow-2xl">
 
-    @keyframes toastLeave {
-        from {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
-        to {
-            opacity: 0;
-            transform: translate(-50%, -20px);
-        }
-    }
+                <div class="flex items-center gap-3 p-4">
 
-    .toast-enter {
-        animation: toastEnter .4s ease forwards;
-    }
+                    <div
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                        </svg>
+                    </div>
 
-    .toast-leave {
-        animation: toastLeave .4s ease forwards;
-        pointer-events: none;
-    }
-</style>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-extrabold text-emerald-800">
+                            عملیات موفق
+                        </p>
 
-{{-- نمایش پیام --}}
-@if(session("message"))
+                        <p class="mt-1 break-words text-sm leading-6 text-gray-600">
+                            {{ session("message") }}
+                        </p>
+                    </div>
 
-    <div id="toastMessage"
-         class="fixed top-3 sm:top-5
-                left-1/2 lg:left-[calc(50%+144px)]
-                z-[999999]
-                w-[calc(100%-24px)]
-                sm:w-[calc(100%-40px)]
-                max-w-[420px]
-                -translate-x-1/2
-                overflow-hidden
-                rounded-xl sm:rounded-2xl
-                border border-emerald-100
-                bg-white
-                shadow-lg shadow-gray-900/10
-                toast-enter">
+                    <button type="button" onclick="closeToast()"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 transition hover:bg-gray-100 hover:text-gray-700">
+                        ✕
+                    </button>
 
-        <div class="flex items-center gap-2.5 sm:gap-3 p-3 sm:p-4">
+                </div>
 
-            {{-- آیکون --}}
-            <div class="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0
-                        items-center justify-center
-                        rounded-lg sm:rounded-xl
-                        bg-emerald-50 text-emerald-600">
-
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="w-5 h-5 sm:w-6 sm:h-6"
-                     fill="none"
-                     viewBox="0 0 24 24"
-                     stroke="currentColor"
-                     stroke-width="2">
-
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M5 13l4 4L19 7" />
-                </svg>
+                <div class="h-1 w-full bg-emerald-100">
+                    <div id="toastProgress" class="h-full w-full bg-emerald-500"></div>
+                </div>
 
             </div>
 
-            {{-- متن پیام --}}
-            <div class="min-w-0 flex-1">
+            <style>
+                #messageBox {
+                    transform: translateX(-50%);
+                    animation: toastEnter .4s ease forwards;
+                }
 
-                <p class="text-xs sm:text-sm font-bold
-                          leading-6 sm:leading-7
-                          break-words text-gray-800">
+                #messageBox.hide {
+                    animation: toastExit .4s ease forwards;
+                }
 
-                    {{ session("message") }}
+                @keyframes toastEnter {
+                    from {
+                        opacity: 0;
+                        transform: translate(-50%, -15px);
+                    }
 
-                </p>
+                    to {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
+                }
 
-            </div>
+                @keyframes toastExit {
+                    from {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
 
-            {{-- دکمه بستن --}}
-            <button type="button"
-                    onclick="closeToast()"
-                    aria-label="بستن پیام"
-                    class="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0
-                           items-center justify-center
-                           rounded-lg text-gray-400
-                           transition hover:bg-gray-100
-                           hover:text-gray-700
-                           active:scale-95">
+                    to {
+                        opacity: 0;
+                        transform: translate(-50%, -15px);
+                    }
+                }
 
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="w-4 h-4 sm:w-5 sm:h-5"
-                     fill="none"
-                     viewBox="0 0 24 24"
-                     stroke="currentColor"
-                     stroke-width="2">
+                #toastProgress {
+                    transform-origin: right;
+                    animation: toastTimer 4s linear forwards;
+                }
 
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M6 18L18 6M6 6l12 12" />
+                @keyframes toastTimer {
+                    from {
+                        transform: scaleX(1);
+                    }
 
-                </svg>
+                    to {
+                        transform: scaleX(0);
+                    }
+                }
+            </style>
 
-            </button>
-
-        </div>
-
-        {{-- نوار پیشرفت --}}
-        <div class="h-1 sm:h-1.5 w-full bg-emerald-100">
-
-            <div id="toastProgress"
-                 class="h-full w-full bg-emerald-500
-                        transition-all duration-[4000ms]
-                        ease-linear">
-            </div>
-
-        </div>
-
-    </div>
-
-@endif
-
-
-{{-- جاوااسکریپت پیام --}}
-<script>
-
-    document.addEventListener("DOMContentLoaded", function () {
-
-        const toast = document.getElementById("toastMessage");
-
-        if (!toast) return;
-
-        const progress = document.getElementById("toastProgress");
-
-        // شروع نوار پیشرفت
-        setTimeout(function () {
-
-            if (progress) {
-                progress.style.width = "0%";
-            }
-
-        }, 50);
-
-        // بستن خودکار بعد از 4 ثانیه
-        setTimeout(function () {
-
-            closeToast();
-
-        }, 4000);
-
-    });
-
-
-    // بستن پیام
-    function closeToast() {
-
-        const toast = document.getElementById("toastMessage");
-
-        if (!toast || toast.classList.contains("toast-leave")) return;
-
-        toast.classList.remove("toast-enter");
-
-        toast.classList.add("toast-leave");
-
-        setTimeout(function () {
-
-            toast.remove();
-
-        }, 400);
-
-    }
-
-</script>
-
-
+        @endif
     <main class="mx-auto max-w-3xl">
 
         {{-- عنوان صفحه --}}

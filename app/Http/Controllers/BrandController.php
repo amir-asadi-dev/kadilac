@@ -17,7 +17,7 @@ class BrandController extends Controller
         if (isset($request->file)) {
             $img_name = Str::uuid() . $request->file->getClientOriginalName();
             $format = $request->file->getClientOriginalExtension();
-            $request->file->storeAs("image", "$img_name", "public");
+            $request->file->storeAs("brands", "$img_name", "public");
         }
         brand::create([
             'title' => $request->title,
@@ -49,7 +49,7 @@ class BrandController extends Controller
         if (isset($request->file)) {
             $img_name = Str::uuid() . $request->file->getClientOriginalName();
             $format = $request->file->getClientOriginalExtension();
-            $request->file->storeAs("image", "$img_name", "public");
+            $request->file->storeAs("brands", "$img_name", "public");
             $brand->img_path = $img_name;
         }
         $brand->title = $request->title;

@@ -44,6 +44,12 @@ Route::group([
     Route::post('/brand/model', 'brnad_model')->name('brnad_model');
     Route::post('/year/model', 'year_model')->name('year_model');
     Route::post('/model-tip', 'model_tip')->name("model_tip");
+    Route::get('/edit/{notice_car}' , 'edit')->name('edit');
+    Route::post('/update', 'update')->name("update");
+
+    Route::delete('/media/delete/{notice_car_id}/{media_id}', 'destroyMedia')
+    ->middleware(CheckUser::class)
+    ->name('media.delete');
 });
 
 Route::group([
@@ -117,15 +123,6 @@ Route::group([
     'as' => 'body_status.',
     'controller' => BodyStatusController::class,
 ], function () {
-    Route::post('update', 'update')->name('update');
-    Route::get('/create', 'create')->name('create')->middleware([CheckUser::class, checkPermission_title::class . ":افزودن وضعیت بدنه"]);
-    Route::get('/create_color_car', 'create_color_car')->name('create_color_car')->middleware([CheckUser::class, checkPermission_title::class . ":افزودن وضعیت بدنه"]);
-    Route::get('/create_interior_color', 'create_interior_color')->name('create_interior_color')->middleware([CheckUser::class, checkPermission_title::class . ":افزودن وضعیت بدنه"]);
-    Route::get('edit/{body_status}', 'edit')->name('edit')->middleware([CheckUser::class, checkPermission_title::class . ":ویرایش وضعیت بدنه"]);
-    Route::get('delete/{body_status}', 'delete')->name('delete')->middleware([CheckUser::class, checkPermission_title::class . ":حذف وضعیت بدنه"]);
-    Route::get('index', 'index')->name('index')->middleware([CheckUser::class, checkPermission_title::class . ":لیست وضعیت بدنه"]);
-    Route::get('index_color_car', 'index_color_car')->name('index_color_car')->middleware([CheckUser::class, checkPermission_title::class . ":لیست وضعیت بدنه"]);
-    Route::get('index_interior_color', 'index_interior_color')->name('index_interior_color')->middleware([CheckUser::class, checkPermission_title::class . ":لیست وضعیت بدنه"]);
     Route::post('/store' , 'store')->name('store')->middleware([CheckUser::class, checkPermission_title::class . ":لیست وضعیت بدنه"]);
     Route::post('/store_color_car' , 'store_color_car')->name('store_color_car')->middleware([CheckUser::class, checkPermission_title::class . ":لیست وضعیت بدنه"]);
     Route::post('/store_interior_color' , 'store_interior_color')->name('store_interior_color')->middleware([CheckUser::class, checkPermission_title::class . ":لیست وضعیت بدنه"]);
