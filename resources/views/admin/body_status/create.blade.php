@@ -332,32 +332,7 @@
                 </div>
 
 
-                {{-- خلاصه وضعیت --}}
-                <div>
-
-                    <label for="summry"
-                           class="block text-sm font-bold text-[#263746] mb-3">
-
-                        خلاصه وضعیت
-
-                    </label>
-
-                    <textarea name="summry"
-                              id="summry"
-                              rows="4"
-                              placeholder="توضیح کوتاهی درباره این وضعیت وارد کنید..."
-                              class="w-full min-h-[120px] rounded-xl border border-[#e7e7eb]
-                                     bg-[#f7f8fc] px-4 py-4 text-sm text-[#0d101c]
-                                     outline-none transition placeholder:text-[#a5a7b1]
-                                     resize-y focus:border-[#e4063c] focus:bg-white
-                                     focus:ring-4 focus:ring-red-50">{{ old('summry') }}</textarea>
-
-                    @error('summry')
-                        <p class="text-xs text-red-500 mt-2">{{ $message }}</p>
-                    @enderror
-
-                </div>
-
+             
 
                 {{-- راهنمای فرم --}}
                 <div class="flex items-start gap-3 rounded-xl
